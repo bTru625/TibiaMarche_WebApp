@@ -94,11 +94,11 @@ namespace TibiaMarche_WebApp.Controllers
         [HttpGet]
         public IActionResult Items(int page = 1) => RedirectToAction(nameof(Index), new { page });
 
-        // PROPOSED RULE (needs the project owner's yes; see the Dev Board card and the Todo "Decisions needed"):
-        // while an Item is Available, On Hold or Maintenance, the Admin may edit LEVEL, PRICE and GOLD PAID
-        // (what the wireframe shows); item, server and the rest are read-only. In Cart, Sold and Delivered
-        // Items can never be edited or deleted. Status is never edited on the edit form.
-        // To widen the rule later, add fields to ItemEditInput, the view and the Apply step below.
+        // EDITABLE-FIELDS RULE (decided by the project owner 2026-12-02, same on Android):
+        // while an Item is Available, On Hold or Maintenance, the Admin may edit LEVEL and PRICE only.
+        // Item, server and GOLD PAID are read-only (gold paid is fixed once the item is added; it is only
+        // shown and used by the price calculator). In Cart, Sold and Delivered Items can never be edited
+        // or deleted. Status is never edited on the edit form.
 
         [HttpGet]
         public async Task<IActionResult> ItemEdit(int id)
@@ -129,8 +129,7 @@ namespace TibiaMarche_WebApp.Controllers
             {
                 Id = item.Id,
                 Level = item.Level,
-                Price = item.Price,
-                GoldPaid = item.GoldPaid
+                Price = item.Price
             }));
         }
 
@@ -160,7 +159,6 @@ namespace TibiaMarche_WebApp.Controllers
                 }
                 item.Level = input.Level!.Value;
                 item.Price = Math.Round(input.Price!.Value, 2);
-                item.GoldPaid = input.GoldPaid!.Value;
                 return null;
             }, "Item saved."));
 
@@ -300,6 +298,54 @@ namespace TibiaMarche_WebApp.Controllers
                 TempData["Error"] = "Could not update the requests. Check the database connection.";
             }
             return RedirectToAction(nameof(Requests));
+        }
+
+        // ===================== Gold rate (decided 2026-12-02) =====================
+        // settings/goldRate: CAD per 1,000,000 gold. Read by the item price calculators on both apps.
+        // TODO(B): revisit where this screen lives long-term (see the project Todo, 2026-12-02).
+
+        [HttpGet]
+        public async Task<IActionResult> GoldRate()
+        {
+            ViewData["AdminSection"] = "GoldRate";
+            ViewData["Title"] = "Gold rate";
+
+            var model = new GoldRateViewModel { DatabaseConfigured = _items.IsConfigured };
+            if (model.DatabaseConfigured)
+            {
+                try
+                {
+                    model.Rate = await _settings.GetGoldRateAsync();
+                }
+                catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or System.Text.Json.JsonException)
+                {
+                    _logger.LogError(ex, "Loading the gold rate failed");
+                    TempData["Error"] = "Could not load the gold rate. Check the database connection.";
+                }
+            }
+            return View(model);
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> GoldRate(double? rate)
+        {
+            if (rate == null || rate <= 0 || rate > 1_000_000 || double.IsNaN(rate.Value) || double.IsInfinity(rate.Value))
+            {
+                TempData["Error"] = "Enter a gold rate greater than 0.";
+                return RedirectToAction(nameof(GoldRate));
+            }
+
+            try
+            {
+                await _settings.SetGoldRateAsync(Math.Round(rate.Value, 2));
+                TempData["Message"] = $"Gold rate saved: {rate.Value:0.00} CAD per 1,000,000 gold.";
+            }
+            catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException)
+            {
+                _logger.LogError(ex, "Saving the gold rate failed");
+                TempData["Error"] = "Could not save the gold rate. Check the database connection.";
+            }
+            return RedirectToAction(nameof(GoldRate));
         }
 
         // ===================== Placeholders (other cards) =====================

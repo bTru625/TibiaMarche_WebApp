@@ -1,0 +1,42 @@
+@model TibiaMarche_WebApp.Models.ViewModels.GoldRateViewModel
+@*
+    Gold rate (/Admin/GoldRate), added 2026-12-02. Sets settings/goldRate: CAD per 1,000,000 gold.
+    The item price calculators (All Items break-even, Edit Item) read it. Android has the same screen.
+    Click listener: wwwroot/js/admin-gold-rate.js.
+*@
+
+<h1>Gold rate</h1>
+<hr />
+
+@if (!Model.DatabaseConfigured)
+{
+    <div class="tm-alert tm-alert-danger" role="alert">
+        The database is not connected, so the gold rate can't be read or saved. Set Firebase:ServiceAccountKeyPath with
+        <code>dotnet user-secrets</code>.
+    </div>
+}
+else
+{
+    <div class="card tm-gold-card">
+        <div class="card-body">
+            <p class="tm-muted">How many Canadian dollars 1,000,000 gold is worth. Used to work out break-even prices.</p>
+            <p>Current rate: <strong id="gold-rate-current">@(Model.Rate == null ? "not set" : "$ " + Model.Rate.Value.ToString("0.00") + " CAD per 1,000,000 gold")</strong></p>
+
+            <form method="post" asp-controller="Admin" asp-action="GoldRate" id="gold-rate-form" novalidate>
+                <label for="gold-rate-input" class="form-label">New rate (CAD per 1,000,000 gold)</label>
+                <div class="tm-gold-row">
+                    <div class="input-group tm-input-narrow">
+                        <span class="input-group-text">$</span>
+                        <input type="number" step="0.01" min="0.01" name="rate" id="gold-rate-input" class="form-control"
+                               value="@(Model.Rate?.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture))" />
+                    </div>
+                    <button type="button" class="btn btn-primary" id="gold-rate-save">Save</button>
+                </div>
+            </form>
+        </div>
+    </div>
+}
+
+@section Scripts {
+    <script src="~/js/admin-gold-rate.js" asp-append-version="true"></script>
+}

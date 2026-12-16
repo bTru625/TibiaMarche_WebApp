@@ -53,9 +53,15 @@ namespace TibiaMarche_WebApp.Controllers
             }
 
             input.ItemName = input.ItemName?.Trim();
+            // Buyers may only request items on the hardcoded list (decided 2026-12-02). Save the list's spelling.
+            string? listedName = ItemNameList.Find(input.ItemName);
+            if (!string.IsNullOrEmpty(input.ItemName) && listedName == null)
+            {
+                ModelState.AddModelError("Input.ItemName", "That item can't be requested. Choose an item from the list.");
+            }
             if (!ServerList.Exists(input.ServerName))
             {
-                ModelState.AddModelError(nameof(input.ServerName), "Choose a server from the list.");
+                ModelState.AddModelError("Input.ServerName", "Choose a server from the list.");
             }
             if (!ModelState.IsValid)
             {
@@ -66,7 +72,7 @@ namespace TibiaMarche_WebApp.Controllers
             {
                 await _requests.AddAsync(new RequestRecord
                 {
-                    ItemName = input.ItemName!,
+                    ItemName = listedName!,
                     ServerName = input.ServerName!,
                     BuyerId = _user.Uid,
                     NotifyEmail = input.UseAltEmail ? input.AltEmail!.Trim() : _user.Email,

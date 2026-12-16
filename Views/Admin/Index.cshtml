@@ -32,9 +32,7 @@ else
 {
     @if (Model.GoldRateMissing)
     {
-        @* TODO(B): the gold rate (settings/goldRate) has no page to set it now that the hub is gone.
-           Decide where the Admin edits it, then point this message there. *@
-        <div class="tm-alert" role="status">The gold rate is not set, so break-even prices show as "n/a".</div>
+        <div class="tm-alert" role="status">The gold rate is not set, so break-even prices show as "n/a". <a asp-action="GoldRate">Set the gold rate</a>.</div>
     }
 
     <table class="table tm-items-table">
