@@ -38,7 +38,7 @@ namespace TibiaMarche_WebApp.Services
                     password = password,
                     returnSecureToken = true
                 });
-                return await LoadProfileAsync(auth.LocalId, auth.IdToken);
+                return await LoadProfileAsync(auth.LocalId, auth.IdToken, auth.Email);
             }
             catch (FirebaseException e)
             {
@@ -120,7 +120,7 @@ namespace TibiaMarche_WebApp.Services
         // ---------------------------------------------------------------- private helpers
 
         /// <summary>Reads users/{uid} and builds an Admin or a Buyer.</summary>
-        private async Task<AuthResult> LoadProfileAsync(string uid, string idToken)
+        private async Task<AuthResult> LoadProfileAsync(string uid, string idToken, string? signedInEmail = null)
         {
             HttpResponseMessage response = await _http.GetAsync(UserUrl(uid, idToken));
             if (!response.IsSuccessStatusCode)
@@ -136,14 +136,30 @@ namespace TibiaMarche_WebApp.Services
                 return AuthResult.Fail("This account has no profile. Contact the administrator.");
             }
 
+            // After a confirmed email change (verify-before-update) Firebase Auth holds the new address while
+            // users/{uid}/email still has the old one. Copy it over; if the database refuses, the next sign-in retries.
+            string email = profile.Email;
+            if (!string.IsNullOrWhiteSpace(signedInEmail)
+                && !string.Equals(signedInEmail, profile.Email, StringComparison.OrdinalIgnoreCase))
+            {
+                email = User.NormalizeEmail(signedInEmail);
+                try
+                {
+                    await _http.PatchAsJsonAsync(UserUrl(uid, idToken), new { email });
+                }
+                catch (HttpRequestException)
+                {
+                }
+            }
+
             User user;
             if (string.Equals(profile.Role, Roles.Admin, StringComparison.OrdinalIgnoreCase))
             {
-                user = new Admin(uid, profile.Email);
+                user = new Admin(uid, email);
             }
             else
             {
-                user = new Buyer(uid, profile.Email);
+                user = new Buyer(uid, email);
             }
             return AuthResult.Ok(user);
         }
@@ -222,6 +238,7 @@ namespace TibiaMarche_WebApp.Services
         {
             public string LocalId { get; set; } = "";   // the uid
             public string IdToken { get; set; } = "";   // proves who we are to the Realtime Database
+            public string Email { get; set; } = "";     // the email Firebase Auth holds right now
         }
 
         /// <summary>users/{uid} in the Realtime Database (createdAt is ignored here).</summary>

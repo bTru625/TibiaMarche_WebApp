@@ -18,9 +18,9 @@ namespace TibiaMarche_WebApp.Controllers
     /// Any signed-in user may open it ([RequireRole] with no role). The uid always comes from the
     /// signed-in user (ICurrentUser), never from a form field, so nobody can change another account.
     ///
-    /// TODO(B - S5 "Swap Account stubs..."): password/email use StubFirebaseAuthService until then.
-    /// TODO(J - S2): the cookie keeps the old email after an email change; rebuild the principal with
-    /// J's helper, or ask the user to sign in again (a confirmation email must be clicked first anyway).
+    /// Password and email changes go through FirebaseAuthService (W7). After an email change the cookie keeps the
+    /// old email until the next sign-in; the confirmation link must be clicked first anyway. At that sign-in
+    /// UserRepository copies the confirmed email into users/{uid}/email.
     /// </summary>
     public class AccountController : Controller
     {

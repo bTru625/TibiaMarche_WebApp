@@ -36,8 +36,8 @@ builder.Services.AddSingleton<ItemRepository>();
 builder.Services.AddSingleton<RequestRepository>();
 builder.Services.AddSingleton<SettingsRepository>();
 builder.Services.AddSingleton<IUserProfileService, UserProfileService>();
-// TODO(B - S5 "Swap Account stubs..."): register the real Firebase Auth service instead of the stub.
-builder.Services.AddSingleton<IFirebaseAuthService, StubFirebaseAuthService>();
+// W7: change password / change email go to the Firebase Auth REST API (typed HttpClient).
+builder.Services.AddHttpClient<IFirebaseAuthService, FirebaseAuthService>();
 // Login cookie. After Firebase says the email + password are good, we save the user's
 // uid, email and role in an encrypted cookie. Then, on every page:
 //   User.Identity.IsAuthenticated  -> is someone logged in?
