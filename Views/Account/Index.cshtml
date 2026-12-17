@@ -22,7 +22,7 @@
                 <form method="post" asp-controller="Account" asp-action="SetCurrency" id="currency-form">
                     <label for="currency-select" class="form-label">Show prices in</label>
                     <select name="currency" id="currency-select" class="form-select">
-                        @foreach (Currency currency in Enum.GetValues<Currency>())
+                        @foreach (Currency currency in Model.AvailableCurrencies)
                         {
                             <option value="@currency" selected="@(currency == Model.Currency)">@currency (@currency.DisplayName())</option>
                         }

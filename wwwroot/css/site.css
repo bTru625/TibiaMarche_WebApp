@@ -379,3 +379,7 @@ header .tm-admin-nav .nav-link.active {
 /* Log out is a POST form, but it has to look like the other nav links. */
 .tm-nav-form { display: inline; margin: 0; }
 .tm-nav-button { cursor: pointer; text-align: left; }
+
+/* Gold rate page (2026-12-02) */
+.tm-gold-card { max-width: 34rem; }
+.tm-gold-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }

@@ -23,7 +23,7 @@ namespace TibiaMarche_WebApp.Models.ViewModels
         public bool GoldRateMissing { get; set; }
     }
 
-    /// <summary>What the Edit Item form posts. Only these three fields are editable (see ItemEdit in AdminController).</summary>
+    /// <summary>What the Edit Item form posts. Only Level and Price are editable (decided 2026-12-02; gold paid is read-only).</summary>
     public class ItemEditInput
     {
         public int Id { get; set; }
@@ -33,9 +33,6 @@ namespace TibiaMarche_WebApp.Models.ViewModels
 
         [Required, Range(0.01, 1_000_000, ErrorMessage = "Price must be greater than 0.")]
         public double? Price { get; set; }
-
-        [Required, Range(0, int.MaxValue, ErrorMessage = "Gold paid cannot be negative.")]
-        public int? GoldPaid { get; set; }
     }
 
     public class ItemEditViewModel
@@ -45,6 +42,13 @@ namespace TibiaMarche_WebApp.Models.ViewModels
         public double? GoldRate { get; set; }
         public bool Locked { get; set; }
         public string LockReason { get; set; } = string.Empty;
+    }
+
+    public class GoldRateViewModel
+    {
+        /// <summary>CAD per 1,000,000 gold, or null when not set yet.</summary>
+        public double? Rate { get; set; }
+        public bool DatabaseConfigured { get; set; }
     }
 
     public class RequestGroupViewModel

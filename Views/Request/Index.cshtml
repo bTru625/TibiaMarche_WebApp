@@ -1,7 +1,8 @@
 @model TibiaMarche_WebApp.Models.ViewModels.RequestFormViewModel
 @*
     S5 Buyer "Request an item" (/Request). Click listeners: wwwroot/js/request-item.js.
-    The item box suggests items already in the catalogue (datalist) and also accepts any other name.
+    The item box suggests the names in ItemNameList (datalist); only those names can be saved.
+    TODO: ItemNameList holds PLACEHOLDER names until the real list is provided.
     Guests can fill in the form; submitting sends them to Login and back here (RequestController).
 *@
 @inject TibiaMarche_WebApp.Services.Auth.ICurrentUser CurrentUser

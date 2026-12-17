@@ -57,6 +57,11 @@
                                    no orders while active). Currently a placeholder (AdminController.Maintenance). *@
                                 <a class="nav-link @AdminActive("Maintenance")" aria-current="@AdminCurrent("Maintenance")" asp-area="" asp-controller="Admin" asp-action="Maintenance">Maintenance</a>
                             </li>
+                            <li class="nav-item">
+                                @* Gold rate (settings/goldRate) for the item price calculators. Added 2026-12-02.
+                                   TODO(B): revisit where this lives long-term (project Todo). *@
+                                <a class="nav-link @AdminActive("GoldRate")" aria-current="@AdminCurrent("GoldRate")" asp-area="" asp-controller="Admin" asp-action="GoldRate">Gold rate</a>
+                            </li>
                         </ul>
                         @* TODO(DEV ONLY - DELETE BEFORE RELEASE): developer role switcher (guest / user / admin).
                            Delete this line, Views/Shared/_DevRoleSwitcher.cshtml, Controllers/DevRoleController.cs,

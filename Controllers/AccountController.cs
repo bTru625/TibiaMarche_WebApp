@@ -198,6 +198,11 @@ namespace TibiaMarche_WebApp.Controllers
                 TempData["Error"] = "Choose one of the listed currencies.";
                 return RedirectToAction(nameof(Index));
             }
+            if (!currency.HasRate())
+            {
+                TempData["Error"] = "That currency isn't available right now. Choose one of the listed currencies.";
+                return RedirectToAction(nameof(Index));
+            }
 
             try
             {
@@ -278,11 +283,18 @@ namespace TibiaMarche_WebApp.Controllers
                 }
             }
 
+            // A saved currency whose rate is not loaded can't be shown or chosen: show CAD (the saved choice is kept).
+            if (!currency.HasRate())
+            {
+                currency = Currency.CAD;
+            }
+
             return new AccountViewModel
             {
                 Email = _user.Email ?? string.Empty,
                 IsAdmin = _user.IsAdmin,
                 Currency = currency,
+                AvailableCurrencies = CurrencyExtensions.Available(),
                 ExamplePrice = ExamplePrice(currency)
             };
         }

@@ -2,8 +2,8 @@
 @using TibiaMarche_WebApp.Models
 @*
     S4 Edit Item (/Admin/ItemEdit/{id}). Click listeners: wwwroot/js/admin-item-edit.js.
-    Proposed editable fields (waiting for the project owner's yes): Level, Price, Gold paid.
-    Item and Server are shown read-only. In Cart, Sold and Delivered items cannot be edited.
+    Editable fields (decided 2026-12-02, same on Android): Level and Price.
+    Item, Server and Gold paid are shown read-only. In Cart, Sold and Delivered items cannot be edited.
     TODO(J - S3 Add Item): the card says to reuse J's Add Item form. It does not exist yet; when it
     does, move the shared fields into a partial and use it here.
 *@
@@ -77,9 +77,9 @@
             <div class="card">
                 <div class="card-body" id="calculator" data-rate="@(Model.GoldRate?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "")" data-gold-unit="1000000">
                     <div class="mb-3">
-                        <label asp-for="Input.GoldPaid" class="form-label">Gold paid</label>
-                        <input asp-for="Input.GoldPaid" type="number" min="0" step="1" class="form-control" id="gold-input" disabled="@Model.Locked" />
-                        <span asp-validation-for="Input.GoldPaid" class="text-danger"></span>
+                        @* Read-only: gold paid is fixed once the item is added (decided 2026-12-02). *@
+                        <div class="form-label">Gold paid</div>
+                        <div class="tm-readonly-value" id="gold-paid" data-gold="@item.GoldPaid">@item.GoldPaid.ToString("N0") gp</div>
                     </div>
                     <hr />
                     <div class="tm-calc-row">
@@ -92,7 +92,7 @@
                     </div>
                     @if (Model.GoldRate == null)
                     {
-                        <p class="tm-muted mt-2 mb-0">The gold rate is not set, so prices cannot be calculated.</p>
+                        <p class="tm-muted mt-2 mb-0">The gold rate is not set, so prices cannot be calculated. <a asp-action="GoldRate">Set the gold rate</a>.</p>
                     }
                 </div>
             </div>
