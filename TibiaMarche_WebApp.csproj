@@ -11,6 +11,8 @@
   <ItemGroup>
     <!-- Service account access tokens for the Realtime Database REST API. -->
     <PackageReference Include="Google.Apis.Auth" Version="1.76.0" />
+    <!-- W15: checks the Firebase ID token the Android app sends to /api/*. -->
+    <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.0" />
   </ItemGroup>
 
 </Project>

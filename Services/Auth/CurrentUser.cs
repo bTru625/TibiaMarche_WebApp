@@ -1,7 +1,6 @@
 using System.Security.Claims;
 using Microsoft.AspNetCore.Mvc;
 using Microsoft.AspNetCore.Mvc.Filters;
-using TibiaMarche_WebApp.Controllers;
 using TibiaMarche_WebApp.Models;
 
 namespace TibiaMarche_WebApp.Services.Auth
@@ -20,24 +19,18 @@ namespace TibiaMarche_WebApp.Services.Auth
     }
 
     /// <summary>
-    /// TODO(J - S2 "[Web] Auth"): login does not exist yet, so there is no cookie to read.
-    /// To let these pages be tried in the meantime, DEVELOPMENT ONLY: when nobody is signed in and
-    /// Dev:FallbackRole is set in appsettings.Development.json ("admin" or "buyer"), a fake user with
-    /// that role is used. In any other environment, or with the setting removed, signed-out stays
-    /// signed-out. Delete the fallback (the else-if branch) once real login is merged.
+    /// Who is signed in, read from the claims of the current request (login cookie or Firebase ID token).
+    /// Not signed in means IsAuthenticated is false.
     /// </summary>
     public class CurrentUser : ICurrentUser
     {
-        public const string DevUid = "dev-uid";
-        public const string DevEmail = "dev@tibiamarche.test";
-
         public bool IsAuthenticated { get; }
         public string? Uid { get; }
         public string? Email { get; }
         public string? Role { get; }
         public bool IsAdmin => Role == Roles.Admin;
 
-        public CurrentUser(IHttpContextAccessor accessor, IWebHostEnvironment environment, IConfiguration configuration)
+        public CurrentUser(IHttpContextAccessor accessor)
         {
             ClaimsPrincipal? principal = accessor.HttpContext?.User;
 
@@ -47,23 +40,6 @@ namespace TibiaMarche_WebApp.Services.Auth
                 Uid = principal.FindFirstValue(ClaimTypes.NameIdentifier);
                 Email = principal.FindFirstValue(ClaimTypes.Email);
                 Role = principal.FindFirstValue(ClaimTypes.Role);
-            }
-            else if (environment.IsDevelopment())
-            {
-                // TODO(DEV ONLY - DELETE BEFORE RELEASE): the role switcher in the navbar stores the chosen
-                // role in the "tm_dev_role" cookie ("guest", "buyer" or "admin"; see DevRoleController).
-                // Without the cookie, Dev:FallbackRole from appsettings.Development.json is used.
-                string? chosen = accessor.HttpContext?.Request.Cookies[DevRoleController.CookieName]
-                    ?? configuration["Dev:FallbackRole"];
-
-                if (chosen == Roles.Admin || chosen == Roles.Buyer)
-                {
-                    IsAuthenticated = true;
-                    Uid = DevUid;
-                    Email = DevEmail;
-                    Role = chosen;
-                }
-                // "guest" (or anything else) stays signed out.
             }
         }
     }

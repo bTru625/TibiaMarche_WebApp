@@ -350,26 +350,9 @@ header .tm-admin-nav .nav-link.active {
 /* Account */
 .tm-account-layout { display: grid; gap: 1rem; max-width: 36rem; }
 
-/* ---------- DEVELOPER FEATURE ONLY: navbar role switcher ----------
-   TODO(DEV ONLY - DELETE BEFORE RELEASE): delete with Views/Shared/_DevRoleSwitcher.cshtml. */
-.tm-dev-switch {
-  border: 2px dashed var(--tm-danger);
-  border-radius: var(--tm-radius-card);
-  padding: 2px 8px;
-}
-.tm-dev-switch-label {
-  font-family: var(--tm-font-display);
-  font-size: 0.75em;
-  font-weight: 600;
-  letter-spacing: 1px;
-  text-transform: uppercase;
-  color: var(--tm-danger);
-  white-space: nowrap;
-}
-
-/* ---------- Navbar layout: page links | DEV role switcher | account links ---------- */
-/* On sm and wider the two link lists share the free width equally, so the switcher sits in the
-   middle of the bar and the account links are pushed to the right edge. On a phone the collapsed
+/* ---------- Navbar layout: page links | account links ---------- */
+/* On sm and wider the two link lists share the free width equally, so the account links are
+   pushed to the right edge. On a phone the collapsed
    menu stacks in the same order. */
 @media (min-width: 576px) {
   header .navbar .tm-nav-side { flex: 1 1 0; }

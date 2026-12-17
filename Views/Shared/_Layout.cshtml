@@ -63,10 +63,6 @@
                                 <a class="nav-link @AdminActive("GoldRate")" aria-current="@AdminCurrent("GoldRate")" asp-area="" asp-controller="Admin" asp-action="GoldRate">Gold rate</a>
                             </li>
                         </ul>
-                        @* TODO(DEV ONLY - DELETE BEFORE RELEASE): developer role switcher (guest / user / admin).
-                           Delete this line, Views/Shared/_DevRoleSwitcher.cshtml, Controllers/DevRoleController.cs,
-                           wwwroot/js/dev-role.js, the .tm-dev-switch CSS, and the cookie branch in CurrentUser.cs. *@
-                        <partial name="_DevRoleSwitcher" />
                         <ul class="navbar-nav tm-nav-side tm-nav-end">
                             <li class="nav-item">
                                 @* Account page: change password and email (no currency section, admins work
@@ -117,16 +113,12 @@
                         else
                         {
                             @* Guest: no page links (no Home, no Request an item). The empty list keeps the
-                               DEV switcher in the middle. *@
+                               account links on the right. *@
                             <ul class="navbar-nav tm-nav-side"></ul>
                         }
-                        @* TODO(DEV ONLY - DELETE BEFORE RELEASE): developer role switcher (guest / user / admin).
-                           Delete this line, Views/Shared/_DevRoleSwitcher.cshtml, Controllers/DevRoleController.cs,
-                           wwwroot/js/dev-role.js, the .tm-dev-switch CSS, and the cookie branch in CurrentUser.cs. *@
-                        <partial name="_DevRoleSwitcher" />
                         <ul class="navbar-nav tm-nav-side tm-nav-end">
                             @* TODO(auth - J S2): CurrentUser is the signed-in cookie user. Until login exists it is
-                               always signed out, except in Development with Dev:FallbackRole set. *@
+                               always signed out. *@
                             @if (CurrentUser.IsAuthenticated)
                             {
                                 <li class="nav-item">
