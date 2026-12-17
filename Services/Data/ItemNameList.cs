@@ -5,7 +5,8 @@ namespace TibiaMarche_WebApp.Services.Data
     /// when needed. Android has the same list in ItemNameList.java: keep the two in step.
     ///
     /// TODO(B): the names below are PLACEHOLDERS until the real list is provided. Replace them here and
-    /// in Android's ItemNameList.java.
+    /// in Android's ItemNameList.java. Everything that uses this list picks up the change automatically:
+    /// the save-time check and the item suggestions in RequestController (see the TODOs there).
     /// </summary>
     public static class ItemNameList
     {

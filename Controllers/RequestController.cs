@@ -16,9 +16,6 @@ namespace TibiaMarche_WebApp.Controllers
     [BlockAdmin]
     public class RequestController : Controller
     {
-        // TODO(J - S2 "[Web] Auth"): replace with the real login URL (Url.Action("Login", "Auth")).
-        private const string LoginPath = "/Account/Login";
-
         private readonly RequestRepository _requests;
         private readonly ItemRepository _items;
         private readonly ICurrentUser _user;
@@ -49,11 +46,13 @@ namespace TibiaMarche_WebApp.Controllers
             // Guests log in first and come back to this form (local path only).
             if (!_user.IsAuthenticated)
             {
-                return Redirect($"{LoginPath}?returnUrl={Uri.EscapeDataString(Url.Action(nameof(Index), "Request") ?? "/Request")}");
+                string returnUrl = Url.Action(nameof(Index), "Request") ?? "/Request";
+                return RedirectToAction("Login", "Account", new { returnUrl });
             }
 
             input.ItemName = input.ItemName?.Trim();
             // Buyers may only request items on the hardcoded list (decided 2026-12-02). Save the list's spelling.
+            // TODO: ItemNameList holds PLACEHOLDER names. Update it (here and on Android) with the real list.
             string? listedName = ItemNameList.Find(input.ItemName);
             if (!string.IsNullOrEmpty(input.ItemName) && listedName == null)
             {
@@ -70,6 +69,13 @@ namespace TibiaMarche_WebApp.Controllers
 
             try
             {
+                // One OPEN request per buyer + item + server.
+                if (await _requests.HasOpenRequestAsync(_user.Uid, listedName!, input.ServerName!))
+                {
+                    ModelState.AddModelError(string.Empty, "You already have an open request for this item on this server.");
+                    return View(await BuildModelAsync(input));
+                }
+
                 await _requests.AddAsync(new RequestRecord
                 {
                     ItemName = listedName!,
@@ -100,24 +106,28 @@ namespace TibiaMarche_WebApp.Controllers
                 AccountEmail = _user.Email
             };
 
-            // Suggestions for the item box: names (and pictures) of items already in the catalogue.
-            // The box also accepts any other name, because buyers request items that were never listed.
+            // Suggestions for the item box come from ItemNameList (the only items buyers may request).
+            // TODO: ItemNameList holds PLACEHOLDER names. Update it with the real list; these suggestions follow it.
+            // Pictures are matched by name from items already in the catalogue, when there are any.
+            var images = new Dictionary<string, string?>();
             if (_items.IsConfigured)
             {
                 try
                 {
-                    model.KnownItems = (await _items.GetAllAsync())
-                        .Where(i => !string.IsNullOrWhiteSpace(i.Name))
-                        .GroupBy(i => RequestRepository.Normalise(i.Name))
-                        .Select(g => new KnownItemViewModel { Name = g.First().Name, Img = g.First().Img })
-                        .OrderBy(k => k.Name, StringComparer.OrdinalIgnoreCase)
-                        .ToList();
+                    foreach (var item in await _items.GetAllAsync())
+                    {
+                        images.TryAdd(RequestRepository.Normalise(item.Name), item.Img);
+                    }
                 }
                 catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or System.Text.Json.JsonException)
                 {
-                    _logger.LogWarning(ex, "Could not load item suggestions for the request form");
+                    _logger.LogWarning(ex, "Could not load item pictures for the request form");
                 }
             }
+            model.KnownItems = ItemNameList.All
+                .OrderBy(n => n, StringComparer.OrdinalIgnoreCase)
+                .Select(n => new KnownItemViewModel { Name = n, Img = images.GetValueOrDefault(RequestRepository.Normalise(n)) ?? string.Empty })
+                .ToList();
             return model;
         }
     }

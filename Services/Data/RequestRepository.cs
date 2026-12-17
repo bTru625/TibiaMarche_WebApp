@@ -38,6 +38,18 @@ namespace TibiaMarche_WebApp.Services.Data
             return list;
         }
 
+        /// <summary>True when this buyer already has an OPEN request for this item + server (names compared with <see cref="Normalise"/>).</summary>
+        public async Task<bool> HasOpenRequestAsync(string? buyerId, string itemName, string serverName, CancellationToken ct = default)
+        {
+            string wantedName = Normalise(itemName);
+            string wantedServer = Normalise(serverName);
+            return (await GetAllAsync(ct)).Any(r =>
+                r.Status == Request.RequestStatus.OPEN
+                && r.BuyerId == buyerId
+                && Normalise(r.ItemName) == wantedName
+                && Normalise(r.ServerName) == wantedServer);
+        }
+
         /// <summary>
         /// Marks every OPEN request for this item + server as FULFILLED. Returns how many were changed.
         /// Item names are compared with <see cref="Normalise"/>, the same rule the admin table groups by.
