@@ -17,7 +17,7 @@ namespace TibiaMarche_WebApp.Models
         private int _level;
         private int _goldPaid;
         private string? _deliverTo = null;
-        private Vocation _vocation;
+        private List<Vocation> _vocations = new List<Vocation> { Vocation.ANY };
         private Status _status;
 
         // Parameterless constructor (model binding / Firestore)
@@ -43,7 +43,7 @@ namespace TibiaMarche_WebApp.Models
             _level = level;
             _goldPaid = goldPaid;
             _deliverTo = null;   // no deliverTo on creation, unless you plan to add items that are already sold to use the app as a delivery reminder
-            _vocation = vocation;
+            _vocations = new List<Vocation> { vocation };
             _status = status;
         }
 
@@ -64,7 +64,7 @@ namespace TibiaMarche_WebApp.Models
             _level = level;
             _goldPaid = goldPaid;
             _deliverTo = null;   // no deliverTo on creation
-            _vocation = vocation;
+            _vocations = new List<Vocation> { vocation };
             _status = status;
         }
 
@@ -122,10 +122,18 @@ namespace TibiaMarche_WebApp.Models
             set { _deliverTo = value; }
         }
 
+        /// <summary>Every vocation that can use the item (ANY means all).</summary>
+        public List<Vocation> Vocations
+        {
+            get { return _vocations; }
+            set { _vocations = value ?? new List<Vocation> { Vocation.ANY }; }
+        }
+
+        /// <summary>First vocation, or ANY when there are several or none (kept for older code).</summary>
         public Vocation Vocation
         {
-            get { return _vocation; }
-            set { _vocation = value; }
+            get { return _vocations.Count == 1 ? _vocations[0] : Vocation.ANY; }
+            set { _vocations = new List<Vocation> { value }; }
         }
 
         public Status Status
@@ -136,7 +144,7 @@ namespace TibiaMarche_WebApp.Models
 
         public bool CanBeUsedBy(Vocation vocation)
         {
-            return _vocation == Vocation.ANY || _vocation == vocation;
+            return _vocations.Count == 0 || _vocations.Contains(Vocation.ANY) || _vocations.Contains(vocation);
         }
 
         public bool IsAvailable()
