@@ -15,6 +15,9 @@ namespace TibiaMarche_WebApp.Services.Firebase
         /// <summary>Realtime Database root, e.g. https://tibimarche-default-rtdb.firebaseio.com</summary>
         public string DatabaseUrl { get; set; } = string.Empty;
 
+        /// <summary>Firebase project id (W15: the audience/issuer of the ID tokens Android sends).</summary>
+        public string ProjectId { get; set; } = "tibimarche";
+
         /// <summary>Full path to the service account JSON key (user-secrets only).</summary>
         public string? ServiceAccountKeyPath { get; set; }
     }

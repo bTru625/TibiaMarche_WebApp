@@ -43,7 +43,26 @@ builder.Services.AddSingleton<IFirebaseAuthService, StubFirebaseAuthService>();
 //   User.Identity.IsAuthenticated  -> is someone logged in?
 //   User.IsInRole(Roles.Admin)     -> is it the admin?
 //   [Authorize(Roles = Roles.Admin)] on a controller -> only admins can open it
-builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationScheme)
+// W15: one default scheme that picks the right login method per request. A request with an
+// "Authorization: Bearer <Firebase ID token>" header (Android) is checked as a token; anything else uses
+// the login cookie (website). Cookie sign-in/out stay explicit on the cookie scheme.
+const string CookieOrTokenScheme = "CookieOrFirebaseToken";
+builder.Services.AddAuthentication(options =>
+    {
+        options.DefaultScheme = CookieOrTokenScheme;
+        options.DefaultSignInScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+        options.DefaultSignOutScheme = CookieAuthenticationDefaults.AuthenticationScheme;
+    })
+    .AddPolicyScheme(CookieOrTokenScheme, "Login cookie or Firebase ID token", options =>
+    {
+        options.ForwardDefaultSelector = context =>
+        {
+            string? header = context.Request.Headers.Authorization;
+            return header != null && header.StartsWith("Bearer ", StringComparison.OrdinalIgnoreCase)
+                ? FirebaseTokenVerifier.Scheme
+                : CookieAuthenticationDefaults.AuthenticationScheme;
+        };
+    })
     .AddCookie(options =>
     {
         options.LoginPath = "/Account/Login";   // not logged in -> login page (it adds ?ReturnUrl=...)
@@ -51,7 +70,29 @@ builder.Services.AddAuthentication(CookieAuthenticationDefaults.AuthenticationSc
         options.ExpireTimeSpan = TimeSpan.FromHours(8);
         options.SlidingExpiration = true;       // the 8 hours restart while the user is active
         options.Cookie.HttpOnly = true;         // JavaScript cannot read the cookie
-    });
+        // W15: /api/* answers 401 / 403 instead of redirecting to the login page.
+        options.Events.OnRedirectToLogin = context =>
+        {
+            if (context.Request.Path.StartsWithSegments("/api"))
+            {
+                context.Response.StatusCode = StatusCodes.Status401Unauthorized;
+                return Task.CompletedTask;
+            }
+            context.Response.Redirect(context.RedirectUri);
+            return Task.CompletedTask;
+        };
+        options.Events.OnRedirectToAccessDenied = context =>
+        {
+            if (context.Request.Path.StartsWithSegments("/api"))
+            {
+                context.Response.StatusCode = StatusCodes.Status403Forbidden;
+                return Task.CompletedTask;
+            }
+            context.Response.Redirect(context.RedirectUri);
+            return Task.CompletedTask;
+        };
+    })
+    .AddFirebaseBearer(builder.Configuration["Firebase:ProjectId"] ?? "tibimarche");
 
 // UserRepository talks to Firebase (Auth + Realtime Database) with HttpClient (REST API).
 builder.Services.AddHttpClient<UserRepository>();
