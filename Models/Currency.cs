@@ -22,10 +22,12 @@ namespace TibiaMarche_WebApp.Models
         { Currency.EUR, "Euros" }
     };
 
-        // 1 CAD = rate units of this currency. CAD itself is always 1.0.
+        // 1 CAD = rate units of this currency. CAD is always 1.0 (hardcoded, so it is always available).
+        // Every other currency has NO rate (not 1.0) until real rates are loaded, so a missing rate can
+        // never be shown as a wrong price.
         // Concurrent: rates are set by the exchange rate background service and read by requests.
         private static readonly ConcurrentDictionary<Currency, double> Rates =
-            new(Enum.GetValues<Currency>().Select(c => new KeyValuePair<Currency, double>(c, 1.0)));
+            new(new[] { new KeyValuePair<Currency, double>(Currency.CAD, 1.0) });
 
 
 
@@ -35,10 +37,26 @@ namespace TibiaMarche_WebApp.Models
             return DisplayNames[currency];
         }
 
-        // Returns how much of this currency equals $1 CAD
+        // Returns how much of this currency equals $1 CAD. Throws if the rate is not loaded (check HasRate first).
         public static double GetRate(this Currency currency)
         {
-            return Rates[currency];
+            if (Rates.TryGetValue(currency, out double rate))
+            {
+                return rate;
+            }
+            throw new InvalidOperationException($"No exchange rate for {currency} has been loaded yet.");
+        }
+
+        // True when this currency has a rate. Always true for CAD.
+        public static bool HasRate(this Currency currency)
+        {
+            return Rates.ContainsKey(currency);
+        }
+
+        // The currencies that can be offered right now: CAD plus every currency with a loaded rate.
+        public static List<Currency> Available()
+        {
+            return Enum.GetValues<Currency>().Where(c => Rates.ContainsKey(c)).ToList();
         }
 
         // Sets how much of this currency equals 1 CAD (Admin). CAD is fixed at 1.0

@@ -48,6 +48,8 @@ namespace TibiaMarche_WebApp.Models.ViewModels
         public string Email { get; set; } = string.Empty;
         public bool IsAdmin { get; set; }
         public Currency Currency { get; set; } = Currency.CAD;
+        /// <summary>Currencies the dropdown offers: CAD plus those with a loaded rate.</summary>
+        public List<Currency> AvailableCurrencies { get; set; } = new() { Currency.CAD };
         public string ExamplePrice { get; set; } = string.Empty;
     }
 }
