@@ -6,7 +6,7 @@
       "knight"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Abyss_Hammer.gif"
+    "image": "weapons/abyss_hammer.gif"
   },
   {
     "name": "Amber Axe",
@@ -15,7 +15,7 @@
       "knight"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Axe.gif"
+    "image": "weapons/amber_axe.gif"
   },
   {
     "name": "Amber Bludgeon",
@@ -24,7 +24,7 @@
       "knight"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Bludgeon.gif"
+    "image": "weapons/amber_bludgeon.gif"
   },
   {
     "name": "Amber Bow",
@@ -33,7 +33,7 @@
       "paladin"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Bow.gif"
+    "image": "weapons/amber_bow.gif"
   },
   {
     "name": "Amber Crossbow",
@@ -42,7 +42,7 @@
       "paladin"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Crossbow.gif"
+    "image": "weapons/amber_crossbow.gif"
   },
   {
     "name": "Amber Cudgel",
@@ -51,7 +51,7 @@
       "knight"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Cudgel.gif"
+    "image": "weapons/amber_cudgel.gif"
   },
   {
     "name": "Amber Greataxe",
@@ -60,7 +60,7 @@
       "knight"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Greataxe.gif"
+    "image": "weapons/amber_greataxe.gif"
   },
   {
     "name": "Amber Kusarigama",
@@ -69,7 +69,7 @@
       "monk"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Kusarigama.gif"
+    "image": "weapons/amber_kusarigama.gif"
   },
   {
     "name": "Amber Rod",
@@ -78,7 +78,7 @@
       "druid"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Rod.gif"
+    "image": "weapons/amber_rod.gif"
   },
   {
     "name": "Amber Sabre",
@@ -87,7 +87,7 @@
       "knight"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Sabre.gif"
+    "image": "weapons/amber_sabre.gif"
   },
   {
     "name": "Amber Slayer",
@@ -96,7 +96,7 @@
       "knight"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Slayer.gif"
+    "image": "weapons/amber_slayer.gif"
   },
   {
     "name": "Amber Staff",
@@ -109,7 +109,7 @@
       "monk"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Staff.gif"
+    "image": "weapons/amber_staff.gif"
   },
   {
     "name": "Amber Wand",
@@ -118,7 +118,7 @@
       "sorcerer"
     ],
     "level": 330,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Amber_Wand.gif"
+    "image": "weapons/amber_wand.gif"
   },
   {
     "name": "Angelic Axe",
@@ -127,7 +127,7 @@
       "knight"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Angelic_Axe.gif"
+    "image": "weapons/angelic_axe.gif"
   },
   {
     "name": "Arbalest",
@@ -136,7 +136,7 @@
       "paladin"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Arbalest.gif"
+    "image": "weapons/arbalest.gif"
   },
   {
     "name": "Arcane Staff",
@@ -149,7 +149,7 @@
       "monk"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Arcane_Staff.gif"
+    "image": "weapons/arcane_staff.gif"
   },
   {
     "name": "Assassin Dagger",
@@ -162,7 +162,7 @@
       "monk"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Assassin_Dagger.gif"
+    "image": "weapons/assassin_dagger.gif"
   },
   {
     "name": "Assassin Star",
@@ -175,7 +175,7 @@
       "monk"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Assassin_Star.gif"
+    "image": "weapons/assassin_star.gif"
   },
   {
     "name": "Axe",
@@ -188,7 +188,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe.gif"
+    "image": "weapons/axe.gif"
   },
   {
     "name": "Axe of Carving",
@@ -197,7 +197,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Carving.gif"
+    "image": "weapons/axe_of_carving.gif"
   },
   {
     "name": "Axe of Carving (Charged)",
@@ -206,7 +206,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Carving_%28Charged%29.gif"
+    "image": "weapons/axe_of_carving_charged.gif"
   },
   {
     "name": "Axe of Carving (Heavily Charged)",
@@ -215,7 +215,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Carving_%28Heavily_Charged%29.gif"
+    "image": "weapons/axe_of_carving_heavily_charged.gif"
   },
   {
     "name": "Axe of Carving (Overcharged)",
@@ -224,7 +224,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Carving_%28Overcharged%29.gif"
+    "image": "weapons/axe_of_carving_overcharged.gif"
   },
   {
     "name": "Axe of Destruction",
@@ -233,7 +233,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Destruction.gif"
+    "image": "weapons/axe_of_destruction.gif"
   },
   {
     "name": "Axe of Mayhem",
@@ -242,7 +242,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Mayhem.gif"
+    "image": "weapons/axe_of_mayhem.gif"
   },
   {
     "name": "Axe of Mayhem (Charged)",
@@ -251,7 +251,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Mayhem_%28Charged%29.gif"
+    "image": "weapons/axe_of_mayhem_charged.gif"
   },
   {
     "name": "Axe of Mayhem (Heavily Charged)",
@@ -260,7 +260,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Mayhem_%28Heavily_Charged%29.gif"
+    "image": "weapons/axe_of_mayhem_heavily_charged.gif"
   },
   {
     "name": "Axe of Mayhem (Overcharged)",
@@ -269,7 +269,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Mayhem_%28Overcharged%29.gif"
+    "image": "weapons/axe_of_mayhem_overcharged.gif"
   },
   {
     "name": "Axe of Remedy",
@@ -278,7 +278,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Remedy.gif"
+    "image": "weapons/axe_of_remedy.gif"
   },
   {
     "name": "Axe of Remedy (Charged)",
@@ -287,7 +287,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Remedy_%28Charged%29.gif"
+    "image": "weapons/axe_of_remedy_charged.gif"
   },
   {
     "name": "Axe of Remedy (Heavily Charged)",
@@ -296,7 +296,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Remedy_%28Heavily_Charged%29.gif"
+    "image": "weapons/axe_of_remedy_heavily_charged.gif"
   },
   {
     "name": "Axe of Remedy (Overcharged)",
@@ -305,7 +305,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Axe_of_Remedy_%28Overcharged%29.gif"
+    "image": "weapons/axe_of_remedy_overcharged.gif"
   },
   {
     "name": "Bambus Jo",
@@ -314,7 +314,7 @@
       "monk"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bambus_Jo.gif"
+    "image": "weapons/bambus_jo.gif"
   },
   {
     "name": "Banana Staff",
@@ -327,7 +327,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Banana_Staff.gif"
+    "image": "weapons/banana_staff.gif"
   },
   {
     "name": "Barbarian Axe",
@@ -340,7 +340,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Barbarian_Axe.gif"
+    "image": "weapons/barbarian_axe.gif"
   },
   {
     "name": "Battle Axe",
@@ -349,7 +349,7 @@
       "knight"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Battle_Axe.gif"
+    "image": "weapons/battle_axe.gif"
   },
   {
     "name": "Battle Hammer",
@@ -362,7 +362,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Battle_Hammer.gif"
+    "image": "weapons/battle_hammer.gif"
   },
   {
     "name": "Beastslayer Axe",
@@ -375,7 +375,7 @@
       "monk"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Beastslayer_Axe.gif"
+    "image": "weapons/beastslayer_axe.gif"
   },
   {
     "name": "Berserker",
@@ -384,7 +384,7 @@
       "knight"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Berserker.gif"
+    "image": "weapons/berserker.gif"
   },
   {
     "name": "Blacksteel Sword",
@@ -393,7 +393,7 @@
       "knight"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blacksteel_Sword.gif"
+    "image": "weapons/blacksteel_sword.gif"
   },
   {
     "name": "Blade of Carving",
@@ -402,7 +402,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Carving.gif"
+    "image": "weapons/blade_of_carving.gif"
   },
   {
     "name": "Blade of Carving (Charged)",
@@ -411,7 +411,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Carving_%28Charged%29.gif"
+    "image": "weapons/blade_of_carving_charged.gif"
   },
   {
     "name": "Blade of Carving (Heavily Charged)",
@@ -420,7 +420,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Carving_%28Heavily_Charged%29.gif"
+    "image": "weapons/blade_of_carving_heavily_charged.gif"
   },
   {
     "name": "Blade of Carving (Overcharged)",
@@ -429,7 +429,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Carving_%28Overcharged%29.gif"
+    "image": "weapons/blade_of_carving_overcharged.gif"
   },
   {
     "name": "Blade of Corruption",
@@ -442,7 +442,7 @@
       "monk"
     ],
     "level": 82,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Corruption.gif"
+    "image": "weapons/blade_of_corruption.gif"
   },
   {
     "name": "Blade of Destruction",
@@ -451,7 +451,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Destruction.gif"
+    "image": "weapons/blade_of_destruction.gif"
   },
   {
     "name": "Blade of Mayhem",
@@ -460,7 +460,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Mayhem.gif"
+    "image": "weapons/blade_of_mayhem.gif"
   },
   {
     "name": "Blade of Mayhem (Charged)",
@@ -469,7 +469,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Mayhem_%28Charged%29.gif"
+    "image": "weapons/blade_of_mayhem_charged.gif"
   },
   {
     "name": "Blade of Mayhem (Heavily Charged)",
@@ -478,7 +478,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Mayhem_%28Heavily_Charged%29.gif"
+    "image": "weapons/blade_of_mayhem_heavily_charged.gif"
   },
   {
     "name": "Blade of Mayhem (Overcharged)",
@@ -487,7 +487,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Mayhem_%28Overcharged%29.gif"
+    "image": "weapons/blade_of_mayhem_overcharged.gif"
   },
   {
     "name": "Blade of Remedy",
@@ -496,7 +496,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Remedy.gif"
+    "image": "weapons/blade_of_remedy.gif"
   },
   {
     "name": "Blade of Remedy (Charged)",
@@ -505,7 +505,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Remedy_%28Charged%29.gif"
+    "image": "weapons/blade_of_remedy_charged.gif"
   },
   {
     "name": "Blade of Remedy (Heavily Charged)",
@@ -514,7 +514,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Remedy_%28Heavily_Charged%29.gif"
+    "image": "weapons/blade_of_remedy_heavily_charged.gif"
   },
   {
     "name": "Blade of Remedy (Overcharged)",
@@ -523,7 +523,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blade_of_Remedy_%28Overcharged%29.gif"
+    "image": "weapons/blade_of_remedy_overcharged.gif"
   },
   {
     "name": "Blessed Sceptre",
@@ -536,7 +536,7 @@
       "monk"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blessed_Sceptre.gif"
+    "image": "weapons/blessed_sceptre.gif"
   },
   {
     "name": "Bloody Edge",
@@ -549,7 +549,7 @@
       "monk"
     ],
     "level": 55,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bloody_Edge.gif"
+    "image": "weapons/bloody_edge.gif"
   },
   {
     "name": "Blue Spell Wand",
@@ -562,7 +562,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Blue_Spell_Wand.gif"
+    "image": "weapons/blue_spell_wand.gif"
   },
   {
     "name": "Bone Club",
@@ -575,7 +575,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bone_Club.gif"
+    "image": "weapons/bone_club.gif"
   },
   {
     "name": "Bonebreaker",
@@ -584,7 +584,7 @@
       "knight"
     ],
     "level": 55,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bonebreaker.gif"
+    "image": "weapons/bonebreaker.gif"
   },
   {
     "name": "Bow",
@@ -597,7 +597,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow.gif"
+    "image": "weapons/bow.gif"
   },
   {
     "name": "Bow of Carving",
@@ -606,7 +606,7 @@
       "paladin"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Carving.gif"
+    "image": "weapons/bow_of_carving.gif"
   },
   {
     "name": "Bow of Carving (Charged)",
@@ -615,7 +615,7 @@
       "paladin"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Carving_%28Charged%29.gif"
+    "image": "weapons/bow_of_carving_charged.gif"
   },
   {
     "name": "Bow of Carving (Heavily Charged)",
@@ -624,7 +624,7 @@
       "paladin"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Carving_%28Heavily_Charged%29.gif"
+    "image": "weapons/bow_of_carving_heavily_charged.gif"
   },
   {
     "name": "Bow of Carving (Overcharged)",
@@ -633,7 +633,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Carving_%28Overcharged%29.gif"
+    "image": "weapons/bow_of_carving_overcharged.gif"
   },
   {
     "name": "Bow of Cataclysm",
@@ -642,7 +642,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Cataclysm.gif"
+    "image": "weapons/bow_of_cataclysm.gif"
   },
   {
     "name": "Bow of Destruction",
@@ -651,7 +651,7 @@
       "paladin"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Destruction.gif"
+    "image": "weapons/bow_of_destruction.gif"
   },
   {
     "name": "Bow of Mayhem",
@@ -660,7 +660,7 @@
       "paladin"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Mayhem.gif"
+    "image": "weapons/bow_of_mayhem.gif"
   },
   {
     "name": "Bow of Mayhem (Charged)",
@@ -669,7 +669,7 @@
       "paladin"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Mayhem_%28Charged%29.gif"
+    "image": "weapons/bow_of_mayhem_charged.gif"
   },
   {
     "name": "Bow of Mayhem (Heavily Charged)",
@@ -678,7 +678,7 @@
       "paladin"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Mayhem_%28Heavily_Charged%29.gif"
+    "image": "weapons/bow_of_mayhem_heavily_charged.gif"
   },
   {
     "name": "Bow of Mayhem (Overcharged)",
@@ -687,7 +687,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Mayhem_%28Overcharged%29.gif"
+    "image": "weapons/bow_of_mayhem_overcharged.gif"
   },
   {
     "name": "Bow of Remedy",
@@ -696,7 +696,7 @@
       "paladin"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Remedy.gif"
+    "image": "weapons/bow_of_remedy.gif"
   },
   {
     "name": "Bow of Remedy (Charged)",
@@ -705,7 +705,7 @@
       "paladin"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Remedy_%28Charged%29.gif"
+    "image": "weapons/bow_of_remedy_charged.gif"
   },
   {
     "name": "Bow of Remedy (Heavily Charged)",
@@ -714,7 +714,7 @@
       "paladin"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Remedy_%28Heavily_Charged%29.gif"
+    "image": "weapons/bow_of_remedy_heavily_charged.gif"
   },
   {
     "name": "Bow of Remedy (Overcharged)",
@@ -723,7 +723,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bow_of_Remedy_%28Overcharged%29.gif"
+    "image": "weapons/bow_of_remedy_overcharged.gif"
   },
   {
     "name": "Bright Sword",
@@ -736,7 +736,7 @@
       "monk"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Bright_Sword.gif"
+    "image": "weapons/bright_sword.gif"
   },
   {
     "name": "Broadsword",
@@ -745,7 +745,7 @@
       "knight"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Broadsword.gif"
+    "image": "weapons/broadsword.gif"
   },
   {
     "name": "Broken Iks Spear",
@@ -758,7 +758,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Broken_Iks_Spear.gif"
+    "image": "weapons/broken_iks_spear.gif"
   },
   {
     "name": "Broken Macuahuitl",
@@ -771,7 +771,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Broken_Macuahuitl.gif"
+    "image": "weapons/broken_macuahuitl.gif"
   },
   {
     "name": "Brutetamer's Staff",
@@ -784,7 +784,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Brutetamer%27s_Staff.gif"
+    "image": "weapons/brutetamer_s_staff.gif"
   },
   {
     "name": "Butcher's Axe",
@@ -797,7 +797,7 @@
       "monk"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Butcher%27s_Axe.gif"
+    "image": "weapons/butcher_s_axe.gif"
   },
   {
     "name": "Carlin Sword",
@@ -810,7 +810,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Carlin_Sword.gif"
+    "image": "weapons/carlin_sword.gif"
   },
   {
     "name": "Chain Bolter",
@@ -819,7 +819,7 @@
       "paladin"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chain_Bolter.gif"
+    "image": "weapons/chain_bolter.gif"
   },
   {
     "name": "Chaos Mace",
@@ -832,7 +832,7 @@
       "monk"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chaos_Mace.gif"
+    "image": "weapons/chaos_mace.gif"
   },
   {
     "name": "Chopper of Carving",
@@ -841,7 +841,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Carving.gif"
+    "image": "weapons/chopper_of_carving.gif"
   },
   {
     "name": "Chopper of Carving (Charged)",
@@ -850,7 +850,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Carving_%28Charged%29.gif"
+    "image": "weapons/chopper_of_carving_charged.gif"
   },
   {
     "name": "Chopper of Carving (Heavily Charged)",
@@ -859,7 +859,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Carving_%28Heavily_Charged%29.gif"
+    "image": "weapons/chopper_of_carving_heavily_charged.gif"
   },
   {
     "name": "Chopper of Carving (Overcharged)",
@@ -868,7 +868,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Carving_%28Overcharged%29.gif"
+    "image": "weapons/chopper_of_carving_overcharged.gif"
   },
   {
     "name": "Chopper of Destruction",
@@ -877,7 +877,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Destruction.gif"
+    "image": "weapons/chopper_of_destruction.gif"
   },
   {
     "name": "Chopper of Mayhem",
@@ -886,7 +886,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Mayhem.gif"
+    "image": "weapons/chopper_of_mayhem.gif"
   },
   {
     "name": "Chopper of Mayhem (Charged)",
@@ -895,7 +895,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Mayhem_%28Charged%29.gif"
+    "image": "weapons/chopper_of_mayhem_charged.gif"
   },
   {
     "name": "Chopper of Mayhem (Heavily Charged)",
@@ -904,7 +904,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Mayhem_%28Heavily_Charged%29.gif"
+    "image": "weapons/chopper_of_mayhem_heavily_charged.gif"
   },
   {
     "name": "Chopper of Mayhem (Overcharged)",
@@ -913,7 +913,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Mayhem_%28Overcharged%29.gif"
+    "image": "weapons/chopper_of_mayhem_overcharged.gif"
   },
   {
     "name": "Chopper of Remedy",
@@ -922,7 +922,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Remedy.gif"
+    "image": "weapons/chopper_of_remedy.gif"
   },
   {
     "name": "Chopper of Remedy (Charged)",
@@ -931,7 +931,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Remedy_%28Charged%29.gif"
+    "image": "weapons/chopper_of_remedy_charged.gif"
   },
   {
     "name": "Chopper of Remedy (Heavily Charged)",
@@ -940,7 +940,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Remedy_%28Heavily_Charged%29.gif"
+    "image": "weapons/chopper_of_remedy_heavily_charged.gif"
   },
   {
     "name": "Chopper of Remedy (Overcharged)",
@@ -949,7 +949,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Chopper_of_Remedy_%28Overcharged%29.gif"
+    "image": "weapons/chopper_of_remedy_overcharged.gif"
   },
   {
     "name": "Clerical Mace",
@@ -962,7 +962,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Clerical_Mace.gif"
+    "image": "weapons/clerical_mace.gif"
   },
   {
     "name": "Club",
@@ -975,7 +975,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Club.gif"
+    "image": "weapons/club.gif"
   },
   {
     "name": "Club of the Fury",
@@ -988,7 +988,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Club_of_the_Fury.gif"
+    "image": "weapons/club_of_the_fury.gif"
   },
   {
     "name": "Cobra Axe",
@@ -997,7 +997,7 @@
       "knight"
     ],
     "level": 220,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Cobra_Axe.gif"
+    "image": "weapons/cobra_axe.gif"
   },
   {
     "name": "Cobra Bo",
@@ -1006,7 +1006,7 @@
       "monk"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Cobra_Bo.gif"
+    "image": "weapons/cobra_bo.gif"
   },
   {
     "name": "Cobra Club",
@@ -1015,7 +1015,7 @@
       "knight"
     ],
     "level": 220,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Cobra_Club.gif"
+    "image": "weapons/cobra_club.gif"
   },
   {
     "name": "Cobra Crossbow",
@@ -1024,7 +1024,7 @@
       "paladin"
     ],
     "level": 220,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Cobra_Crossbow.gif"
+    "image": "weapons/cobra_crossbow.gif"
   },
   {
     "name": "Cobra Rod",
@@ -1033,7 +1033,7 @@
       "druid"
     ],
     "level": 220,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Cobra_Rod.gif"
+    "image": "weapons/cobra_rod.gif"
   },
   {
     "name": "Cobra Sword",
@@ -1042,7 +1042,7 @@
       "knight"
     ],
     "level": 220,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Cobra_Sword.gif"
+    "image": "weapons/cobra_sword.gif"
   },
   {
     "name": "Cobra Wand",
@@ -1051,7 +1051,7 @@
       "sorcerer"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Cobra_Wand.gif"
+    "image": "weapons/cobra_wand.gif"
   },
   {
     "name": "Combat Knife",
@@ -1064,7 +1064,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Combat_Knife.gif"
+    "image": "weapons/combat_knife.gif"
   },
   {
     "name": "Composite Hornbow",
@@ -1073,7 +1073,7 @@
       "paladin"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Composite_Hornbow.gif"
+    "image": "weapons/composite_hornbow.gif"
   },
   {
     "name": "Conjurer Wand",
@@ -1086,7 +1086,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Conjurer_Wand.gif"
+    "image": "weapons/conjurer_wand.gif"
   },
   {
     "name": "Cowtana",
@@ -1099,7 +1099,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Cowtana.gif"
+    "image": "weapons/cowtana.gif"
   },
   {
     "name": "Cranial Basher",
@@ -1112,7 +1112,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Cranial_Basher.gif"
+    "image": "weapons/cranial_basher.gif"
   },
   {
     "name": "Crimson Sword",
@@ -1125,7 +1125,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crimson_Sword.gif"
+    "image": "weapons/crimson_sword.gif"
   },
   {
     "name": "Crossbow",
@@ -1138,7 +1138,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow.gif"
+    "image": "weapons/crossbow.gif"
   },
   {
     "name": "Crossbow of Carving",
@@ -1147,7 +1147,7 @@
       "paladin"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Carving.gif"
+    "image": "weapons/crossbow_of_carving.gif"
   },
   {
     "name": "Crossbow of Carving (Charged)",
@@ -1156,7 +1156,7 @@
       "paladin"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Carving_%28Charged%29.gif"
+    "image": "weapons/crossbow_of_carving_charged.gif"
   },
   {
     "name": "Crossbow of Carving (Heavily Charged)",
@@ -1165,7 +1165,7 @@
       "paladin"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Carving_%28Heavily_Charged%29.gif"
+    "image": "weapons/crossbow_of_carving_heavily_charged.gif"
   },
   {
     "name": "Crossbow of Carving (Overcharged)",
@@ -1174,7 +1174,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Carving_%28Overcharged%29.gif"
+    "image": "weapons/crossbow_of_carving_overcharged.gif"
   },
   {
     "name": "Crossbow of Destruction",
@@ -1183,7 +1183,7 @@
       "paladin"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Destruction.gif"
+    "image": "weapons/crossbow_of_destruction.gif"
   },
   {
     "name": "Crossbow of Mayhem",
@@ -1192,7 +1192,7 @@
       "paladin"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Mayhem.gif"
+    "image": "weapons/crossbow_of_mayhem.gif"
   },
   {
     "name": "Crossbow of Mayhem (Charged)",
@@ -1201,7 +1201,7 @@
       "paladin"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Mayhem_%28Charged%29.gif"
+    "image": "weapons/crossbow_of_mayhem_charged.gif"
   },
   {
     "name": "Crossbow of Mayhem (Heavily Charged)",
@@ -1210,7 +1210,7 @@
       "paladin"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Mayhem_%28Heavily_Charged%29.gif"
+    "image": "weapons/crossbow_of_mayhem_heavily_charged.gif"
   },
   {
     "name": "Crossbow of Mayhem (Overcharged)",
@@ -1219,7 +1219,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Mayhem_%28Overcharged%29.gif"
+    "image": "weapons/crossbow_of_mayhem_overcharged.gif"
   },
   {
     "name": "Crossbow of Remedy",
@@ -1228,7 +1228,7 @@
       "paladin"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Remedy.gif"
+    "image": "weapons/crossbow_of_remedy.gif"
   },
   {
     "name": "Crossbow of Remedy (Charged)",
@@ -1237,7 +1237,7 @@
       "paladin"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Remedy_%28Charged%29.gif"
+    "image": "weapons/crossbow_of_remedy_charged.gif"
   },
   {
     "name": "Crossbow of Remedy (Heavily Charged)",
@@ -1246,7 +1246,7 @@
       "paladin"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Remedy_%28Heavily_Charged%29.gif"
+    "image": "weapons/crossbow_of_remedy_heavily_charged.gif"
   },
   {
     "name": "Crossbow of Remedy (Overcharged)",
@@ -1255,7 +1255,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crossbow_of_Remedy_%28Overcharged%29.gif"
+    "image": "weapons/crossbow_of_remedy_overcharged.gif"
   },
   {
     "name": "Crowbar",
@@ -1268,7 +1268,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crowbar.gif"
+    "image": "weapons/crowbar.gif"
   },
   {
     "name": "Crude Umbral Axe",
@@ -1277,7 +1277,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crude_Umbral_Axe.gif"
+    "image": "weapons/crude_umbral_axe.gif"
   },
   {
     "name": "Crude Umbral Blade",
@@ -1286,7 +1286,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crude_Umbral_Blade.gif"
+    "image": "weapons/crude_umbral_blade.gif"
   },
   {
     "name": "Crude Umbral Bow",
@@ -1295,7 +1295,7 @@
       "paladin"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crude_Umbral_Bow.gif"
+    "image": "weapons/crude_umbral_bow.gif"
   },
   {
     "name": "Crude Umbral Chopper",
@@ -1304,7 +1304,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crude_Umbral_Chopper.gif"
+    "image": "weapons/crude_umbral_chopper.gif"
   },
   {
     "name": "Crude Umbral Crossbow",
@@ -1313,7 +1313,7 @@
       "paladin"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crude_Umbral_Crossbow.gif"
+    "image": "weapons/crude_umbral_crossbow.gif"
   },
   {
     "name": "Crude Umbral Hammer",
@@ -1322,7 +1322,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crude_Umbral_Hammer.gif"
+    "image": "weapons/crude_umbral_hammer.gif"
   },
   {
     "name": "Crude Umbral Katar",
@@ -1331,7 +1331,7 @@
       "monk"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crude_Umbral_Katar.gif"
+    "image": "weapons/crude_umbral_katar.gif"
   },
   {
     "name": "Crude Umbral Mace",
@@ -1340,7 +1340,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crude_Umbral_Mace.gif"
+    "image": "weapons/crude_umbral_mace.gif"
   },
   {
     "name": "Crude Umbral Slayer",
@@ -1349,7 +1349,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crude_Umbral_Slayer.gif"
+    "image": "weapons/crude_umbral_slayer.gif"
   },
   {
     "name": "Crypt Bile",
@@ -1358,7 +1358,7 @@
       "sorcerer"
     ],
     "level": 450,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crypt_Bile.gif"
+    "image": "weapons/crypt_bile.gif"
   },
   {
     "name": "Crypt Jaw",
@@ -1367,7 +1367,7 @@
       "druid"
     ],
     "level": 450,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crypt_Jaw.gif"
+    "image": "weapons/crypt_jaw.gif"
   },
   {
     "name": "Crypt Spine",
@@ -1376,7 +1376,7 @@
       "paladin"
     ],
     "level": 450,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crypt_Spine.gif"
+    "image": "weapons/crypt_spine.gif"
   },
   {
     "name": "Crypt Strike",
@@ -1385,7 +1385,7 @@
       "monk"
     ],
     "level": 450,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crypt_Strike.gif"
+    "image": "weapons/crypt_strike.gif"
   },
   {
     "name": "Crystal Crossbow",
@@ -1394,7 +1394,7 @@
       "paladin"
     ],
     "level": 90,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crystal_Crossbow.gif"
+    "image": "weapons/crystal_crossbow.gif"
   },
   {
     "name": "Crystal Mace",
@@ -1407,7 +1407,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crystal_Mace.gif"
+    "image": "weapons/crystal_mace.gif"
   },
   {
     "name": "Crystal Sword",
@@ -1416,7 +1416,7 @@
       "knight"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crystal_Sword.gif"
+    "image": "weapons/crystal_sword.gif"
   },
   {
     "name": "Crystalline Axe",
@@ -1429,7 +1429,7 @@
       "monk"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crystalline_Axe.gif"
+    "image": "weapons/crystalline_axe.gif"
   },
   {
     "name": "Crystalline Sword",
@@ -1442,7 +1442,7 @@
       "monk"
     ],
     "level": 62,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Crystalline_Sword.gif"
+    "image": "weapons/crystalline_sword.gif"
   },
   {
     "name": "Dagger",
@@ -1455,7 +1455,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Dagger.gif"
+    "image": "weapons/dagger.gif"
   },
   {
     "name": "Daramian Axe",
@@ -1468,7 +1468,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Daramian_Axe.gif"
+    "image": "weapons/daramian_axe.gif"
   },
   {
     "name": "Daramian Mace",
@@ -1481,7 +1481,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Daramian_Mace.gif"
+    "image": "weapons/daramian_mace.gif"
   },
   {
     "name": "Daramian Waraxe",
@@ -1490,7 +1490,7 @@
       "knight"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Daramian_Waraxe.gif"
+    "image": "weapons/daramian_waraxe.gif"
   },
   {
     "name": "Dark Trinity Mace",
@@ -1503,7 +1503,7 @@
       "monk"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Dark_Trinity_Mace.gif"
+    "image": "weapons/dark_trinity_mace.gif"
   },
   {
     "name": "Deepling Axe",
@@ -1516,7 +1516,7 @@
       "monk"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Deepling_Axe.gif"
+    "image": "weapons/deepling_axe.gif"
   },
   {
     "name": "Deepling Ceremonial Dagger",
@@ -1526,7 +1526,7 @@
       "druid"
     ],
     "level": 180,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Deepling_Ceremonial_Dagger.gif"
+    "image": "weapons/deepling_ceremonial_dagger.gif"
   },
   {
     "name": "Deepling Fork",
@@ -1536,7 +1536,7 @@
       "druid"
     ],
     "level": 230,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Deepling_Fork.gif"
+    "image": "weapons/deepling_fork.gif"
   },
   {
     "name": "Deepling Squelcher",
@@ -1549,7 +1549,7 @@
       "monk"
     ],
     "level": 48,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Deepling_Squelcher.gif"
+    "image": "weapons/deepling_squelcher.gif"
   },
   {
     "name": "Deepling Staff",
@@ -1562,7 +1562,7 @@
       "monk"
     ],
     "level": 38,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Deepling_Staff.gif"
+    "image": "weapons/deepling_staff.gif"
   },
   {
     "name": "Demonbone",
@@ -1575,7 +1575,7 @@
       "monk"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Demonbone.gif"
+    "image": "weapons/demonbone.gif"
   },
   {
     "name": "Demonrage Sword",
@@ -1584,7 +1584,7 @@
       "knight"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Demonrage_Sword.gif"
+    "image": "weapons/demonrage_sword.gif"
   },
   {
     "name": "Demonwing Axe",
@@ -1593,7 +1593,7 @@
       "knight"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Demonwing_Axe.gif"
+    "image": "weapons/demonwing_axe.gif"
   },
   {
     "name": "Depth Claws",
@@ -1602,7 +1602,7 @@
       "monk"
     ],
     "level": 135,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Depth_Claws.gif"
+    "image": "weapons/depth_claws.gif"
   },
   {
     "name": "Diamond Sceptre",
@@ -1615,7 +1615,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Diamond_Sceptre.gif"
+    "image": "weapons/diamond_sceptre.gif"
   },
   {
     "name": "Djinn Blade",
@@ -1628,7 +1628,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Djinn_Blade.gif"
+    "image": "weapons/djinn_blade.gif"
   },
   {
     "name": "Double Axe",
@@ -1637,7 +1637,7 @@
       "knight"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Double_Axe.gif"
+    "image": "weapons/double_axe.gif"
   },
   {
     "name": "Drachaku",
@@ -1646,7 +1646,7 @@
       "monk"
     ],
     "level": 90,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Drachaku.gif"
+    "image": "weapons/drachaku.gif"
   },
   {
     "name": "Dragon Hammer",
@@ -1659,7 +1659,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Dragon_Hammer.gif"
+    "image": "weapons/dragon_hammer.gif"
   },
   {
     "name": "Dragon Lance",
@@ -1672,7 +1672,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Dragon_Lance.gif"
+    "image": "weapons/dragon_lance.gif"
   },
   {
     "name": "Dragon Slayer",
@@ -1681,7 +1681,7 @@
       "knight"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Dragon_Slayer.gif"
+    "image": "weapons/dragon_slayer.gif"
   },
   {
     "name": "Dragonbone Staff",
@@ -1694,7 +1694,7 @@
       "monk"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Dragonbone_Staff.gif"
+    "image": "weapons/dragonbone_staff.gif"
   },
   {
     "name": "Draining Inferniarch Arbalest",
@@ -1703,7 +1703,7 @@
       "paladin"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Arbalest.gif"
+    "image": "weapons/draining_inferniarch_arbalest.gif"
   },
   {
     "name": "Draining Inferniarch Battleaxe",
@@ -1712,7 +1712,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Battleaxe.gif"
+    "image": "weapons/draining_inferniarch_battleaxe.gif"
   },
   {
     "name": "Draining Inferniarch Blade",
@@ -1721,7 +1721,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Blade.gif"
+    "image": "weapons/draining_inferniarch_blade.gif"
   },
   {
     "name": "Draining Inferniarch Bow",
@@ -1730,7 +1730,7 @@
       "paladin"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Bow.gif"
+    "image": "weapons/draining_inferniarch_bow.gif"
   },
   {
     "name": "Draining Inferniarch Claws",
@@ -1739,7 +1739,7 @@
       "monk"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Claws.gif"
+    "image": "weapons/draining_inferniarch_claws.gif"
   },
   {
     "name": "Draining Inferniarch Flail",
@@ -1748,7 +1748,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Flail.gif"
+    "image": "weapons/draining_inferniarch_flail.gif"
   },
   {
     "name": "Draining Inferniarch Greataxe",
@@ -1757,7 +1757,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Greataxe.gif"
+    "image": "weapons/draining_inferniarch_greataxe.gif"
   },
   {
     "name": "Draining Inferniarch Rod",
@@ -1766,7 +1766,7 @@
       "druid"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Rod.gif"
+    "image": "weapons/draining_inferniarch_rod.gif"
   },
   {
     "name": "Draining Inferniarch Slayer",
@@ -1775,7 +1775,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Slayer.gif"
+    "image": "weapons/draining_inferniarch_slayer.gif"
   },
   {
     "name": "Draining Inferniarch Wand",
@@ -1784,7 +1784,7 @@
       "sorcerer"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Wand.gif"
+    "image": "weapons/draining_inferniarch_wand.gif"
   },
   {
     "name": "Draining Inferniarch Warhammer",
@@ -1793,7 +1793,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Draining_Inferniarch_Warhammer.gif"
+    "image": "weapons/draining_inferniarch_warhammer.gif"
   },
   {
     "name": "Drakinata",
@@ -1806,7 +1806,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Drakinata.gif"
+    "image": "weapons/drakinata.gif"
   },
   {
     "name": "Dreaded Cleaver",
@@ -1819,7 +1819,7 @@
       "monk"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Dreaded_Cleaver.gif"
+    "image": "weapons/dreaded_cleaver.gif"
   },
   {
     "name": "Dream Blossom Staff",
@@ -1829,7 +1829,7 @@
       "druid"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Dream_Blossom_Staff.gif"
+    "image": "weapons/dream_blossom_staff.gif"
   },
   {
     "name": "Dwarven Axe",
@@ -1842,7 +1842,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Dwarven_Axe.gif"
+    "image": "weapons/dwarven_axe.gif"
   },
   {
     "name": "Earth Barbarian Axe",
@@ -1855,7 +1855,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Barbarian_Axe.gif"
+    "image": "weapons/earth_barbarian_axe.gif"
   },
   {
     "name": "Earth Blacksteel Sword",
@@ -1864,7 +1864,7 @@
       "knight"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Blacksteel_Sword.gif"
+    "image": "weapons/earth_blacksteel_sword.gif"
   },
   {
     "name": "Earth Clerical Mace",
@@ -1877,7 +1877,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Clerical_Mace.gif"
+    "image": "weapons/earth_clerical_mace.gif"
   },
   {
     "name": "Earth Cranial Basher",
@@ -1890,7 +1890,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Cranial_Basher.gif"
+    "image": "weapons/earth_cranial_basher.gif"
   },
   {
     "name": "Earth Crystal Mace",
@@ -1903,7 +1903,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Crystal_Mace.gif"
+    "image": "weapons/earth_crystal_mace.gif"
   },
   {
     "name": "Earth Dragon Slayer",
@@ -1912,7 +1912,7 @@
       "knight"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Dragon_Slayer.gif"
+    "image": "weapons/earth_dragon_slayer.gif"
   },
   {
     "name": "Earth Headchopper",
@@ -1921,7 +1921,7 @@
       "knight"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Headchopper.gif"
+    "image": "weapons/earth_headchopper.gif"
   },
   {
     "name": "Earth Heroic Axe",
@@ -1934,7 +1934,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Heroic_Axe.gif"
+    "image": "weapons/earth_heroic_axe.gif"
   },
   {
     "name": "Earth Knight Axe",
@@ -1947,7 +1947,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Knight_Axe.gif"
+    "image": "weapons/earth_knight_axe.gif"
   },
   {
     "name": "Earth Mystic Blade",
@@ -1960,7 +1960,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Mystic_Blade.gif"
+    "image": "weapons/earth_mystic_blade.gif"
   },
   {
     "name": "Earth Orcish Maul",
@@ -1973,7 +1973,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Orcish_Maul.gif"
+    "image": "weapons/earth_orcish_maul.gif"
   },
   {
     "name": "Earth Relic Sword",
@@ -1986,7 +1986,7 @@
       "monk"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Relic_Sword.gif"
+    "image": "weapons/earth_relic_sword.gif"
   },
   {
     "name": "Earth Spike Sword",
@@ -1999,7 +1999,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_Spike_Sword.gif"
+    "image": "weapons/earth_spike_sword.gif"
   },
   {
     "name": "Earth War Axe",
@@ -2008,7 +2008,7 @@
       "knight"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_War_Axe.gif"
+    "image": "weapons/earth_war_axe.gif"
   },
   {
     "name": "Earth War Hammer",
@@ -2017,7 +2017,7 @@
       "knight"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Earth_War_Hammer.gif"
+    "image": "weapons/earth_war_hammer.gif"
   },
   {
     "name": "Eldritch Bow",
@@ -2026,7 +2026,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Eldritch_Bow.gif"
+    "image": "weapons/eldritch_bow.gif"
   },
   {
     "name": "Eldritch Claymore",
@@ -2035,7 +2035,7 @@
       "knight"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Eldritch_Claymore.gif"
+    "image": "weapons/eldritch_claymore.gif"
   },
   {
     "name": "Eldritch Crescent Moon Spade",
@@ -2044,7 +2044,7 @@
       "monk"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Eldritch_Crescent_Moon_Spade.gif"
+    "image": "weapons/eldritch_crescent_moon_spade.gif"
   },
   {
     "name": "Eldritch Greataxe",
@@ -2053,7 +2053,7 @@
       "knight"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Eldritch_Greataxe.gif"
+    "image": "weapons/eldritch_greataxe.gif"
   },
   {
     "name": "Eldritch Rod",
@@ -2062,7 +2062,7 @@
       "druid"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Eldritch_Rod.gif"
+    "image": "weapons/eldritch_rod.gif"
   },
   {
     "name": "Eldritch Wand",
@@ -2071,7 +2071,7 @@
       "sorcerer"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Eldritch_Wand.gif"
+    "image": "weapons/eldritch_wand.gif"
   },
   {
     "name": "Eldritch Warmace",
@@ -2080,7 +2080,7 @@
       "knight"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Eldritch_Warmace.gif"
+    "image": "weapons/eldritch_warmace.gif"
   },
   {
     "name": "Elethriel's Elemental Bow",
@@ -2089,7 +2089,7 @@
       "paladin"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Elethriel%27s_Elemental_Bow.gif"
+    "image": "weapons/elethriel_s_elemental_bow.gif"
   },
   {
     "name": "Elven Wand",
@@ -2102,7 +2102,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Elven_Wand.gif"
+    "image": "weapons/elven_wand.gif"
   },
   {
     "name": "Elvish Bow",
@@ -2115,7 +2115,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Elvish_Bow.gif"
+    "image": "weapons/elvish_bow.gif"
   },
   {
     "name": "Emerald Sword",
@@ -2128,7 +2128,7 @@
       "monk"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Emerald_Sword.gif"
+    "image": "weapons/emerald_sword.gif"
   },
   {
     "name": "Enchanted Spear",
@@ -2141,7 +2141,7 @@
       "monk"
     ],
     "level": 42,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Enchanted_Spear.gif"
+    "image": "weapons/enchanted_spear.gif"
   },
   {
     "name": "Enchanted Staff",
@@ -2154,7 +2154,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Enchanted_Staff.gif"
+    "image": "weapons/enchanted_staff.gif"
   },
   {
     "name": "Energized Demonbone",
@@ -2167,7 +2167,7 @@
       "monk"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energized_Demonbone.gif"
+    "image": "weapons/energized_demonbone.gif"
   },
   {
     "name": "Energized Limb",
@@ -2177,7 +2177,7 @@
       "druid"
     ],
     "level": 180,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energized_Limb.gif"
+    "image": "weapons/energized_limb.gif"
   },
   {
     "name": "Energy Barbarian Axe",
@@ -2190,7 +2190,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Barbarian_Axe.gif"
+    "image": "weapons/energy_barbarian_axe.gif"
   },
   {
     "name": "Energy Blacksteel Sword",
@@ -2199,7 +2199,7 @@
       "knight"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Blacksteel_Sword.gif"
+    "image": "weapons/energy_blacksteel_sword.gif"
   },
   {
     "name": "Energy Clerical Mace",
@@ -2212,7 +2212,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Clerical_Mace.gif"
+    "image": "weapons/energy_clerical_mace.gif"
   },
   {
     "name": "Energy Cranial Basher",
@@ -2225,7 +2225,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Cranial_Basher.gif"
+    "image": "weapons/energy_cranial_basher.gif"
   },
   {
     "name": "Energy Crystal Mace",
@@ -2238,7 +2238,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Crystal_Mace.gif"
+    "image": "weapons/energy_crystal_mace.gif"
   },
   {
     "name": "Energy Dragon Slayer",
@@ -2247,7 +2247,7 @@
       "knight"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Dragon_Slayer.gif"
+    "image": "weapons/energy_dragon_slayer.gif"
   },
   {
     "name": "Energy Headchopper",
@@ -2256,7 +2256,7 @@
       "knight"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Headchopper.gif"
+    "image": "weapons/energy_headchopper.gif"
   },
   {
     "name": "Energy Heroic Axe",
@@ -2269,7 +2269,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Heroic_Axe.gif"
+    "image": "weapons/energy_heroic_axe.gif"
   },
   {
     "name": "Energy Knight Axe",
@@ -2282,7 +2282,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Knight_Axe.gif"
+    "image": "weapons/energy_knight_axe.gif"
   },
   {
     "name": "Energy Mystic Blade",
@@ -2295,7 +2295,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Mystic_Blade.gif"
+    "image": "weapons/energy_mystic_blade.gif"
   },
   {
     "name": "Energy Orcish Maul",
@@ -2308,7 +2308,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Orcish_Maul.gif"
+    "image": "weapons/energy_orcish_maul.gif"
   },
   {
     "name": "Energy Relic Sword",
@@ -2321,7 +2321,7 @@
       "monk"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Relic_Sword.gif"
+    "image": "weapons/energy_relic_sword.gif"
   },
   {
     "name": "Energy Spike Sword",
@@ -2334,7 +2334,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_Spike_Sword.gif"
+    "image": "weapons/energy_spike_sword.gif"
   },
   {
     "name": "Energy War Axe",
@@ -2343,7 +2343,7 @@
       "knight"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_War_Axe.gif"
+    "image": "weapons/energy_war_axe.gif"
   },
   {
     "name": "Energy War Hammer",
@@ -2352,7 +2352,7 @@
       "knight"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Energy_War_Hammer.gif"
+    "image": "weapons/energy_war_hammer.gif"
   },
   {
     "name": "Epee",
@@ -2365,7 +2365,7 @@
       "monk"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Epee.gif"
+    "image": "weapons/epee.gif"
   },
   {
     "name": "Execowtioner Axe",
@@ -2378,7 +2378,7 @@
       "monk"
     ],
     "level": 55,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Execowtioner_Axe.gif"
+    "image": "weapons/execowtioner_axe.gif"
   },
   {
     "name": "Executioner",
@@ -2387,7 +2387,7 @@
       "knight"
     ],
     "level": 85,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Executioner.gif"
+    "image": "weapons/executioner.gif"
   },
   {
     "name": "Falcon Battleaxe",
@@ -2396,7 +2396,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Falcon_Battleaxe.gif"
+    "image": "weapons/falcon_battleaxe.gif"
   },
   {
     "name": "Falcon Bow",
@@ -2405,7 +2405,7 @@
       "paladin"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Falcon_Bow.gif"
+    "image": "weapons/falcon_bow.gif"
   },
   {
     "name": "Falcon Longsword",
@@ -2414,7 +2414,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Falcon_Longsword.gif"
+    "image": "weapons/falcon_longsword.gif"
   },
   {
     "name": "Falcon Mace",
@@ -2423,7 +2423,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Falcon_Mace.gif"
+    "image": "weapons/falcon_mace.gif"
   },
   {
     "name": "Falcon Rod",
@@ -2432,7 +2432,7 @@
       "druid"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Falcon_Rod.gif"
+    "image": "weapons/falcon_rod.gif"
   },
   {
     "name": "Falcon Sai",
@@ -2441,7 +2441,7 @@
       "monk"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Falcon_Sai.gif"
+    "image": "weapons/falcon_sai.gif"
   },
   {
     "name": "Falcon Wand",
@@ -2450,7 +2450,7 @@
       "sorcerer"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Falcon_Wand.gif"
+    "image": "weapons/falcon_wand.gif"
   },
   {
     "name": "Farmer's Avenger",
@@ -2463,7 +2463,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Farmer%27s_Avenger.gif"
+    "image": "weapons/farmer_s_avenger.gif"
   },
   {
     "name": "Ferumbras' Staff (Blunt)",
@@ -2476,7 +2476,7 @@
       "monk"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ferumbras%27_Staff_%28Blunt%29.gif"
+    "image": "weapons/ferumbras_staff_blunt.gif"
   },
   {
     "name": "Ferumbras' Staff (Enchanted)",
@@ -2485,7 +2485,7 @@
       "sorcerer"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ferumbras%27_Staff_%28Enchanted%29.gif"
+    "image": "weapons/ferumbras_staff_enchanted.gif"
   },
   {
     "name": "Ferumbras' Staff (Failed)",
@@ -2494,7 +2494,7 @@
       "sorcerer"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ferumbras%27_Staff_%28Failed%29.gif"
+    "image": "weapons/ferumbras_staff_failed.gif"
   },
   {
     "name": "Fiery Barbarian Axe",
@@ -2507,7 +2507,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Barbarian_Axe.gif"
+    "image": "weapons/fiery_barbarian_axe.gif"
   },
   {
     "name": "Fiery Blacksteel Sword",
@@ -2516,7 +2516,7 @@
       "knight"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Blacksteel_Sword.gif"
+    "image": "weapons/fiery_blacksteel_sword.gif"
   },
   {
     "name": "Fiery Clerical Mace",
@@ -2529,7 +2529,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Clerical_Mace.gif"
+    "image": "weapons/fiery_clerical_mace.gif"
   },
   {
     "name": "Fiery Cranial Basher",
@@ -2542,7 +2542,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Cranial_Basher.gif"
+    "image": "weapons/fiery_cranial_basher.gif"
   },
   {
     "name": "Fiery Crystal Mace",
@@ -2555,7 +2555,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Crystal_Mace.gif"
+    "image": "weapons/fiery_crystal_mace.gif"
   },
   {
     "name": "Fiery Dragon Slayer",
@@ -2564,7 +2564,7 @@
       "knight"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Dragon_Slayer.gif"
+    "image": "weapons/fiery_dragon_slayer.gif"
   },
   {
     "name": "Fiery Headchopper",
@@ -2573,7 +2573,7 @@
       "knight"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Headchopper.gif"
+    "image": "weapons/fiery_headchopper.gif"
   },
   {
     "name": "Fiery Heroic Axe",
@@ -2586,7 +2586,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Heroic_Axe.gif"
+    "image": "weapons/fiery_heroic_axe.gif"
   },
   {
     "name": "Fiery Knight Axe",
@@ -2599,7 +2599,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Knight_Axe.gif"
+    "image": "weapons/fiery_knight_axe.gif"
   },
   {
     "name": "Fiery Mystic Blade",
@@ -2612,7 +2612,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Mystic_Blade.gif"
+    "image": "weapons/fiery_mystic_blade.gif"
   },
   {
     "name": "Fiery Orcish Maul",
@@ -2625,7 +2625,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Orcish_Maul.gif"
+    "image": "weapons/fiery_orcish_maul.gif"
   },
   {
     "name": "Fiery Relic Sword",
@@ -2638,7 +2638,7 @@
       "monk"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Relic_Sword.gif"
+    "image": "weapons/fiery_relic_sword.gif"
   },
   {
     "name": "Fiery Spike Sword",
@@ -2651,7 +2651,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_Spike_Sword.gif"
+    "image": "weapons/fiery_spike_sword.gif"
   },
   {
     "name": "Fiery War Axe",
@@ -2660,7 +2660,7 @@
       "knight"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_War_Axe.gif"
+    "image": "weapons/fiery_war_axe.gif"
   },
   {
     "name": "Fiery War Hammer",
@@ -2669,7 +2669,7 @@
       "knight"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fiery_War_Hammer.gif"
+    "image": "weapons/fiery_war_hammer.gif"
   },
   {
     "name": "Fire Axe",
@@ -2682,7 +2682,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fire_Axe.gif"
+    "image": "weapons/fire_axe.gif"
   },
   {
     "name": "Fire Sword",
@@ -2695,7 +2695,7 @@
       "monk"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fire_Sword.gif"
+    "image": "weapons/fire_sword.gif"
   },
   {
     "name": "Fists of Enlightenment",
@@ -2704,7 +2704,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Fists_of_Enlightenment.gif"
+    "image": "weapons/fists_of_enlightenment.gif"
   },
   {
     "name": "Furry Club",
@@ -2717,7 +2717,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Furry_Club.gif"
+    "image": "weapons/furry_club.gif"
   },
   {
     "name": "Giant Smithhammer",
@@ -2730,7 +2730,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Giant_Smithhammer.gif"
+    "image": "weapons/giant_smithhammer.gif"
   },
   {
     "name": "Giant Sword",
@@ -2739,7 +2739,7 @@
       "knight"
     ],
     "level": 55,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Giant_Sword.gif"
+    "image": "weapons/giant_sword.gif"
   },
   {
     "name": "Gilded Eldritch Bow",
@@ -2748,7 +2748,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Gilded_Eldritch_Bow.gif"
+    "image": "weapons/gilded_eldritch_bow.gif"
   },
   {
     "name": "Gilded Eldritch Claymore",
@@ -2757,7 +2757,7 @@
       "knight"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Gilded_Eldritch_Claymore.gif"
+    "image": "weapons/gilded_eldritch_claymore.gif"
   },
   {
     "name": "Gilded Eldritch Crescent Moon Spade",
@@ -2766,7 +2766,7 @@
       "monk"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Gilded_Eldritch_Crescent_Moon_Spade.gif"
+    "image": "weapons/gilded_eldritch_crescent_moon_spade.gif"
   },
   {
     "name": "Gilded Eldritch Greataxe",
@@ -2775,7 +2775,7 @@
       "knight"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Gilded_Eldritch_Greataxe.gif"
+    "image": "weapons/gilded_eldritch_greataxe.gif"
   },
   {
     "name": "Gilded Eldritch Rod",
@@ -2784,7 +2784,7 @@
       "druid"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Gilded_Eldritch_Rod.gif"
+    "image": "weapons/gilded_eldritch_rod.gif"
   },
   {
     "name": "Gilded Eldritch Wand",
@@ -2793,7 +2793,7 @@
       "sorcerer"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Gilded_Eldritch_Wand.gif"
+    "image": "weapons/gilded_eldritch_wand.gif"
   },
   {
     "name": "Gilded Eldritch Warmace",
@@ -2802,7 +2802,7 @@
       "knight"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Gilded_Eldritch_Warmace.gif"
+    "image": "weapons/gilded_eldritch_warmace.gif"
   },
   {
     "name": "Glacial Rod",
@@ -2811,7 +2811,7 @@
       "druid"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Glacial_Rod.gif"
+    "image": "weapons/glacial_rod.gif"
   },
   {
     "name": "Glooth Axe",
@@ -2820,7 +2820,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Glooth_Axe.gif"
+    "image": "weapons/glooth_axe.gif"
   },
   {
     "name": "Glooth Blade",
@@ -2829,7 +2829,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Glooth_Blade.gif"
+    "image": "weapons/glooth_blade.gif"
   },
   {
     "name": "Glooth Club",
@@ -2838,7 +2838,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Glooth_Club.gif"
+    "image": "weapons/glooth_club.gif"
   },
   {
     "name": "Glooth Spear",
@@ -2851,7 +2851,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Glooth_Spear.gif"
+    "image": "weapons/glooth_spear.gif"
   },
   {
     "name": "Glooth Whip",
@@ -2864,7 +2864,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Glooth_Whip.gif"
+    "image": "weapons/glooth_whip.gif"
   },
   {
     "name": "Glorious Axe",
@@ -2873,7 +2873,7 @@
       "knight"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Glorious_Axe.gif"
+    "image": "weapons/glorious_axe.gif"
   },
   {
     "name": "Glutton's Mace",
@@ -2886,7 +2886,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Glutton%27s_Mace.gif"
+    "image": "weapons/glutton_s_mace.gif"
   },
   {
     "name": "Gnome Sword",
@@ -2895,7 +2895,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Gnome_Sword.gif"
+    "image": "weapons/gnome_sword.gif"
   },
   {
     "name": "Golden Axe",
@@ -2908,7 +2908,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Golden_Axe.gif"
+    "image": "weapons/golden_axe.gif"
   },
   {
     "name": "Golden Magic Longsword",
@@ -2921,7 +2921,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Golden_Magic_Longsword.gif"
+    "image": "weapons/golden_magic_longsword.gif"
   },
   {
     "name": "Golden Sickle",
@@ -2934,7 +2934,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Golden_Sickle.gif"
+    "image": "weapons/golden_sickle.gif"
   },
   {
     "name": "Golden Wand",
@@ -2947,7 +2947,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Golden_Wand.gif"
+    "image": "weapons/golden_wand.gif"
   },
   {
     "name": "Grand Sanguine Battleaxe",
@@ -2956,7 +2956,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Battleaxe.gif"
+    "image": "weapons/grand_sanguine_battleaxe.gif"
   },
   {
     "name": "Grand Sanguine Blade",
@@ -2965,7 +2965,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Blade.gif"
+    "image": "weapons/grand_sanguine_blade.gif"
   },
   {
     "name": "Grand Sanguine Bludgeon",
@@ -2974,7 +2974,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Bludgeon.gif"
+    "image": "weapons/grand_sanguine_bludgeon.gif"
   },
   {
     "name": "Grand Sanguine Bow",
@@ -2983,7 +2983,7 @@
       "paladin"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Bow.gif"
+    "image": "weapons/grand_sanguine_bow.gif"
   },
   {
     "name": "Grand Sanguine Claws",
@@ -2992,7 +2992,7 @@
       "monk"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Claws.gif"
+    "image": "weapons/grand_sanguine_claws.gif"
   },
   {
     "name": "Grand Sanguine Coil",
@@ -3001,7 +3001,7 @@
       "sorcerer"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Coil.gif"
+    "image": "weapons/grand_sanguine_coil.gif"
   },
   {
     "name": "Grand Sanguine Crossbow",
@@ -3010,7 +3010,7 @@
       "paladin"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Crossbow.gif"
+    "image": "weapons/grand_sanguine_crossbow.gif"
   },
   {
     "name": "Grand Sanguine Cudgel",
@@ -3019,7 +3019,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Cudgel.gif"
+    "image": "weapons/grand_sanguine_cudgel.gif"
   },
   {
     "name": "Grand Sanguine Hatchet",
@@ -3028,7 +3028,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Hatchet.gif"
+    "image": "weapons/grand_sanguine_hatchet.gif"
   },
   {
     "name": "Grand Sanguine Razor",
@@ -3037,7 +3037,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Razor.gif"
+    "image": "weapons/grand_sanguine_razor.gif"
   },
   {
     "name": "Grand Sanguine Rod",
@@ -3046,7 +3046,7 @@
       "druid"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Grand_Sanguine_Rod.gif"
+    "image": "weapons/grand_sanguine_rod.gif"
   },
   {
     "name": "Great Axe",
@@ -3055,7 +3055,7 @@
       "knight"
     ],
     "level": 95,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Great_Axe.gif"
+    "image": "weapons/great_axe.gif"
   },
   {
     "name": "Green Spell Wand",
@@ -3068,7 +3068,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Green_Spell_Wand.gif"
+    "image": "weapons/green_spell_wand.gif"
   },
   {
     "name": "Guardian Axe",
@@ -3081,7 +3081,7 @@
       "monk"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Guardian_Axe.gif"
+    "image": "weapons/guardian_axe.gif"
   },
   {
     "name": "Guardian Halberd",
@@ -3094,7 +3094,7 @@
       "monk"
     ],
     "level": 55,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Guardian_Halberd.gif"
+    "image": "weapons/guardian_halberd.gif"
   },
   {
     "name": "Hailstorm Rod",
@@ -3103,7 +3103,7 @@
       "druid"
     ],
     "level": 33,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hailstorm_Rod.gif"
+    "image": "weapons/hailstorm_rod.gif"
   },
   {
     "name": "Halberd",
@@ -3116,7 +3116,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Halberd.gif"
+    "image": "weapons/halberd.gif"
   },
   {
     "name": "Hammer of Carving",
@@ -3125,7 +3125,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Carving.gif"
+    "image": "weapons/hammer_of_carving.gif"
   },
   {
     "name": "Hammer of Carving (Charged)",
@@ -3134,7 +3134,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Carving_%28Charged%29.gif"
+    "image": "weapons/hammer_of_carving_charged.gif"
   },
   {
     "name": "Hammer of Carving (Heavily Charged)",
@@ -3143,7 +3143,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Carving_%28Heavily_Charged%29.gif"
+    "image": "weapons/hammer_of_carving_heavily_charged.gif"
   },
   {
     "name": "Hammer of Carving (Overcharged)",
@@ -3152,7 +3152,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Carving_%28Overcharged%29.gif"
+    "image": "weapons/hammer_of_carving_overcharged.gif"
   },
   {
     "name": "Hammer of Destruction",
@@ -3161,7 +3161,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Destruction.gif"
+    "image": "weapons/hammer_of_destruction.gif"
   },
   {
     "name": "Hammer of Mayhem",
@@ -3170,7 +3170,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Mayhem.gif"
+    "image": "weapons/hammer_of_mayhem.gif"
   },
   {
     "name": "Hammer of Mayhem (Charged)",
@@ -3179,7 +3179,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Mayhem_%28Charged%29.gif"
+    "image": "weapons/hammer_of_mayhem_charged.gif"
   },
   {
     "name": "Hammer of Mayhem (Heavily Charged)",
@@ -3188,7 +3188,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Mayhem_%28Heavily_Charged%29.gif"
+    "image": "weapons/hammer_of_mayhem_heavily_charged.gif"
   },
   {
     "name": "Hammer of Mayhem (Overcharged)",
@@ -3197,7 +3197,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Mayhem_%28Overcharged%29.gif"
+    "image": "weapons/hammer_of_mayhem_overcharged.gif"
   },
   {
     "name": "Hammer of Prophecy",
@@ -3206,7 +3206,7 @@
       "knight"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Prophecy.gif"
+    "image": "weapons/hammer_of_prophecy.gif"
   },
   {
     "name": "Hammer of Remedy",
@@ -3215,7 +3215,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Remedy.gif"
+    "image": "weapons/hammer_of_remedy.gif"
   },
   {
     "name": "Hammer of Remedy (Charged)",
@@ -3224,7 +3224,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Remedy_%28Charged%29.gif"
+    "image": "weapons/hammer_of_remedy_charged.gif"
   },
   {
     "name": "Hammer of Remedy (Heavily Charged)",
@@ -3233,7 +3233,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Remedy_%28Heavily_Charged%29.gif"
+    "image": "weapons/hammer_of_remedy_heavily_charged.gif"
   },
   {
     "name": "Hammer of Remedy (Overcharged)",
@@ -3242,7 +3242,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Remedy_%28Overcharged%29.gif"
+    "image": "weapons/hammer_of_remedy_overcharged.gif"
   },
   {
     "name": "Hammer of Wrath",
@@ -3251,7 +3251,7 @@
       "knight"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hammer_of_Wrath.gif"
+    "image": "weapons/hammer_of_wrath.gif"
   },
   {
     "name": "Hand Axe",
@@ -3264,7 +3264,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hand_Axe.gif"
+    "image": "weapons/hand_axe.gif"
   },
   {
     "name": "Hatchet",
@@ -3277,7 +3277,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hatchet.gif"
+    "image": "weapons/hatchet.gif"
   },
   {
     "name": "Haunted Blade",
@@ -3286,7 +3286,7 @@
       "knight"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Haunted_Blade.gif"
+    "image": "weapons/haunted_blade.gif"
   },
   {
     "name": "Havoc Blade",
@@ -3295,7 +3295,7 @@
       "knight"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Havoc_Blade.gif"
+    "image": "weapons/havoc_blade.gif"
   },
   {
     "name": "Headchopper",
@@ -3304,7 +3304,7 @@
       "knight"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Headchopper.gif"
+    "image": "weapons/headchopper.gif"
   },
   {
     "name": "Heavy Mace",
@@ -3313,7 +3313,7 @@
       "knight"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Heavy_Mace.gif"
+    "image": "weapons/heavy_mace.gif"
   },
   {
     "name": "Heavy Machete",
@@ -3326,7 +3326,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Heavy_Machete.gif"
+    "image": "weapons/heavy_machete.gif"
   },
   {
     "name": "Heavy Trident",
@@ -3339,7 +3339,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Heavy_Trident.gif"
+    "image": "weapons/heavy_trident.gif"
   },
   {
     "name": "Hellforged Axe",
@@ -3352,7 +3352,7 @@
       "monk"
     ],
     "level": 110,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hellforged_Axe.gif"
+    "image": "weapons/hellforged_axe.gif"
   },
   {
     "name": "Heroic Axe",
@@ -3365,7 +3365,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Heroic_Axe.gif"
+    "image": "weapons/heroic_axe.gif"
   },
   {
     "name": "Hive Bow",
@@ -3374,7 +3374,7 @@
       "paladin"
     ],
     "level": 85,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hive_Bow.gif"
+    "image": "weapons/hive_bow.gif"
   },
   {
     "name": "Hive Scythe",
@@ -3387,7 +3387,7 @@
       "monk"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hive_Scythe.gif"
+    "image": "weapons/hive_scythe.gif"
   },
   {
     "name": "Hunting Spear",
@@ -3400,7 +3400,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Hunting_Spear.gif"
+    "image": "weapons/hunting_spear.gif"
   },
   {
     "name": "Ice Hatchet",
@@ -3413,7 +3413,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ice_Hatchet.gif"
+    "image": "weapons/ice_hatchet.gif"
   },
   {
     "name": "Ice Rapier",
@@ -3426,7 +3426,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ice_Rapier.gif"
+    "image": "weapons/ice_rapier.gif"
   },
   {
     "name": "Icicle Bow",
@@ -3439,7 +3439,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icicle_Bow.gif"
+    "image": "weapons/icicle_bow.gif"
   },
   {
     "name": "Icy Barbarian Axe",
@@ -3452,7 +3452,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Barbarian_Axe.gif"
+    "image": "weapons/icy_barbarian_axe.gif"
   },
   {
     "name": "Icy Blacksteel Sword",
@@ -3461,7 +3461,7 @@
       "knight"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Blacksteel_Sword.gif"
+    "image": "weapons/icy_blacksteel_sword.gif"
   },
   {
     "name": "Icy Clerical Mace",
@@ -3474,7 +3474,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Clerical_Mace.gif"
+    "image": "weapons/icy_clerical_mace.gif"
   },
   {
     "name": "Icy Cranial Basher",
@@ -3487,7 +3487,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Cranial_Basher.gif"
+    "image": "weapons/icy_cranial_basher.gif"
   },
   {
     "name": "Icy Crystal Mace",
@@ -3500,7 +3500,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Crystal_Mace.gif"
+    "image": "weapons/icy_crystal_mace.gif"
   },
   {
     "name": "Icy Dragon Slayer",
@@ -3509,7 +3509,7 @@
       "knight"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Dragon_Slayer.gif"
+    "image": "weapons/icy_dragon_slayer.gif"
   },
   {
     "name": "Icy Headchopper",
@@ -3518,7 +3518,7 @@
       "knight"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Headchopper.gif"
+    "image": "weapons/icy_headchopper.gif"
   },
   {
     "name": "Icy Heroic Axe",
@@ -3531,7 +3531,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Heroic_Axe.gif"
+    "image": "weapons/icy_heroic_axe.gif"
   },
   {
     "name": "Icy Knight Axe",
@@ -3544,7 +3544,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Knight_Axe.gif"
+    "image": "weapons/icy_knight_axe.gif"
   },
   {
     "name": "Icy Mystic Blade",
@@ -3557,7 +3557,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Mystic_Blade.gif"
+    "image": "weapons/icy_mystic_blade.gif"
   },
   {
     "name": "Icy Orcish Maul",
@@ -3570,7 +3570,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Orcish_Maul.gif"
+    "image": "weapons/icy_orcish_maul.gif"
   },
   {
     "name": "Icy Relic Sword",
@@ -3583,7 +3583,7 @@
       "monk"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Relic_Sword.gif"
+    "image": "weapons/icy_relic_sword.gif"
   },
   {
     "name": "Icy Spike Sword",
@@ -3596,7 +3596,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_Spike_Sword.gif"
+    "image": "weapons/icy_spike_sword.gif"
   },
   {
     "name": "Icy War Axe",
@@ -3605,7 +3605,7 @@
       "knight"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_War_Axe.gif"
+    "image": "weapons/icy_war_axe.gif"
   },
   {
     "name": "Icy War Hammer",
@@ -3614,7 +3614,7 @@
       "knight"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Icy_War_Hammer.gif"
+    "image": "weapons/icy_war_hammer.gif"
   },
   {
     "name": "Impaler",
@@ -3627,7 +3627,7 @@
       "monk"
     ],
     "level": 85,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Impaler.gif"
+    "image": "weapons/impaler.gif"
   },
   {
     "name": "Impaler of the Igniter",
@@ -3640,7 +3640,7 @@
       "monk"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Impaler_of_the_Igniter.gif"
+    "image": "weapons/impaler_of_the_igniter.gif"
   },
   {
     "name": "Incredible Mumpiz Slayer",
@@ -3653,7 +3653,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Incredible_Mumpiz_Slayer.gif"
+    "image": "weapons/incredible_mumpiz_slayer.gif"
   },
   {
     "name": "Inferniarch Arbalest",
@@ -3662,7 +3662,7 @@
       "paladin"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Arbalest.gif"
+    "image": "weapons/inferniarch_arbalest.gif"
   },
   {
     "name": "Inferniarch Battleaxe",
@@ -3671,7 +3671,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Battleaxe.gif"
+    "image": "weapons/inferniarch_battleaxe.gif"
   },
   {
     "name": "Inferniarch Blade",
@@ -3680,7 +3680,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Blade.gif"
+    "image": "weapons/inferniarch_blade.gif"
   },
   {
     "name": "Inferniarch Bow",
@@ -3689,7 +3689,7 @@
       "paladin"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Bow.gif"
+    "image": "weapons/inferniarch_bow.gif"
   },
   {
     "name": "Inferniarch Claws",
@@ -3698,7 +3698,7 @@
       "monk"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Claws.gif"
+    "image": "weapons/inferniarch_claws.gif"
   },
   {
     "name": "Inferniarch Flail",
@@ -3707,7 +3707,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Flail.gif"
+    "image": "weapons/inferniarch_flail.gif"
   },
   {
     "name": "Inferniarch Greataxe",
@@ -3716,7 +3716,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Greataxe.gif"
+    "image": "weapons/inferniarch_greataxe.gif"
   },
   {
     "name": "Inferniarch Rod",
@@ -3725,7 +3725,7 @@
       "druid"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Rod.gif"
+    "image": "weapons/inferniarch_rod.gif"
   },
   {
     "name": "Inferniarch Slayer",
@@ -3734,7 +3734,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Slayer.gif"
+    "image": "weapons/inferniarch_slayer.gif"
   },
   {
     "name": "Inferniarch Wand",
@@ -3743,7 +3743,7 @@
       "sorcerer"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Wand.gif"
+    "image": "weapons/inferniarch_wand.gif"
   },
   {
     "name": "Inferniarch Warhammer",
@@ -3752,7 +3752,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Inferniarch_Warhammer.gif"
+    "image": "weapons/inferniarch_warhammer.gif"
   },
   {
     "name": "Iron Hammer",
@@ -3765,7 +3765,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Iron_Hammer.gif"
+    "image": "weapons/iron_hammer.gif"
   },
   {
     "name": "Jade Hammer",
@@ -3778,7 +3778,7 @@
       "monk"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Jade_Hammer.gif"
+    "image": "weapons/jade_hammer.gif"
   },
   {
     "name": "Jagged Sword",
@@ -3791,7 +3791,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Jagged_Sword.gif"
+    "image": "weapons/jagged_sword.gif"
   },
   {
     "name": "Jo Staff",
@@ -3800,7 +3800,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Jo_Staff.gif"
+    "image": "weapons/jo_staff.gif"
   },
   {
     "name": "Jungle Bow",
@@ -3809,7 +3809,7 @@
       "paladin"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Jungle_Bow.gif"
+    "image": "weapons/jungle_bow.gif"
   },
   {
     "name": "Jungle Flail",
@@ -3818,7 +3818,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Jungle_Flail.gif"
+    "image": "weapons/jungle_flail.gif"
   },
   {
     "name": "Jungle Rod",
@@ -3827,7 +3827,7 @@
       "druid"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Jungle_Rod.gif"
+    "image": "weapons/jungle_rod.gif"
   },
   {
     "name": "Jungle Wand",
@@ -3836,7 +3836,7 @@
       "sorcerer"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Jungle_Wand.gif"
+    "image": "weapons/jungle_wand.gif"
   },
   {
     "name": "Katana",
@@ -3849,7 +3849,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Katana.gif"
+    "image": "weapons/katana.gif"
   },
   {
     "name": "Knife",
@@ -3862,7 +3862,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Knife.gif"
+    "image": "weapons/knife.gif"
   },
   {
     "name": "Knight Axe",
@@ -3875,7 +3875,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Knight_Axe.gif"
+    "image": "weapons/knight_axe.gif"
   },
   {
     "name": "Leaf Star",
@@ -3888,7 +3888,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Leaf_Star.gif"
+    "image": "weapons/leaf_star.gif"
   },
   {
     "name": "Lich Staff",
@@ -3901,7 +3901,7 @@
       "monk"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Lich_Staff.gif"
+    "image": "weapons/lich_staff.gif"
   },
   {
     "name": "Life Preserver",
@@ -3914,7 +3914,7 @@
       "monk"
     ],
     "level": 15,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Life_Preserver.gif"
+    "image": "weapons/life_preserver.gif"
   },
   {
     "name": "Light Jo Staff",
@@ -3923,7 +3923,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Light_Jo_Staff.gif"
+    "image": "weapons/light_jo_staff.gif"
   },
   {
     "name": "Light Mace",
@@ -3936,7 +3936,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Light_Mace.gif"
+    "image": "weapons/light_mace.gif"
   },
   {
     "name": "Light Rapier",
@@ -3949,7 +3949,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Light_Rapier.gif"
+    "image": "weapons/light_rapier.gif"
   },
   {
     "name": "Lion Axe",
@@ -3958,7 +3958,7 @@
       "knight"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Lion_Axe.gif"
+    "image": "weapons/lion_axe.gif"
   },
   {
     "name": "Lion Claws",
@@ -3967,7 +3967,7 @@
       "monk"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Lion_Claws.gif"
+    "image": "weapons/lion_claws.gif"
   },
   {
     "name": "Lion Hammer",
@@ -3976,7 +3976,7 @@
       "knight"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Lion_Hammer.gif"
+    "image": "weapons/lion_hammer.gif"
   },
   {
     "name": "Lion Longbow",
@@ -3985,7 +3985,7 @@
       "paladin"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Lion_Longbow.gif"
+    "image": "weapons/lion_longbow.gif"
   },
   {
     "name": "Lion Longsword",
@@ -3994,7 +3994,7 @@
       "knight"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Lion_Longsword.gif"
+    "image": "weapons/lion_longsword.gif"
   },
   {
     "name": "Lion Rod",
@@ -4003,7 +4003,7 @@
       "druid"
     ],
     "level": 270,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Lion_Rod.gif"
+    "image": "weapons/lion_rod.gif"
   },
   {
     "name": "Lion Wand",
@@ -4012,7 +4012,7 @@
       "sorcerer"
     ],
     "level": 220,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Lion_Wand.gif"
+    "image": "weapons/lion_wand.gif"
   },
   {
     "name": "Living Vine Bow",
@@ -4021,7 +4021,7 @@
       "paladin"
     ],
     "level": 220,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Living_Vine_Bow.gif"
+    "image": "weapons/living_vine_bow.gif"
   },
   {
     "name": "Longsword",
@@ -4034,7 +4034,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Longsword.gif"
+    "image": "weapons/longsword.gif"
   },
   {
     "name": "Lunar Staff",
@@ -4047,7 +4047,7 @@
       "monk"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Lunar_Staff.gif"
+    "image": "weapons/lunar_staff.gif"
   },
   {
     "name": "Mace",
@@ -4060,7 +4060,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace.gif"
+    "image": "weapons/mace.gif"
   },
   {
     "name": "Mace of Carving",
@@ -4069,7 +4069,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Carving.gif"
+    "image": "weapons/mace_of_carving.gif"
   },
   {
     "name": "Mace of Carving (Charged)",
@@ -4078,7 +4078,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Carving_%28Charged%29.gif"
+    "image": "weapons/mace_of_carving_charged.gif"
   },
   {
     "name": "Mace of Carving (Heavily Charged)",
@@ -4087,7 +4087,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Carving_%28Heavily_Charged%29.gif"
+    "image": "weapons/mace_of_carving_heavily_charged.gif"
   },
   {
     "name": "Mace of Carving (Overcharged)",
@@ -4096,7 +4096,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Carving_%28Overcharged%29.gif"
+    "image": "weapons/mace_of_carving_overcharged.gif"
   },
   {
     "name": "Mace of Destruction",
@@ -4105,7 +4105,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Destruction.gif"
+    "image": "weapons/mace_of_destruction.gif"
   },
   {
     "name": "Mace of Mayhem",
@@ -4114,7 +4114,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Mayhem.gif"
+    "image": "weapons/mace_of_mayhem.gif"
   },
   {
     "name": "Mace of Mayhem (Charged)",
@@ -4123,7 +4123,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Mayhem_%28Charged%29.gif"
+    "image": "weapons/mace_of_mayhem_charged.gif"
   },
   {
     "name": "Mace of Mayhem (Heavily Charged)",
@@ -4132,7 +4132,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Mayhem_%28Heavily_Charged%29.gif"
+    "image": "weapons/mace_of_mayhem_heavily_charged.gif"
   },
   {
     "name": "Mace of Mayhem (Overcharged)",
@@ -4141,7 +4141,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Mayhem_%28Overcharged%29.gif"
+    "image": "weapons/mace_of_mayhem_overcharged.gif"
   },
   {
     "name": "Mace of Remedy",
@@ -4150,7 +4150,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Remedy.gif"
+    "image": "weapons/mace_of_remedy.gif"
   },
   {
     "name": "Mace of Remedy (Charged)",
@@ -4159,7 +4159,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Remedy_%28Charged%29.gif"
+    "image": "weapons/mace_of_remedy_charged.gif"
   },
   {
     "name": "Mace of Remedy (Heavily Charged)",
@@ -4168,7 +4168,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Remedy_%28Heavily_Charged%29.gif"
+    "image": "weapons/mace_of_remedy_heavily_charged.gif"
   },
   {
     "name": "Mace of Remedy (Overcharged)",
@@ -4177,7 +4177,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mace_of_Remedy_%28Overcharged%29.gif"
+    "image": "weapons/mace_of_remedy_overcharged.gif"
   },
   {
     "name": "Machete",
@@ -4190,7 +4190,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Machete.gif"
+    "image": "weapons/machete.gif"
   },
   {
     "name": "Magic Longsword",
@@ -4199,7 +4199,7 @@
       "knight"
     ],
     "level": 140,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Magic_Longsword.gif"
+    "image": "weapons/magic_longsword.gif"
   },
   {
     "name": "Magic Sword",
@@ -4212,7 +4212,7 @@
       "monk"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Magic_Sword.gif"
+    "image": "weapons/magic_sword.gif"
   },
   {
     "name": "Maimer",
@@ -4225,7 +4225,7 @@
       "monk"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Maimer.gif"
+    "image": "weapons/maimer.gif"
   },
   {
     "name": "Mallet Handle",
@@ -4238,7 +4238,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mallet_Handle.gif"
+    "image": "weapons/mallet_handle.gif"
   },
   {
     "name": "Mammoth Whopper",
@@ -4251,7 +4251,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mammoth_Whopper.gif"
+    "image": "weapons/mammoth_whopper.gif"
   },
   {
     "name": "Mean Knight Sword",
@@ -4264,7 +4264,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mean_Knight_Sword.gif"
+    "image": "weapons/mean_knight_sword.gif"
   },
   {
     "name": "Mean Paladin Spear",
@@ -4277,7 +4277,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mean_Paladin_Spear.gif"
+    "image": "weapons/mean_paladin_spear.gif"
   },
   {
     "name": "Mercenary Sword",
@@ -4286,7 +4286,7 @@
       "knight"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mercenary_Sword.gif"
+    "image": "weapons/mercenary_sword.gif"
   },
   {
     "name": "Metal Bat",
@@ -4299,7 +4299,7 @@
       "monk"
     ],
     "level": 55,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Metal_Bat.gif"
+    "image": "weapons/metal_bat.gif"
   },
   {
     "name": "Mino Lance",
@@ -4312,7 +4312,7 @@
       "monk"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mino_Lance.gif"
+    "image": "weapons/mino_lance.gif"
   },
   {
     "name": "Modified Crossbow",
@@ -4321,7 +4321,7 @@
       "paladin"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Modified_Crossbow.gif"
+    "image": "weapons/modified_crossbow.gif"
   },
   {
     "name": "Moohtant Cudgel",
@@ -4334,7 +4334,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moohtant_Cudgel.gif"
+    "image": "weapons/moohtant_cudgel.gif"
   },
   {
     "name": "Moonlight Rod",
@@ -4343,7 +4343,7 @@
       "druid"
     ],
     "level": 13,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonlight_Rod.gif"
+    "image": "weapons/moonlight_rod.gif"
   },
   {
     "name": "Moonsilver Axe",
@@ -4352,7 +4352,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Axe.gif"
+    "image": "weapons/moonsilver_axe.gif"
   },
   {
     "name": "Moonsilver Bow",
@@ -4361,7 +4361,7 @@
       "paladin"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Bow.gif"
+    "image": "weapons/moonsilver_bow.gif"
   },
   {
     "name": "Moonsilver Channeler",
@@ -4370,7 +4370,7 @@
       "sorcerer"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Channeler.gif"
+    "image": "weapons/moonsilver_channeler.gif"
   },
   {
     "name": "Moonsilver Chopper",
@@ -4379,7 +4379,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Chopper.gif"
+    "image": "weapons/moonsilver_chopper.gif"
   },
   {
     "name": "Moonsilver Claymore",
@@ -4388,7 +4388,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Claymore.gif"
+    "image": "weapons/moonsilver_claymore.gif"
   },
   {
     "name": "Moonsilver Crossbow",
@@ -4397,7 +4397,7 @@
       "paladin"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Crossbow.gif"
+    "image": "weapons/moonsilver_crossbow.gif"
   },
   {
     "name": "Moonsilver Crusher",
@@ -4406,7 +4406,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Crusher.gif"
+    "image": "weapons/moonsilver_crusher.gif"
   },
   {
     "name": "Moonsilver Epee",
@@ -4415,7 +4415,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Epee.gif"
+    "image": "weapons/moonsilver_epee.gif"
   },
   {
     "name": "Moonsilver Katar",
@@ -4424,7 +4424,7 @@
       "monk"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Katar.gif"
+    "image": "weapons/moonsilver_katar.gif"
   },
   {
     "name": "Moonsilver Mace",
@@ -4433,7 +4433,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Mace.gif"
+    "image": "weapons/moonsilver_mace.gif"
   },
   {
     "name": "Moonsilver Sceptre",
@@ -4442,7 +4442,7 @@
       "druid"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Moonsilver_Sceptre.gif"
+    "image": "weapons/moonsilver_sceptre.gif"
   },
   {
     "name": "Morning Star",
@@ -4455,7 +4455,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Morning_Star.gif"
+    "image": "weapons/morning_star.gif"
   },
   {
     "name": "Mortal Mace",
@@ -4464,7 +4464,7 @@
       "knight"
     ],
     "level": 220,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mortal_Mace.gif"
+    "image": "weapons/mortal_mace.gif"
   },
   {
     "name": "Muck Rod",
@@ -4473,7 +4473,7 @@
       "druid"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Muck_Rod.gif"
+    "image": "weapons/muck_rod.gif"
   },
   {
     "name": "Musician's Bow",
@@ -4486,7 +4486,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Musician%27s_Bow.gif"
+    "image": "weapons/musician_s_bow.gif"
   },
   {
     "name": "Mycological Bow",
@@ -4495,7 +4495,7 @@
       "paladin"
     ],
     "level": 105,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mycological_Bow.gif"
+    "image": "weapons/mycological_bow.gif"
   },
   {
     "name": "Mycological Mace",
@@ -4508,7 +4508,7 @@
       "monk"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mycological_Mace.gif"
+    "image": "weapons/mycological_mace.gif"
   },
   {
     "name": "Mystic Blade",
@@ -4521,7 +4521,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mystic_Blade.gif"
+    "image": "weapons/mystic_blade.gif"
   },
   {
     "name": "Mythril Axe",
@@ -4534,7 +4534,7 @@
       "monk"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Mythril_Axe.gif"
+    "image": "weapons/mythril_axe.gif"
   },
   {
     "name": "Naga Axe",
@@ -4543,7 +4543,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Naga_Axe.gif"
+    "image": "weapons/naga_axe.gif"
   },
   {
     "name": "Naga Club",
@@ -4552,7 +4552,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Naga_Club.gif"
+    "image": "weapons/naga_club.gif"
   },
   {
     "name": "Naga Crossbow",
@@ -4561,7 +4561,7 @@
       "paladin"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Naga_Crossbow.gif"
+    "image": "weapons/naga_crossbow.gif"
   },
   {
     "name": "Naga Katar",
@@ -4570,7 +4570,7 @@
       "monk"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Naga_Katar.gif"
+    "image": "weapons/naga_katar.gif"
   },
   {
     "name": "Naga Rod",
@@ -4579,7 +4579,7 @@
       "druid"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Naga_Rod.gif"
+    "image": "weapons/naga_rod.gif"
   },
   {
     "name": "Naga Sword",
@@ -4588,7 +4588,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Naga_Sword.gif"
+    "image": "weapons/naga_sword.gif"
   },
   {
     "name": "Naga Wand",
@@ -4597,7 +4597,7 @@
       "sorcerer"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Naga_Wand.gif"
+    "image": "weapons/naga_wand.gif"
   },
   {
     "name": "Naginata",
@@ -4610,7 +4610,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Naginata.gif"
+    "image": "weapons/naginata.gif"
   },
   {
     "name": "Necrotic Rod",
@@ -4619,7 +4619,7 @@
       "druid"
     ],
     "level": 19,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Necrotic_Rod.gif"
+    "image": "weapons/necrotic_rod.gif"
   },
   {
     "name": "Nightmare Blade",
@@ -4632,7 +4632,7 @@
       "monk"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Nightmare_Blade.gif"
+    "image": "weapons/nightmare_blade.gif"
   },
   {
     "name": "Noble Axe",
@@ -4645,7 +4645,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Noble_Axe.gif"
+    "image": "weapons/noble_axe.gif"
   },
   {
     "name": "Northern Star",
@@ -4658,7 +4658,7 @@
       "monk"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Northern_Star.gif"
+    "image": "weapons/northern_star.gif"
   },
   {
     "name": "Northwind Rod",
@@ -4667,7 +4667,7 @@
       "druid"
     ],
     "level": 22,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Northwind_Rod.gif"
+    "image": "weapons/northwind_rod.gif"
   },
   {
     "name": "Nunchaku",
@@ -4676,7 +4676,7 @@
       "monk"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Nunchaku.gif"
+    "image": "weapons/nunchaku.gif"
   },
   {
     "name": "Nunchaku of Destruction",
@@ -4685,7 +4685,7 @@
       "monk"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Nunchaku_of_Destruction.gif"
+    "image": "weapons/nunchaku_of_destruction.gif"
   },
   {
     "name": "Nunchaku of Enlightenment",
@@ -4694,7 +4694,7 @@
       "monk"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Nunchaku_of_Enlightenment.gif"
+    "image": "weapons/nunchaku_of_enlightenment.gif"
   },
   {
     "name": "Obsidian Lance",
@@ -4707,7 +4707,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Obsidian_Lance.gif"
+    "image": "weapons/obsidian_lance.gif"
   },
   {
     "name": "Obsidian Truncheon",
@@ -4720,7 +4720,7 @@
       "monk"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Obsidian_Truncheon.gif"
+    "image": "weapons/obsidian_truncheon.gif"
   },
   {
     "name": "Ogre Choppa",
@@ -4733,7 +4733,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ogre_Choppa.gif"
+    "image": "weapons/ogre_choppa.gif"
   },
   {
     "name": "Ogre Klubba",
@@ -4746,7 +4746,7 @@
       "monk"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ogre_Klubba.gif"
+    "image": "weapons/ogre_klubba.gif"
   },
   {
     "name": "Ogre Scepta",
@@ -4755,7 +4755,7 @@
       "druid"
     ],
     "level": 37,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ogre_Scepta.gif"
+    "image": "weapons/ogre_scepta.gif"
   },
   {
     "name": "One Hit Wonder",
@@ -4768,7 +4768,7 @@
       "monk"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/One_Hit_Wonder.gif"
+    "image": "weapons/one_hit_wonder.gif"
   },
   {
     "name": "Onyx Flail",
@@ -4781,7 +4781,7 @@
       "monk"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Onyx_Flail.gif"
+    "image": "weapons/onyx_flail.gif"
   },
   {
     "name": "Orcish Axe",
@@ -4794,7 +4794,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Orcish_Axe.gif"
+    "image": "weapons/orcish_axe.gif"
   },
   {
     "name": "Orcish Maul",
@@ -4807,7 +4807,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Orcish_Maul.gif"
+    "image": "weapons/orcish_maul.gif"
   },
   {
     "name": "Ornamented Axe",
@@ -4820,7 +4820,7 @@
       "monk"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ornamented_Axe.gif"
+    "image": "weapons/ornamented_axe.gif"
   },
   {
     "name": "Ornate Crossbow",
@@ -4829,7 +4829,7 @@
       "paladin"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ornate_Crossbow.gif"
+    "image": "weapons/ornate_crossbow.gif"
   },
   {
     "name": "Ornate Mace",
@@ -4842,7 +4842,7 @@
       "monk"
     ],
     "level": 90,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ornate_Mace.gif"
+    "image": "weapons/ornate_mace.gif"
   },
   {
     "name": "Pair of Iron Fists",
@@ -4851,7 +4851,7 @@
       "monk"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Pair_of_Iron_Fists.gif"
+    "image": "weapons/pair_of_iron_fists.gif"
   },
   {
     "name": "Pair of Monk Fists",
@@ -4860,7 +4860,7 @@
       "monk"
     ],
     "level": 10,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Pair_of_Monk_Fists.gif"
+    "image": "weapons/pair_of_monk_fists.gif"
   },
   {
     "name": "Phantasmal Axe",
@@ -4869,7 +4869,7 @@
       "knight"
     ],
     "level": 180,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Phantasmal_Axe.gif"
+    "image": "weapons/phantasmal_axe.gif"
   },
   {
     "name": "Pharaoh Sword",
@@ -4882,7 +4882,7 @@
       "monk"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Pharaoh_Sword.gif"
+    "image": "weapons/pharaoh_sword.gif"
   },
   {
     "name": "Plague Bite",
@@ -4895,7 +4895,7 @@
       "monk"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Plague_Bite.gif"
+    "image": "weapons/plague_bite.gif"
   },
   {
     "name": "Poet's Fencing Quill",
@@ -4908,7 +4908,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Poet%27s_Fencing_Quill.gif"
+    "image": "weapons/poet_s_fencing_quill.gif"
   },
   {
     "name": "Pointed Rabbitslayer",
@@ -4921,7 +4921,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Pointed_Rabbitslayer.gif"
+    "image": "weapons/pointed_rabbitslayer.gif"
   },
   {
     "name": "Poison Dagger",
@@ -4934,7 +4934,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Poison_Dagger.gif"
+    "image": "weapons/poison_dagger.gif"
   },
   {
     "name": "Quagmire Rod",
@@ -4943,7 +4943,7 @@
       "druid"
     ],
     "level": 26,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Quagmire_Rod.gif"
+    "image": "weapons/quagmire_rod.gif"
   },
   {
     "name": "Queen's Sceptre",
@@ -4956,7 +4956,7 @@
       "monk"
     ],
     "level": 55,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Queen%27s_Sceptre.gif"
+    "image": "weapons/queen_s_sceptre.gif"
   },
   {
     "name": "Rapier",
@@ -4969,7 +4969,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rapier.gif"
+    "image": "weapons/rapier.gif"
   },
   {
     "name": "Rat Claws",
@@ -4978,7 +4978,7 @@
       "monk"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rat_Claws.gif"
+    "image": "weapons/rat_claws.gif"
   },
   {
     "name": "Ratana",
@@ -4991,7 +4991,7 @@
       "monk"
     ],
     "level": 15,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ratana.gif"
+    "image": "weapons/ratana.gif"
   },
   {
     "name": "Ravager's Axe",
@@ -5000,7 +5000,7 @@
       "knight"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ravager%27s_Axe.gif"
+    "image": "weapons/ravager_s_axe.gif"
   },
   {
     "name": "Ravenwing",
@@ -5013,7 +5013,7 @@
       "monk"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ravenwing.gif"
+    "image": "weapons/ravenwing.gif"
   },
   {
     "name": "Reaper's Axe",
@@ -5026,7 +5026,7 @@
       "monk"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Reaper%27s_Axe.gif"
+    "image": "weapons/reaper_s_axe.gif"
   },
   {
     "name": "Red Spell Wand",
@@ -5039,7 +5039,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Red_Spell_Wand.gif"
+    "image": "weapons/red_spell_wand.gif"
   },
   {
     "name": "Refined Bow",
@@ -5052,7 +5052,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Refined_Bow.gif"
+    "image": "weapons/refined_bow.gif"
   },
   {
     "name": "Relic Sword",
@@ -5065,7 +5065,7 @@
       "monk"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Relic_Sword.gif"
+    "image": "weapons/relic_sword.gif"
   },
   {
     "name": "Rending Inferniarch Arbalest",
@@ -5074,7 +5074,7 @@
       "paladin"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Arbalest.gif"
+    "image": "weapons/rending_inferniarch_arbalest.gif"
   },
   {
     "name": "Rending Inferniarch Battleaxe",
@@ -5083,7 +5083,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Battleaxe.gif"
+    "image": "weapons/rending_inferniarch_battleaxe.gif"
   },
   {
     "name": "Rending Inferniarch Blade",
@@ -5092,7 +5092,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Blade.gif"
+    "image": "weapons/rending_inferniarch_blade.gif"
   },
   {
     "name": "Rending Inferniarch Bow",
@@ -5101,7 +5101,7 @@
       "paladin"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Bow.gif"
+    "image": "weapons/rending_inferniarch_bow.gif"
   },
   {
     "name": "Rending Inferniarch Claws",
@@ -5110,7 +5110,7 @@
       "monk"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Claws.gif"
+    "image": "weapons/rending_inferniarch_claws.gif"
   },
   {
     "name": "Rending Inferniarch Flail",
@@ -5119,7 +5119,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Flail.gif"
+    "image": "weapons/rending_inferniarch_flail.gif"
   },
   {
     "name": "Rending Inferniarch Greataxe",
@@ -5128,7 +5128,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Greataxe.gif"
+    "image": "weapons/rending_inferniarch_greataxe.gif"
   },
   {
     "name": "Rending Inferniarch Rod",
@@ -5137,7 +5137,7 @@
       "druid"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Rod.gif"
+    "image": "weapons/rending_inferniarch_rod.gif"
   },
   {
     "name": "Rending Inferniarch Slayer",
@@ -5146,7 +5146,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Slayer.gif"
+    "image": "weapons/rending_inferniarch_slayer.gif"
   },
   {
     "name": "Rending Inferniarch Wand",
@@ -5155,7 +5155,7 @@
       "sorcerer"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Wand.gif"
+    "image": "weapons/rending_inferniarch_wand.gif"
   },
   {
     "name": "Rending Inferniarch Warhammer",
@@ -5164,7 +5164,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rending_Inferniarch_Warhammer.gif"
+    "image": "weapons/rending_inferniarch_warhammer.gif"
   },
   {
     "name": "Resizer",
@@ -5173,7 +5173,7 @@
       "knight"
     ],
     "level": 230,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Resizer.gif"
+    "image": "weapons/resizer.gif"
   },
   {
     "name": "Rift Bow",
@@ -5182,7 +5182,7 @@
       "paladin"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rift_Bow.gif"
+    "image": "weapons/rift_bow.gif"
   },
   {
     "name": "Rift Crossbow",
@@ -5191,7 +5191,7 @@
       "paladin"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rift_Crossbow.gif"
+    "image": "weapons/rift_crossbow.gif"
   },
   {
     "name": "Rift Lance",
@@ -5204,7 +5204,7 @@
       "monk"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rift_Lance.gif"
+    "image": "weapons/rift_lance.gif"
   },
   {
     "name": "Ripper Lance",
@@ -5217,7 +5217,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ripper_Lance.gif"
+    "image": "weapons/ripper_lance.gif"
   },
   {
     "name": "Ritual Bone Knife",
@@ -5230,7 +5230,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ritual_Bone_Knife.gif"
+    "image": "weapons/ritual_bone_knife.gif"
   },
   {
     "name": "Ritual Wand",
@@ -5243,7 +5243,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ritual_Wand.gif"
+    "image": "weapons/ritual_wand.gif"
   },
   {
     "name": "Rod of Carving",
@@ -5252,7 +5252,7 @@
       "druid"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Carving.gif"
+    "image": "weapons/rod_of_carving.gif"
   },
   {
     "name": "Rod of Carving (Charged)",
@@ -5261,7 +5261,7 @@
       "druid"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Carving_%28Charged%29.gif"
+    "image": "weapons/rod_of_carving_charged.gif"
   },
   {
     "name": "Rod of Carving (Heavily Charged)",
@@ -5270,7 +5270,7 @@
       "druid"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Carving_%28Heavily_Charged%29.gif"
+    "image": "weapons/rod_of_carving_heavily_charged.gif"
   },
   {
     "name": "Rod of Carving (Overcharged)",
@@ -5279,7 +5279,7 @@
       "druid"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Carving_%28Overcharged%29.gif"
+    "image": "weapons/rod_of_carving_overcharged.gif"
   },
   {
     "name": "Rod of Destruction",
@@ -5288,7 +5288,7 @@
       "druid"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Destruction.gif"
+    "image": "weapons/rod_of_destruction.gif"
   },
   {
     "name": "Rod of Mayhem",
@@ -5297,7 +5297,7 @@
       "druid"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Mayhem.gif"
+    "image": "weapons/rod_of_mayhem.gif"
   },
   {
     "name": "Rod of Mayhem (Charged)",
@@ -5306,7 +5306,7 @@
       "druid"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Mayhem_%28Charged%29.gif"
+    "image": "weapons/rod_of_mayhem_charged.gif"
   },
   {
     "name": "Rod of Mayhem (Heavily Charged)",
@@ -5315,7 +5315,7 @@
       "druid"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Mayhem_%28Heavily_Charged%29.gif"
+    "image": "weapons/rod_of_mayhem_heavily_charged.gif"
   },
   {
     "name": "Rod of Mayhem (Overcharged)",
@@ -5324,7 +5324,7 @@
       "druid"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Mayhem_%28Overcharged%29.gif"
+    "image": "weapons/rod_of_mayhem_overcharged.gif"
   },
   {
     "name": "Rod of Remedy",
@@ -5333,7 +5333,7 @@
       "druid"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Remedy.gif"
+    "image": "weapons/rod_of_remedy.gif"
   },
   {
     "name": "Rod of Remedy (Charged)",
@@ -5342,7 +5342,7 @@
       "druid"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Remedy_%28Charged%29.gif"
+    "image": "weapons/rod_of_remedy_charged.gif"
   },
   {
     "name": "Rod of Remedy (Heavily Charged)",
@@ -5351,7 +5351,7 @@
       "druid"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Remedy_%28Heavily_Charged%29.gif"
+    "image": "weapons/rod_of_remedy_heavily_charged.gif"
   },
   {
     "name": "Rod of Remedy (Overcharged)",
@@ -5360,7 +5360,7 @@
       "druid"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rod_of_Remedy_%28Overcharged%29.gif"
+    "image": "weapons/rod_of_remedy_overcharged.gif"
   },
   {
     "name": "Ron the Ripper's Sabre",
@@ -5373,7 +5373,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ron_the_Ripper%27s_Sabre.gif"
+    "image": "weapons/ron_the_ripper_s_sabre.gif"
   },
   {
     "name": "Rotten Demonbone",
@@ -5386,7 +5386,7 @@
       "monk"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Rotten_Demonbone.gif"
+    "image": "weapons/rotten_demonbone.gif"
   },
   {
     "name": "Royal Axe",
@@ -5399,7 +5399,7 @@
       "monk"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Royal_Axe.gif"
+    "image": "weapons/royal_axe.gif"
   },
   {
     "name": "Royal Crossbow",
@@ -5408,7 +5408,7 @@
       "paladin"
     ],
     "level": 130,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Royal_Crossbow.gif"
+    "image": "weapons/royal_crossbow.gif"
   },
   {
     "name": "Royal Spear",
@@ -5421,7 +5421,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Royal_Spear.gif"
+    "image": "weapons/royal_spear.gif"
   },
   {
     "name": "Royal Star",
@@ -5434,7 +5434,7 @@
       "monk"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Royal_Star.gif"
+    "image": "weapons/royal_star.gif"
   },
   {
     "name": "Runed Sword",
@@ -5447,7 +5447,7 @@
       "monk"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Runed_Sword.gif"
+    "image": "weapons/runed_sword.gif"
   },
   {
     "name": "Ruthless Axe",
@@ -5456,7 +5456,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Ruthless_Axe.gif"
+    "image": "weapons/ruthless_axe.gif"
   },
   {
     "name": "Sabre",
@@ -5469,7 +5469,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sabre.gif"
+    "image": "weapons/sabre.gif"
   },
   {
     "name": "Sai",
@@ -5478,7 +5478,7 @@
       "monk"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sai.gif"
+    "image": "weapons/sai.gif"
   },
   {
     "name": "Sai of Enlightenment",
@@ -5487,7 +5487,7 @@
       "monk"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sai_of_Enlightenment.gif"
+    "image": "weapons/sai_of_enlightenment.gif"
   },
   {
     "name": "Sanguine Battleaxe",
@@ -5496,7 +5496,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Battleaxe.gif"
+    "image": "weapons/sanguine_battleaxe.gif"
   },
   {
     "name": "Sanguine Blade",
@@ -5505,7 +5505,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Blade.gif"
+    "image": "weapons/sanguine_blade.gif"
   },
   {
     "name": "Sanguine Bludgeon",
@@ -5514,7 +5514,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Bludgeon.gif"
+    "image": "weapons/sanguine_bludgeon.gif"
   },
   {
     "name": "Sanguine Bow",
@@ -5523,7 +5523,7 @@
       "paladin"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Bow.gif"
+    "image": "weapons/sanguine_bow.gif"
   },
   {
     "name": "Sanguine Claws",
@@ -5532,7 +5532,7 @@
       "monk"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Claws.gif"
+    "image": "weapons/sanguine_claws.gif"
   },
   {
     "name": "Sanguine Coil",
@@ -5541,7 +5541,7 @@
       "sorcerer"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Coil.gif"
+    "image": "weapons/sanguine_coil.gif"
   },
   {
     "name": "Sanguine Crossbow",
@@ -5550,7 +5550,7 @@
       "paladin"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Crossbow.gif"
+    "image": "weapons/sanguine_crossbow.gif"
   },
   {
     "name": "Sanguine Cudgel",
@@ -5559,7 +5559,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Cudgel.gif"
+    "image": "weapons/sanguine_cudgel.gif"
   },
   {
     "name": "Sanguine Hatchet",
@@ -5568,7 +5568,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Hatchet.gif"
+    "image": "weapons/sanguine_hatchet.gif"
   },
   {
     "name": "Sanguine Razor",
@@ -5577,7 +5577,7 @@
       "knight"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Razor.gif"
+    "image": "weapons/sanguine_razor.gif"
   },
   {
     "name": "Sanguine Rod",
@@ -5586,7 +5586,7 @@
       "druid"
     ],
     "level": 600,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sanguine_Rod.gif"
+    "image": "weapons/sanguine_rod.gif"
   },
   {
     "name": "Sapphire Hammer",
@@ -5599,7 +5599,7 @@
       "monk"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sapphire_Hammer.gif"
+    "image": "weapons/sapphire_hammer.gif"
   },
   {
     "name": "Scimitar",
@@ -5612,7 +5612,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Scimitar.gif"
+    "image": "weapons/scimitar.gif"
   },
   {
     "name": "Scythe",
@@ -5625,7 +5625,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Scythe.gif"
+    "image": "weapons/scythe.gif"
   },
   {
     "name": "Scythe of the Reaper",
@@ -5638,7 +5638,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Scythe_of_the_Reaper.gif"
+    "image": "weapons/scythe_of_the_reaper.gif"
   },
   {
     "name": "Serpent Sword",
@@ -5651,7 +5651,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Serpent_Sword.gif"
+    "image": "weapons/serpent_sword.gif"
   },
   {
     "name": "Shadow Sceptre",
@@ -5664,7 +5664,7 @@
       "monk"
     ],
     "level": 35,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Shadow_Sceptre.gif"
+    "image": "weapons/shadow_sceptre.gif"
   },
   {
     "name": "Shimmer Bow",
@@ -5673,7 +5673,7 @@
       "paladin"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Shimmer_Bow.gif"
+    "image": "weapons/shimmer_bow.gif"
   },
   {
     "name": "Shimmer Rod",
@@ -5682,7 +5682,7 @@
       "druid"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Shimmer_Rod.gif"
+    "image": "weapons/shimmer_rod.gif"
   },
   {
     "name": "Shimmer Sword",
@@ -5695,7 +5695,7 @@
       "monk"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Shimmer_Sword.gif"
+    "image": "weapons/shimmer_sword.gif"
   },
   {
     "name": "Shimmer Wand",
@@ -5704,7 +5704,7 @@
       "sorcerer"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Shimmer_Wand.gif"
+    "image": "weapons/shimmer_wand.gif"
   },
   {
     "name": "Shiny Blade",
@@ -5717,7 +5717,7 @@
       "monk"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Shiny_Blade.gif"
+    "image": "weapons/shiny_blade.gif"
   },
   {
     "name": "Short Sword",
@@ -5730,7 +5730,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Short_Sword.gif"
+    "image": "weapons/short_sword.gif"
   },
   {
     "name": "Sickle",
@@ -5743,7 +5743,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sickle.gif"
+    "image": "weapons/sickle.gif"
   },
   {
     "name": "Silkweaver Bow",
@@ -5752,7 +5752,7 @@
       "paladin"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Silkweaver_Bow.gif"
+    "image": "weapons/silkweaver_bow.gif"
   },
   {
     "name": "Silver Dagger",
@@ -5765,7 +5765,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Silver_Dagger.gif"
+    "image": "weapons/silver_dagger.gif"
   },
   {
     "name": "Silver Mace",
@@ -5778,7 +5778,7 @@
       "monk"
     ],
     "level": 45,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Silver_Mace.gif"
+    "image": "weapons/silver_mace.gif"
   },
   {
     "name": "Simple Jo Staff",
@@ -5787,7 +5787,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Simple_Jo_Staff.gif"
+    "image": "weapons/simple_jo_staff.gif"
   },
   {
     "name": "Siphoning Inferniarch Arbalest",
@@ -5796,7 +5796,7 @@
       "paladin"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Arbalest.gif"
+    "image": "weapons/siphoning_inferniarch_arbalest.gif"
   },
   {
     "name": "Siphoning Inferniarch Battleaxe",
@@ -5805,7 +5805,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Battleaxe.gif"
+    "image": "weapons/siphoning_inferniarch_battleaxe.gif"
   },
   {
     "name": "Siphoning Inferniarch Blade",
@@ -5814,7 +5814,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Blade.gif"
+    "image": "weapons/siphoning_inferniarch_blade.gif"
   },
   {
     "name": "Siphoning Inferniarch Bow",
@@ -5823,7 +5823,7 @@
       "paladin"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Bow.gif"
+    "image": "weapons/siphoning_inferniarch_bow.gif"
   },
   {
     "name": "Siphoning Inferniarch Claws",
@@ -5832,7 +5832,7 @@
       "monk"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Claws.gif"
+    "image": "weapons/siphoning_inferniarch_claws.gif"
   },
   {
     "name": "Siphoning Inferniarch Flail",
@@ -5841,7 +5841,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Flail.gif"
+    "image": "weapons/siphoning_inferniarch_flail.gif"
   },
   {
     "name": "Siphoning Inferniarch Greataxe",
@@ -5850,7 +5850,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Greataxe.gif"
+    "image": "weapons/siphoning_inferniarch_greataxe.gif"
   },
   {
     "name": "Siphoning Inferniarch Rod",
@@ -5859,7 +5859,7 @@
       "druid"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Rod.gif"
+    "image": "weapons/siphoning_inferniarch_rod.gif"
   },
   {
     "name": "Siphoning Inferniarch Slayer",
@@ -5868,7 +5868,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Slayer.gif"
+    "image": "weapons/siphoning_inferniarch_slayer.gif"
   },
   {
     "name": "Siphoning Inferniarch Wand",
@@ -5877,7 +5877,7 @@
       "sorcerer"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Wand.gif"
+    "image": "weapons/siphoning_inferniarch_wand.gif"
   },
   {
     "name": "Siphoning Inferniarch Warhammer",
@@ -5886,7 +5886,7 @@
       "knight"
     ],
     "level": 300,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Siphoning_Inferniarch_Warhammer.gif"
+    "image": "weapons/siphoning_inferniarch_warhammer.gif"
   },
   {
     "name": "Skull Staff",
@@ -5899,7 +5899,7 @@
       "monk"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Skull_Staff.gif"
+    "image": "weapons/skull_staff.gif"
   },
   {
     "name": "Skullcrusher",
@@ -5908,7 +5908,7 @@
       "knight"
     ],
     "level": 85,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Skullcrusher.gif"
+    "image": "weapons/skullcrusher.gif"
   },
   {
     "name": "Slayer of Carving",
@@ -5917,7 +5917,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Carving.gif"
+    "image": "weapons/slayer_of_carving.gif"
   },
   {
     "name": "Slayer of Carving (Charged)",
@@ -5926,7 +5926,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Carving_%28Charged%29.gif"
+    "image": "weapons/slayer_of_carving_charged.gif"
   },
   {
     "name": "Slayer of Carving (Heavily Charged)",
@@ -5935,7 +5935,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Carving_%28Heavily_Charged%29.gif"
+    "image": "weapons/slayer_of_carving_heavily_charged.gif"
   },
   {
     "name": "Slayer of Carving (Overcharged)",
@@ -5944,7 +5944,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Carving_%28Overcharged%29.gif"
+    "image": "weapons/slayer_of_carving_overcharged.gif"
   },
   {
     "name": "Slayer of Destruction",
@@ -5953,7 +5953,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Destruction.gif"
+    "image": "weapons/slayer_of_destruction.gif"
   },
   {
     "name": "Slayer of Mayhem",
@@ -5962,7 +5962,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Mayhem.gif"
+    "image": "weapons/slayer_of_mayhem.gif"
   },
   {
     "name": "Slayer of Mayhem (Charged)",
@@ -5971,7 +5971,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Mayhem_%28Charged%29.gif"
+    "image": "weapons/slayer_of_mayhem_charged.gif"
   },
   {
     "name": "Slayer of Mayhem (Heavily Charged)",
@@ -5980,7 +5980,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Mayhem_%28Heavily_Charged%29.gif"
+    "image": "weapons/slayer_of_mayhem_heavily_charged.gif"
   },
   {
     "name": "Slayer of Mayhem (Overcharged)",
@@ -5989,7 +5989,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Mayhem_%28Overcharged%29.gif"
+    "image": "weapons/slayer_of_mayhem_overcharged.gif"
   },
   {
     "name": "Slayer of Remedy",
@@ -5998,7 +5998,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Remedy.gif"
+    "image": "weapons/slayer_of_remedy.gif"
   },
   {
     "name": "Slayer of Remedy (Charged)",
@@ -6007,7 +6007,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Remedy_%28Charged%29.gif"
+    "image": "weapons/slayer_of_remedy_charged.gif"
   },
   {
     "name": "Slayer of Remedy (Heavily Charged)",
@@ -6016,7 +6016,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Remedy_%28Heavily_Charged%29.gif"
+    "image": "weapons/slayer_of_remedy_heavily_charged.gif"
   },
   {
     "name": "Slayer of Remedy (Overcharged)",
@@ -6025,7 +6025,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Slayer_of_Remedy_%28Overcharged%29.gif"
+    "image": "weapons/slayer_of_remedy_overcharged.gif"
   },
   {
     "name": "Small Stone",
@@ -6038,7 +6038,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Small_Stone.gif"
+    "image": "weapons/small_stone.gif"
   },
   {
     "name": "Snake God's Sceptre",
@@ -6051,7 +6051,7 @@
       "monk"
     ],
     "level": 82,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Snake_God%27s_Sceptre.gif"
+    "image": "weapons/snake_god_s_sceptre.gif"
   },
   {
     "name": "Snakebite Rod",
@@ -6060,7 +6060,7 @@
       "druid"
     ],
     "level": 6,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Snakebite_Rod.gif"
+    "image": "weapons/snakebite_rod.gif"
   },
   {
     "name": "Snowball",
@@ -6073,7 +6073,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Snowball.gif"
+    "image": "weapons/snowball.gif"
   },
   {
     "name": "Snowball with Ice Shards",
@@ -6086,7 +6086,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Snowball_with_Ice_Shards.gif"
+    "image": "weapons/snowball_with_ice_shards.gif"
   },
   {
     "name": "Solar Axe",
@@ -6099,7 +6099,7 @@
       "monk"
     ],
     "level": 130,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Solar_Axe.gif"
+    "image": "weapons/solar_axe.gif"
   },
   {
     "name": "Sorcerer and Druid Staff",
@@ -6112,7 +6112,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sorcerer_and_Druid_Staff.gif"
+    "image": "weapons/sorcerer_and_druid_staff.gif"
   },
   {
     "name": "Soulbiter",
@@ -6121,7 +6121,7 @@
       "knight"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Soulbiter.gif"
+    "image": "weapons/soulbiter.gif"
   },
   {
     "name": "Soulbleeder",
@@ -6130,7 +6130,7 @@
       "paladin"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Soulbleeder.gif"
+    "image": "weapons/soulbleeder.gif"
   },
   {
     "name": "Soulcrusher",
@@ -6139,7 +6139,7 @@
       "knight"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Soulcrusher.gif"
+    "image": "weapons/soulcrusher.gif"
   },
   {
     "name": "Soulcutter",
@@ -6148,7 +6148,7 @@
       "knight"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Soulcutter.gif"
+    "image": "weapons/soulcutter.gif"
   },
   {
     "name": "Souleater (Axe)",
@@ -6157,7 +6157,7 @@
       "knight"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Souleater_%28Axe%29.gif"
+    "image": "weapons/souleater_axe.gif"
   },
   {
     "name": "Soulhexer",
@@ -6166,7 +6166,7 @@
       "druid"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Soulhexer.gif"
+    "image": "weapons/soulhexer.gif"
   },
   {
     "name": "Soulkamas",
@@ -6175,7 +6175,7 @@
       "monk"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Soulkamas.gif"
+    "image": "weapons/soulkamas.gif"
   },
   {
     "name": "Soulmaimer",
@@ -6184,7 +6184,7 @@
       "knight"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Soulmaimer.gif"
+    "image": "weapons/soulmaimer.gif"
   },
   {
     "name": "Soulpiercer",
@@ -6193,7 +6193,7 @@
       "paladin"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Soulpiercer.gif"
+    "image": "weapons/soulpiercer.gif"
   },
   {
     "name": "Soulshredder",
@@ -6202,7 +6202,7 @@
       "knight"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Soulshredder.gif"
+    "image": "weapons/soulshredder.gif"
   },
   {
     "name": "Soultainter",
@@ -6211,7 +6211,7 @@
       "sorcerer"
     ],
     "level": 400,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Soultainter.gif"
+    "image": "weapons/soultainter.gif"
   },
   {
     "name": "Spear",
@@ -6224,7 +6224,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Spear.gif"
+    "image": "weapons/spear.gif"
   },
   {
     "name": "Spike Sword",
@@ -6237,7 +6237,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Spike_Sword.gif"
+    "image": "weapons/spike_sword.gif"
   },
   {
     "name": "Spiked Squelcher",
@@ -6246,7 +6246,7 @@
       "knight"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Spiked_Squelcher.gif"
+    "image": "weapons/spiked_squelcher.gif"
   },
   {
     "name": "Spiky Club",
@@ -6259,7 +6259,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Spiky_Club.gif"
+    "image": "weapons/spiky_club.gif"
   },
   {
     "name": "Springsprout Rod",
@@ -6268,7 +6268,7 @@
       "druid"
     ],
     "level": 37,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Springsprout_Rod.gif"
+    "image": "weapons/springsprout_rod.gif"
   },
   {
     "name": "Staff",
@@ -6277,7 +6277,7 @@
       "monk"
     ],
     "level": 15,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Staff.gif"
+    "image": "weapons/staff.gif"
   },
   {
     "name": "Stale Bread of Ancientness",
@@ -6290,7 +6290,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stale_Bread_of_Ancientness.gif"
+    "image": "weapons/stale_bread_of_ancientness.gif"
   },
   {
     "name": "Steel Axe",
@@ -6303,7 +6303,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Steel_Axe.gif"
+    "image": "weapons/steel_axe.gif"
   },
   {
     "name": "Stellar Moonsilver Axe",
@@ -6312,7 +6312,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Axe.gif"
+    "image": "weapons/stellar_moonsilver_axe.gif"
   },
   {
     "name": "Stellar Moonsilver Bow",
@@ -6321,7 +6321,7 @@
       "paladin"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Bow.gif"
+    "image": "weapons/stellar_moonsilver_bow.gif"
   },
   {
     "name": "Stellar Moonsilver Channeler",
@@ -6330,7 +6330,7 @@
       "sorcerer"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Channeler.gif"
+    "image": "weapons/stellar_moonsilver_channeler.gif"
   },
   {
     "name": "Stellar Moonsilver Chopper",
@@ -6339,7 +6339,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Chopper.gif"
+    "image": "weapons/stellar_moonsilver_chopper.gif"
   },
   {
     "name": "Stellar Moonsilver Claymore",
@@ -6348,7 +6348,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Claymore.gif"
+    "image": "weapons/stellar_moonsilver_claymore.gif"
   },
   {
     "name": "Stellar Moonsilver Crossbow",
@@ -6357,7 +6357,7 @@
       "paladin"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Crossbow.gif"
+    "image": "weapons/stellar_moonsilver_crossbow.gif"
   },
   {
     "name": "Stellar Moonsilver Crusher",
@@ -6366,7 +6366,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Crusher.gif"
+    "image": "weapons/stellar_moonsilver_crusher.gif"
   },
   {
     "name": "Stellar Moonsilver Epee",
@@ -6375,7 +6375,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Epee.gif"
+    "image": "weapons/stellar_moonsilver_epee.gif"
   },
   {
     "name": "Stellar Moonsilver Katar",
@@ -6384,7 +6384,7 @@
       "monk"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Katar.gif"
+    "image": "weapons/stellar_moonsilver_katar.gif"
   },
   {
     "name": "Stellar Moonsilver Mace",
@@ -6393,7 +6393,7 @@
       "knight"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Mace.gif"
+    "image": "weapons/stellar_moonsilver_mace.gif"
   },
   {
     "name": "Stellar Moonsilver Sceptre",
@@ -6402,7 +6402,7 @@
       "druid"
     ],
     "level": 1000,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stellar_Moonsilver_Sceptre.gif"
+    "image": "weapons/stellar_moonsilver_sceptre.gif"
   },
   {
     "name": "Stonecutter Axe",
@@ -6415,7 +6415,7 @@
       "monk"
     ],
     "level": 90,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Stonecutter_Axe.gif"
+    "image": "weapons/stonecutter_axe.gif"
   },
   {
     "name": "Strange Mallet",
@@ -6428,7 +6428,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Strange_Mallet.gif"
+    "image": "weapons/strange_mallet.gif"
   },
   {
     "name": "Studded Club",
@@ -6441,7 +6441,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Studded_Club.gif"
+    "image": "weapons/studded_club.gif"
   },
   {
     "name": "Sulphurous Demonbone",
@@ -6454,7 +6454,7 @@
       "monk"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sulphurous_Demonbone.gif"
+    "image": "weapons/sulphurous_demonbone.gif"
   },
   {
     "name": "Summerblade",
@@ -6463,7 +6463,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Summerblade.gif"
+    "image": "weapons/summerblade.gif"
   },
   {
     "name": "Swampling Club",
@@ -6476,7 +6476,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Swampling_Club.gif"
+    "image": "weapons/swampling_club.gif"
   },
   {
     "name": "Sword",
@@ -6489,7 +6489,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Sword.gif"
+    "image": "weapons/sword.gif"
   },
   {
     "name": "Tagralt Blade",
@@ -6498,7 +6498,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Tagralt_Blade.gif"
+    "image": "weapons/tagralt_blade.gif"
   },
   {
     "name": "Taurus Mace",
@@ -6511,7 +6511,7 @@
       "monk"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Taurus_Mace.gif"
+    "image": "weapons/taurus_mace.gif"
   },
   {
     "name": "Tempest Rod",
@@ -6520,7 +6520,7 @@
       "druid"
     ],
     "level": 33,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Tempest_Rod.gif"
+    "image": "weapons/tempest_rod.gif"
   },
   {
     "name": "Templar Scytheblade",
@@ -6533,7 +6533,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Templar_Scytheblade.gif"
+    "image": "weapons/templar_scytheblade.gif"
   },
   {
     "name": "Terra Rod",
@@ -6542,7 +6542,7 @@
       "druid"
     ],
     "level": 26,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Terra_Rod.gif"
+    "image": "weapons/terra_rod.gif"
   },
   {
     "name": "Thaian Sword",
@@ -6551,7 +6551,7 @@
       "knight"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Thaian_Sword.gif"
+    "image": "weapons/thaian_sword.gif"
   },
   {
     "name": "The Avenger",
@@ -6560,7 +6560,7 @@
       "knight"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/The_Avenger.gif"
+    "image": "weapons/the_avenger.gif"
   },
   {
     "name": "The Calamity",
@@ -6569,7 +6569,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/The_Calamity.gif"
+    "image": "weapons/the_calamity.gif"
   },
   {
     "name": "The Chiller",
@@ -6578,7 +6578,7 @@
       "druid"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/The_Chiller.gif"
+    "image": "weapons/the_chiller.gif"
   },
   {
     "name": "The Devileye",
@@ -6587,7 +6587,7 @@
       "paladin"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/The_Devileye.gif"
+    "image": "weapons/the_devileye.gif"
   },
   {
     "name": "The Epiphany",
@@ -6600,7 +6600,7 @@
       "monk"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/The_Epiphany.gif"
+    "image": "weapons/the_epiphany.gif"
   },
   {
     "name": "The Ironworker",
@@ -6609,7 +6609,7 @@
       "paladin"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/The_Ironworker.gif"
+    "image": "weapons/the_ironworker.gif"
   },
   {
     "name": "The Justice Seeker",
@@ -6622,7 +6622,7 @@
       "monk"
     ],
     "level": 75,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/The_Justice_Seeker.gif"
+    "image": "weapons/the_justice_seeker.gif"
   },
   {
     "name": "The Scorcher",
@@ -6631,7 +6631,7 @@
       "sorcerer"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/The_Scorcher.gif"
+    "image": "weapons/the_scorcher.gif"
   },
   {
     "name": "The Stomper",
@@ -6640,7 +6640,7 @@
       "knight"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/The_Stomper.gif"
+    "image": "weapons/the_stomper.gif"
   },
   {
     "name": "Thorn Spitter",
@@ -6649,7 +6649,7 @@
       "paladin"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Thorn_Spitter.gif"
+    "image": "weapons/thorn_spitter.gif"
   },
   {
     "name": "Throwing Axe",
@@ -6658,7 +6658,7 @@
       "knight"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Throwing_Axe.gif"
+    "image": "weapons/throwing_axe.gif"
   },
   {
     "name": "Throwing Cake",
@@ -6671,7 +6671,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Throwing_Cake.gif"
+    "image": "weapons/throwing_cake.gif"
   },
   {
     "name": "Throwing Knife",
@@ -6684,7 +6684,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Throwing_Knife.gif"
+    "image": "weapons/throwing_knife.gif"
   },
   {
     "name": "Throwing Star",
@@ -6697,7 +6697,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Throwing_Star.gif"
+    "image": "weapons/throwing_star.gif"
   },
   {
     "name": "Throwing Star of Sula",
@@ -6710,7 +6710,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Throwing_Star_of_Sula.gif"
+    "image": "weapons/throwing_star_of_sula.gif"
   },
   {
     "name": "Thunder Hammer",
@@ -6723,7 +6723,7 @@
       "monk"
     ],
     "level": 85,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Thunder_Hammer.gif"
+    "image": "weapons/thunder_hammer.gif"
   },
   {
     "name": "Titan Axe",
@@ -6732,7 +6732,7 @@
       "knight"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Titan_Axe.gif"
+    "image": "weapons/titan_axe.gif"
   },
   {
     "name": "Traditional Sai",
@@ -6741,7 +6741,7 @@
       "monk"
     ],
     "level": 30,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Traditional_Sai.gif"
+    "image": "weapons/traditional_sai.gif"
   },
   {
     "name": "Triple Bolt Crossbow",
@@ -6750,7 +6750,7 @@
       "paladin"
     ],
     "level": 70,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Triple_Bolt_Crossbow.gif"
+    "image": "weapons/triple_bolt_crossbow.gif"
   },
   {
     "name": "Twiceslicer",
@@ -6759,7 +6759,7 @@
       "knight"
     ],
     "level": 58,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Twiceslicer.gif"
+    "image": "weapons/twiceslicer.gif"
   },
   {
     "name": "Twin Axe",
@@ -6768,7 +6768,7 @@
       "knight"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Twin_Axe.gif"
+    "image": "weapons/twin_axe.gif"
   },
   {
     "name": "Twin Hooks",
@@ -6777,7 +6777,7 @@
       "knight"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Twin_Hooks.gif"
+    "image": "weapons/twin_hooks.gif"
   },
   {
     "name": "Two Handed Sword",
@@ -6786,7 +6786,7 @@
       "knight"
     ],
     "level": 20,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Two_Handed_Sword.gif"
+    "image": "weapons/two_handed_sword.gif"
   },
   {
     "name": "Umbral Axe",
@@ -6795,7 +6795,7 @@
       "knight"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Axe.gif"
+    "image": "weapons/umbral_axe.gif"
   },
   {
     "name": "Umbral Blade",
@@ -6804,7 +6804,7 @@
       "knight"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Blade.gif"
+    "image": "weapons/umbral_blade.gif"
   },
   {
     "name": "Umbral Bow",
@@ -6813,7 +6813,7 @@
       "paladin"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Bow.gif"
+    "image": "weapons/umbral_bow.gif"
   },
   {
     "name": "Umbral Chopper",
@@ -6822,7 +6822,7 @@
       "knight"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Chopper.gif"
+    "image": "weapons/umbral_chopper.gif"
   },
   {
     "name": "Umbral Crossbow",
@@ -6831,7 +6831,7 @@
       "paladin"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Crossbow.gif"
+    "image": "weapons/umbral_crossbow.gif"
   },
   {
     "name": "Umbral Hammer",
@@ -6840,7 +6840,7 @@
       "knight"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Hammer.gif"
+    "image": "weapons/umbral_hammer.gif"
   },
   {
     "name": "Umbral Katar",
@@ -6849,7 +6849,7 @@
       "monk"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Katar.gif"
+    "image": "weapons/umbral_katar.gif"
   },
   {
     "name": "Umbral Mace",
@@ -6858,7 +6858,7 @@
       "knight"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Mace.gif"
+    "image": "weapons/umbral_mace.gif"
   },
   {
     "name": "Umbral Master Axe",
@@ -6867,7 +6867,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Master_Axe.gif"
+    "image": "weapons/umbral_master_axe.gif"
   },
   {
     "name": "Umbral Master Bow",
@@ -6876,7 +6876,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Master_Bow.gif"
+    "image": "weapons/umbral_master_bow.gif"
   },
   {
     "name": "Umbral Master Chopper",
@@ -6885,7 +6885,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Master_Chopper.gif"
+    "image": "weapons/umbral_master_chopper.gif"
   },
   {
     "name": "Umbral Master Crossbow",
@@ -6894,7 +6894,7 @@
       "paladin"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Master_Crossbow.gif"
+    "image": "weapons/umbral_master_crossbow.gif"
   },
   {
     "name": "Umbral Master Hammer",
@@ -6903,7 +6903,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Master_Hammer.gif"
+    "image": "weapons/umbral_master_hammer.gif"
   },
   {
     "name": "Umbral Master Katar",
@@ -6912,7 +6912,7 @@
       "monk"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Master_Katar.gif"
+    "image": "weapons/umbral_master_katar.gif"
   },
   {
     "name": "Umbral Master Mace",
@@ -6921,7 +6921,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Master_Mace.gif"
+    "image": "weapons/umbral_master_mace.gif"
   },
   {
     "name": "Umbral Master Slayer",
@@ -6930,7 +6930,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Master_Slayer.gif"
+    "image": "weapons/umbral_master_slayer.gif"
   },
   {
     "name": "Umbral Masterblade",
@@ -6939,7 +6939,7 @@
       "knight"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Masterblade.gif"
+    "image": "weapons/umbral_masterblade.gif"
   },
   {
     "name": "Umbral Slayer",
@@ -6948,7 +6948,7 @@
       "knight"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Umbral_Slayer.gif"
+    "image": "weapons/umbral_slayer.gif"
   },
   {
     "name": "Underworld Rod",
@@ -6957,7 +6957,7 @@
       "druid"
     ],
     "level": 42,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Underworld_Rod.gif"
+    "image": "weapons/underworld_rod.gif"
   },
   {
     "name": "Unliving Demonbone",
@@ -6970,7 +6970,7 @@
       "monk"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Unliving_Demonbone.gif"
+    "image": "weapons/unliving_demonbone.gif"
   },
   {
     "name": "Vile Axe",
@@ -6983,7 +6983,7 @@
       "monk"
     ],
     "level": 55,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Vile_Axe.gif"
+    "image": "weapons/vile_axe.gif"
   },
   {
     "name": "Viper Star",
@@ -6996,7 +6996,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Viper_Star.gif"
+    "image": "weapons/viper_star.gif"
   },
   {
     "name": "Volcanic Rod",
@@ -7005,7 +7005,7 @@
       "druid"
     ],
     "level": 19,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Volcanic_Rod.gif"
+    "image": "weapons/volcanic_rod.gif"
   },
   {
     "name": "Wand of Carving",
@@ -7014,7 +7014,7 @@
       "sorcerer"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Carving.gif"
+    "image": "weapons/wand_of_carving.gif"
   },
   {
     "name": "Wand of Carving (Charged)",
@@ -7023,7 +7023,7 @@
       "sorcerer"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Carving_%28Charged%29.gif"
+    "image": "weapons/wand_of_carving_charged.gif"
   },
   {
     "name": "Wand of Carving (Heavily Charged)",
@@ -7032,7 +7032,7 @@
       "sorcerer"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Carving_%28Heavily_Charged%29.gif"
+    "image": "weapons/wand_of_carving_heavily_charged.gif"
   },
   {
     "name": "Wand of Carving (Overcharged)",
@@ -7041,7 +7041,7 @@
       "sorcerer"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Carving_%28Overcharged%29.gif"
+    "image": "weapons/wand_of_carving_overcharged.gif"
   },
   {
     "name": "Wand of Cosmic Energy",
@@ -7050,7 +7050,7 @@
       "sorcerer"
     ],
     "level": 26,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Cosmic_Energy.gif"
+    "image": "weapons/wand_of_cosmic_energy.gif"
   },
   {
     "name": "Wand of Darkness",
@@ -7059,7 +7059,7 @@
       "sorcerer"
     ],
     "level": 41,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Darkness.gif"
+    "image": "weapons/wand_of_darkness.gif"
   },
   {
     "name": "Wand of Decay",
@@ -7068,7 +7068,7 @@
       "sorcerer"
     ],
     "level": 19,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Decay.gif"
+    "image": "weapons/wand_of_decay.gif"
   },
   {
     "name": "Wand of Defiance",
@@ -7077,7 +7077,7 @@
       "sorcerer"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Defiance.gif"
+    "image": "weapons/wand_of_defiance.gif"
   },
   {
     "name": "Wand of Destruction",
@@ -7086,7 +7086,7 @@
       "sorcerer"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Destruction.gif"
+    "image": "weapons/wand_of_destruction.gif"
   },
   {
     "name": "Wand of Dimensions",
@@ -7095,7 +7095,7 @@
       "sorcerer"
     ],
     "level": 37,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Dimensions.gif"
+    "image": "weapons/wand_of_dimensions.gif"
   },
   {
     "name": "Wand of Draconia",
@@ -7104,7 +7104,7 @@
       "sorcerer"
     ],
     "level": 22,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Draconia.gif"
+    "image": "weapons/wand_of_draconia.gif"
   },
   {
     "name": "Wand of Dragonbreath",
@@ -7113,7 +7113,7 @@
       "sorcerer"
     ],
     "level": 13,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Dragonbreath.gif"
+    "image": "weapons/wand_of_dragonbreath.gif"
   },
   {
     "name": "Wand of Everblazing",
@@ -7122,7 +7122,7 @@
       "sorcerer"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Everblazing.gif"
+    "image": "weapons/wand_of_everblazing.gif"
   },
   {
     "name": "Wand of Inferno",
@@ -7131,7 +7131,7 @@
       "sorcerer"
     ],
     "level": 33,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Inferno.gif"
+    "image": "weapons/wand_of_inferno.gif"
   },
   {
     "name": "Wand of Mayhem",
@@ -7140,7 +7140,7 @@
       "sorcerer"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Mayhem.gif"
+    "image": "weapons/wand_of_mayhem.gif"
   },
   {
     "name": "Wand of Mayhem (Charged)",
@@ -7149,7 +7149,7 @@
       "sorcerer"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Mayhem_%28Charged%29.gif"
+    "image": "weapons/wand_of_mayhem_charged.gif"
   },
   {
     "name": "Wand of Mayhem (Heavily Charged)",
@@ -7158,7 +7158,7 @@
       "sorcerer"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Mayhem_%28Heavily_Charged%29.gif"
+    "image": "weapons/wand_of_mayhem_heavily_charged.gif"
   },
   {
     "name": "Wand of Mayhem (Overcharged)",
@@ -7167,7 +7167,7 @@
       "sorcerer"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Mayhem_%28Overcharged%29.gif"
+    "image": "weapons/wand_of_mayhem_overcharged.gif"
   },
   {
     "name": "Wand of Might",
@@ -7180,7 +7180,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Might.gif"
+    "image": "weapons/wand_of_might.gif"
   },
   {
     "name": "Wand of Plague",
@@ -7189,7 +7189,7 @@
       "sorcerer"
     ],
     "level": 19,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Plague.gif"
+    "image": "weapons/wand_of_plague.gif"
   },
   {
     "name": "Wand of Remedy",
@@ -7198,7 +7198,7 @@
       "sorcerer"
     ],
     "level": 100,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Remedy.gif"
+    "image": "weapons/wand_of_remedy.gif"
   },
   {
     "name": "Wand of Remedy (Charged)",
@@ -7207,7 +7207,7 @@
       "sorcerer"
     ],
     "level": 150,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Remedy_%28Charged%29.gif"
+    "image": "weapons/wand_of_remedy_charged.gif"
   },
   {
     "name": "Wand of Remedy (Heavily Charged)",
@@ -7216,7 +7216,7 @@
       "sorcerer"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Remedy_%28Heavily_Charged%29.gif"
+    "image": "weapons/wand_of_remedy_heavily_charged.gif"
   },
   {
     "name": "Wand of Remedy (Overcharged)",
@@ -7225,7 +7225,7 @@
       "sorcerer"
     ],
     "level": 250,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Remedy_%28Overcharged%29.gif"
+    "image": "weapons/wand_of_remedy_overcharged.gif"
   },
   {
     "name": "Wand of Starstorm",
@@ -7234,7 +7234,7 @@
       "sorcerer"
     ],
     "level": 37,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Starstorm.gif"
+    "image": "weapons/wand_of_starstorm.gif"
   },
   {
     "name": "Wand of Voodoo",
@@ -7243,7 +7243,7 @@
       "sorcerer"
     ],
     "level": 42,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Voodoo.gif"
+    "image": "weapons/wand_of_voodoo.gif"
   },
   {
     "name": "Wand of Vortex",
@@ -7252,7 +7252,7 @@
       "sorcerer"
     ],
     "level": 6,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wand_of_Vortex.gif"
+    "image": "weapons/wand_of_vortex.gif"
   },
   {
     "name": "War Axe",
@@ -7261,7 +7261,7 @@
       "knight"
     ],
     "level": 65,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/War_Axe.gif"
+    "image": "weapons/war_axe.gif"
   },
   {
     "name": "War Hammer",
@@ -7270,7 +7270,7 @@
       "knight"
     ],
     "level": 50,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/War_Hammer.gif"
+    "image": "weapons/war_hammer.gif"
   },
   {
     "name": "Warlord Sword",
@@ -7279,7 +7279,7 @@
       "knight"
     ],
     "level": 120,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Warlord_Sword.gif"
+    "image": "weapons/warlord_sword.gif"
   },
   {
     "name": "Warrior's Axe",
@@ -7292,7 +7292,7 @@
       "monk"
     ],
     "level": 40,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Warrior%27s_Axe.gif"
+    "image": "weapons/warrior_s_axe.gif"
   },
   {
     "name": "Warsinger Bow",
@@ -7301,7 +7301,7 @@
       "paladin"
     ],
     "level": 80,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Warsinger_Bow.gif"
+    "image": "weapons/warsinger_bow.gif"
   },
   {
     "name": "Winterblade",
@@ -7310,7 +7310,7 @@
       "knight"
     ],
     "level": 200,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Winterblade.gif"
+    "image": "weapons/winterblade.gif"
   },
   {
     "name": "Wooden Sword",
@@ -7323,7 +7323,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wooden_Sword.gif"
+    "image": "weapons/wooden_sword.gif"
   },
   {
     "name": "Wooden Wand",
@@ -7336,7 +7336,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wooden_Wand.gif"
+    "image": "weapons/wooden_wand.gif"
   },
   {
     "name": "Wyvern Fang",
@@ -7349,7 +7349,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Wyvern_Fang.gif"
+    "image": "weapons/wyvern_fang.gif"
   },
   {
     "name": "Yellow Spell Wand",
@@ -7362,7 +7362,7 @@
       "monk"
     ],
     "level": 0,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Yellow_Spell_Wand.gif"
+    "image": "weapons/yellow_spell_wand.gif"
   },
   {
     "name": "Yol's Bow",
@@ -7371,7 +7371,7 @@
       "paladin"
     ],
     "level": 60,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Yol%27s_Bow.gif"
+    "image": "weapons/yol_s_bow.gif"
   },
   {
     "name": "Zaoan Halberd",
@@ -7384,7 +7384,7 @@
       "monk"
     ],
     "level": 25,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Zaoan_Halberd.gif"
+    "image": "weapons/zaoan_halberd.gif"
   },
   {
     "name": "Zaoan Sword",
@@ -7397,6 +7397,6 @@
       "monk"
     ],
     "level": 55,
-    "image": "https://tibia.fandom.com/wiki/Special:FilePath/Zaoan_Sword.gif"
+    "image": "weapons/zaoan_sword.gif"
   }
 ]
