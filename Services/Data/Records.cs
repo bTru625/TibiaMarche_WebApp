@@ -25,11 +25,36 @@ namespace TibiaMarche_WebApp.Services.Data
         public int GoldPaid { get; set; }                 // Admin-only
         public string? DeliverTo { get; set; }
 
+        /// <summary>
+        /// The vocations that can use the item, stored as a list of enum names (["KNIGHT","PALADIN"]).
+        /// Written by the Android Add Item screen. Empty on older items that only have <see cref="Vocation"/>.
+        /// </summary>
+        [JsonConverter(typeof(VocationListConverter))]
+        public List<Vocation> Vocations { get; set; } = new List<Vocation>();
+
+        /// <summary>
+        /// Legacy single vocation. Android still writes it (first selected, or ANY when several) so older
+        /// readers keep working. Null when the node does not have it. Use <see cref="EffectiveVocations"/>.
+        /// </summary>
         [JsonConverter(typeof(JsonStringEnumConverter))]
-        public Vocation Vocation { get; set; }
+        public Vocation? Vocation { get; set; }
 
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public Status Status { get; set; }
+
+        /// <summary>The vocations to show or filter by: the list, else the legacy single value, else ANY.</summary>
+        public IReadOnlyList<Vocation> EffectiveVocations()
+        {
+            if (Vocations.Count > 0)
+            {
+                return Vocations;
+            }
+            if (Vocation.HasValue)
+            {
+                return new List<Vocation> { Vocation.Value };
+            }
+            return new List<Vocation> { Models.Vocation.ANY };
+        }
 
         /// <summary>Everything else stored on the node; written back unchanged.</summary>
         [JsonExtensionData]
@@ -62,4 +87,57 @@ namespace TibiaMarche_WebApp.Services.Data
 
     /// <summary>Outcome of a repository change: a message the page can show.</summary>
     public record RepoResult(bool Ok, string Message);
+
+    /// <summary>Reads and writes a list of Vocation as an array of enum names; unknown names are skipped.</summary>
+    public class VocationListConverter : JsonConverter<List<Vocation>>
+    {
+        public override List<Vocation> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        {
+            List<Vocation> result = new List<Vocation>();
+            if (reader.TokenType == JsonTokenType.Null)
+            {
+                return result;
+            }
+            if (reader.TokenType == JsonTokenType.String)
+            {
+                AddIfValid(result, reader.GetString());
+                return result;
+            }
+            if (reader.TokenType != JsonTokenType.StartArray)
+            {
+                reader.Skip();
+                return result;
+            }
+            while (reader.Read() && reader.TokenType != JsonTokenType.EndArray)
+            {
+                if (reader.TokenType == JsonTokenType.String)
+                {
+                    AddIfValid(result, reader.GetString());
+                }
+                else
+                {
+                    reader.Skip();
+                }
+            }
+            return result;
+        }
+
+        public override void Write(Utf8JsonWriter writer, List<Vocation> value, JsonSerializerOptions options)
+        {
+            writer.WriteStartArray();
+            foreach (Vocation v in value)
+            {
+                writer.WriteStringValue(v.ToString());
+            }
+            writer.WriteEndArray();
+        }
+
+        private static void AddIfValid(List<Vocation> list, string? name)
+        {
+            if (Enum.TryParse(name, true, out Vocation v) && !list.Contains(v))
+            {
+                list.Add(v);
+            }
+        }
+    }
 }
