@@ -8,6 +8,37 @@
 <h1>Gold rate</h1>
 <hr />
 
+@* W23: status of the currency rates (Frankfurter), shown whether or not the database is connected. Times are local. *@
+@if (Model.ExchangeRates is { } rates)
+{
+    string Local(DateTimeOffset? value) => value == null ? "-" : value.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm");
+
+    <div class="card tm-gold-card mb-3" id="exchange-rate-status">
+        <div class="card-body">
+            <h2 class="h5">Currency exchange rates</h2>
+            @if (!rates.IsReady)
+            {
+                <div class="tm-alert tm-alert-danger" role="alert">
+                    No rates have been loaded yet, so prices are shown in CAD only.
+                </div>
+            }
+            <dl class="mb-0">
+                <dt>Rates last updated</dt>
+                <dd>@Local(rates.LastUpdated)</dd>
+                <dt>Rates are for</dt>
+                <dd>@(string.IsNullOrEmpty(rates.RatesDate) ? "-" : rates.RatesDate)</dd>
+                <dt>Last refresh attempt</dt>
+                <dd>@Local(rates.LastAttempt)</dd>
+                <dt>Next refresh</dt>
+                <dd>@Local(rates.NextRefresh)</dd>
+                <dt>Last error</dt>
+                <dd>@(string.IsNullOrEmpty(rates.LastError) ? "None" : rates.LastError)</dd>
+            </dl>
+            <p class="tm-muted mb-0 mt-2">Rates come from Frankfurter and refresh automatically; the Android app reads the same saved rates.</p>
+        </div>
+    </div>
+}
+
 @if (!Model.DatabaseConfigured)
 {
     <div class="tm-alert tm-alert-danger" role="alert">

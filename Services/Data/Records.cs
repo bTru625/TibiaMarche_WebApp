@@ -62,9 +62,29 @@ namespace TibiaMarche_WebApp.Services.Data
     }
 
     /// <summary>
-    /// One buyer request as stored at requests/{pushKey}. CreatedAt is Unix milliseconds (UTC) so
-    /// Android can read it without date parsing.
-    /// TODO(J): check these field names against docs/data-model.md.
+    /// What buyers are waiting for, stored at requestedItems/{key} (W31). One record per item name + server + level;
+    /// the key is built by <see cref="RequestRepository.BuildKey"/> so two buyers asking at the same moment share
+    /// one record. It holds no list of items: which items match is worked out when needed (RequestMatching).
+    /// </summary>
+    public class RequestedItemRecord
+    {
+        /// <summary>The key. Not stored inside the node; filled in when read.</summary>
+        [JsonIgnore]
+        public string? Id { get; set; }
+
+        public string ItemName { get; set; } = string.Empty;
+        public string ServerName { get; set; } = string.Empty;
+        public int Level { get; set; }
+
+        [JsonExtensionData]
+        public Dictionary<string, JsonElement>? Extra { get; set; }
+    }
+
+    /// <summary>
+    /// One buyer request as stored at requests/{pushKey} (W31). It points to its RequestedItem by key.
+    /// Status is only OPEN or CLOSED (CLOSED = the buyer cancelled); "fulfilled" is worked out from the items
+    /// in the store, not stored. CreatedAt and LastEmailSent are Unix milliseconds (UTC) so Android can read
+    /// them without date parsing.
     /// </summary>
     public class RequestRecord
     {
@@ -72,11 +92,16 @@ namespace TibiaMarche_WebApp.Services.Data
         [JsonIgnore]
         public string? Id { get; set; }
 
-        public string ItemName { get; set; } = string.Empty;
-        public string ServerName { get; set; } = string.Empty;
+        public string RequestedItemKey { get; set; } = string.Empty;
         public string? BuyerId { get; set; }
         public string? NotifyEmail { get; set; }
         public long CreatedAt { get; set; }
+
+        /// <summary>When the "your item is listed" email was last sent for this request (null = never).</summary>
+        public long? LastEmailSent { get; set; }
+
+        /// <summary>The id of the item that email was about, so the same item never emails this request twice.</summary>
+        public int? LastEmailItemId { get; set; }
 
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public Request.RequestStatus Status { get; set; } = Request.RequestStatus.OPEN;

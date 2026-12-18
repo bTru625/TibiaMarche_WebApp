@@ -4,6 +4,7 @@ using TibiaMarche_WebApp.Services.Data;
 using TibiaMarche_WebApp.Services.ExchangeRates;
 using TibiaMarche_WebApp.Services.Firebase;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using TibiaMarche_WebApp.Services.Email;
 using TibiaMarche_WebApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -38,6 +39,10 @@ builder.Services.AddSingleton<SettingsRepository>();
 // Item catalog (wwwroot/data/items.json): read once at startup, then kept in memory.
 builder.Services.AddSingleton<ItemCatalog>();
 builder.Services.AddSingleton<IUserProfileService, UserProfileService>();
+// W16: request emails. Host/Port/FromName from appsettings.json; Email:Username and Email:Password from user-secrets.
+builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
+builder.Services.AddSingleton<IEmailService, SmtpEmailService>();
+builder.Services.AddSingleton<RequestNotifier>();
 // W7: change password / change email go to the Firebase Auth REST API (typed HttpClient).
 builder.Services.AddHttpClient<IFirebaseAuthService, FirebaseAuthService>();
 // Login cookie. After Firebase says the email + password are good, we save the user's
@@ -109,7 +114,11 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// Development: the Android emulator calls /api over plain http (http://10.0.2.2:5065), which a redirect to https would break.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 app.UseRouting();
 
 app.UseAuthentication();   // reads the login cookie (must be BEFORE UseAuthorization)

@@ -49,12 +49,16 @@ namespace TibiaMarche_WebApp.Models.ViewModels
         /// <summary>CAD per 1,000,000 gold, or null when not set yet.</summary>
         public double? Rate { get; set; }
         public bool DatabaseConfigured { get; set; }
+
+        /// <summary>W23: when the currency rates were last updated, when the next refresh is, and the last error.</summary>
+        public TibiaMarche_WebApp.Services.ExchangeRates.ExchangeRateStatus? ExchangeRates { get; set; }
     }
 
     public class RequestGroupViewModel
     {
         public string ItemName { get; set; } = string.Empty;
         public string ServerName { get; set; } = string.Empty;
+        public int Level { get; set; }
         public int Count { get; set; }
         public DateTimeOffset Latest { get; set; }
     }

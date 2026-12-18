@@ -5,6 +5,7 @@ using TibiaMarche_WebApp.Models;
 using TibiaMarche_WebApp.Models.ViewModels;
 using TibiaMarche_WebApp.Services.Auth;
 using TibiaMarche_WebApp.Services.Data;
+using TibiaMarche_WebApp.Services.ExchangeRates;
 
 namespace TibiaMarche_WebApp.Controllers
 {
@@ -33,17 +34,20 @@ namespace TibiaMarche_WebApp.Controllers
         private readonly ItemRepository _items;
         private readonly RequestRepository _requests;
         private readonly SettingsRepository _settings;
+        private readonly ExchangeRateService _exchangeRates;
         private readonly ILogger<AdminController> _logger;
 
         public AdminController(
             ItemRepository items,
             RequestRepository requests,
             SettingsRepository settings,
+            ExchangeRateService exchangeRates,
             ILogger<AdminController> logger)
         {
             _items = items;
             _requests = requests;
             _settings = settings;
+            _exchangeRates = exchangeRates;
             _logger = logger;
         }
 
@@ -243,7 +247,8 @@ namespace TibiaMarche_WebApp.Controllers
 
         // ===================== Requests =====================
 
-        // One row per item + server (names compared ignoring case and extra spaces), counting OPEN requests only.
+        // W31: one row per RequestedItem (item + server + level) with the number of OPEN requests. There is no Fulfil
+        // button: a request is fulfilled automatically while a matching item is in the store.
         [HttpGet]
         public async Task<IActionResult> Requests()
         {
@@ -259,14 +264,15 @@ namespace TibiaMarche_WebApp.Controllers
             try
             {
                 List<RequestRecord> all = await _requests.GetAllAsync();
+                Dictionary<string, RequestedItemRecord> wanted = await _requests.GetRequestedItemsAsync();
                 model.Groups = all
-                    .Where(r => r.Status == RequestStatus.OPEN)
-                    .GroupBy(r => (Name: RequestRepository.Normalise(r.ItemName), Server: RequestRepository.Normalise(r.ServerName)))
+                    .Where(r => r.Status == RequestStatus.OPEN && wanted.ContainsKey(r.RequestedItemKey))
+                    .GroupBy(r => r.RequestedItemKey)
                     .Select(g => new RequestGroupViewModel
                     {
-                        // Show the spelling of the most recent request in the group.
-                        ItemName = g.OrderByDescending(r => r.CreatedAt).First().ItemName,
-                        ServerName = g.OrderByDescending(r => r.CreatedAt).First().ServerName,
+                        ItemName = wanted[g.Key].ItemName,
+                        ServerName = wanted[g.Key].ServerName,
+                        Level = wanted[g.Key].Level,
                         Count = g.Count(),
                         Latest = DateTimeOffset.FromUnixTimeMilliseconds(g.Max(r => r.CreatedAt))
                     })
@@ -282,24 +288,6 @@ namespace TibiaMarche_WebApp.Controllers
             return View(model);
         }
 
-        [HttpPost, ValidateAntiForgeryToken]
-        public async Task<IActionResult> RequestsFulfill(string itemName, string serverName)
-        {
-            try
-            {
-                int changed = await _requests.MarkGroupFulfilledAsync(itemName, serverName);
-                TempData["Message"] = changed == 0
-                    ? "Nothing to mark: those requests were already handled."
-                    : $"Marked {changed} request{(changed == 1 ? "" : "s")} for {itemName} on {serverName} as fulfilled.";
-            }
-            catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or System.Text.Json.JsonException)
-            {
-                _logger.LogError(ex, "Marking requests fulfilled failed");
-                TempData["Error"] = "Could not update the requests. Check the database connection.";
-            }
-            return RedirectToAction(nameof(Requests));
-        }
-
         // ===================== Gold rate (decided 2026-12-02) =====================
         // settings/goldRate: CAD per 1,000,000 gold. Read by the item price calculators on both apps.
         // TODO(B): revisit where this screen lives long-term (see the project Todo, 2026-12-02).
@@ -310,7 +298,12 @@ namespace TibiaMarche_WebApp.Controllers
             ViewData["AdminSection"] = "GoldRate";
             ViewData["Title"] = "Gold rate";
 
-            var model = new GoldRateViewModel { DatabaseConfigured = _items.IsConfigured };
+            // W23: refresh status of the currency rates (read from memory, so it works even without the database).
+            var model = new GoldRateViewModel
+            {
+                DatabaseConfigured = _items.IsConfigured,
+                ExchangeRates = _exchangeRates.GetStatus()
+            };
             if (model.DatabaseConfigured)
             {
                 try

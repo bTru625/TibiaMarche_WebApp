@@ -1,8 +1,8 @@
 @model TibiaMarche_WebApp.Models.ViewModels.RequestListViewModel
 @*
-    S5 Admin requests table (/Admin/Requests): one row per item + server, with the number of open
-    requests and the date of the latest one. "Mark fulfilled" closes the whole group.
-    Click listeners: wwwroot/js/admin-requests.js.
+    W31 Admin requests (/Admin/Requests): one row per requested item (item + server + level) with the number of
+    open requests and the date of the latest one. There is no Fulfil button: requests are fulfilled automatically
+    while a matching item is in the store.
 *@
 
 <h1>Item Requests</h1>
@@ -26,34 +26,22 @@ else
             <tr>
                 <th scope="col">Item</th>
                 <th scope="col">Server</th>
-                <th scope="col" class="text-end">Times requested</th>
+                <th scope="col" class="text-end">Level</th>
+                <th scope="col" class="text-end">Open requests</th>
                 <th scope="col">Latest request</th>
-                <th scope="col"><span class="visually-hidden">Actions</span></th>
             </tr>
         </thead>
         <tbody>
-            @for (int i = 0; i < Model.Groups.Count; i++)
+            @foreach (var group in Model.Groups)
             {
-                var group = Model.Groups[i];
                 <tr>
                     <td>@group.ItemName</td>
                     <td>@group.ServerName</td>
+                    <td class="text-end">@group.Level</td>
                     <td class="text-end">@group.Count</td>
                     <td>@group.Latest.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
-                    <td class="text-end">
-                        <form method="post" asp-controller="Admin" asp-action="RequestsFulfill" id="fulfill-@i" class="d-inline">
-                            <input type="hidden" name="itemName" value="@group.ItemName" />
-                            <input type="hidden" name="serverName" value="@group.ServerName" />
-                            <button type="button" class="btn btn-primary btn-sm" data-fulfill-form="fulfill-@i"
-                                    data-item-name="@group.ItemName" data-count="@group.Count">Mark fulfilled</button>
-                        </form>
-                    </td>
                 </tr>
             }
         </tbody>
     </table>
-}
-
-@section Scripts {
-    <script src="~/js/admin-requests.js" asp-append-version="true"></script>
 }
