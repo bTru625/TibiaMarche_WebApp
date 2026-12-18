@@ -1,104 +1,140 @@
-using System;
-using System.Collections.Generic;
-using System.Linq;
-using System.Threading.Tasks;
+using TibiaMarche_WebApp.Services.Data;
 
 namespace TibiaMarche_WebApp.Models
 {
+    /// <summary>
+    /// Where an order is in its life:
+    ///   PendingPayment -> Paid -> Delivered
+    ///   PendingPayment -> Cancelled        (the buyer cancelled, or the 15 minutes to pay ran out)
+    ///   PendingPayment -> PaymentProblem   (money arrived too late or an item was lost: the admin must refund)
+    /// Stored by name in orders/{id}/status (the Android app reads the same names).
+    /// </summary>
+    public enum OrderStatus
+    {
+        PendingPayment,
+        Paid,
+        Delivered,
+        Cancelled,
+        PaymentProblem
+    }
+
+    public static class OrderStatusExtensions
+    {
+        public static string DisplayName(this OrderStatus status)
+        {
+            return status switch
+            {
+                OrderStatus.PendingPayment => "Waiting for payment",
+                OrderStatus.Paid => "Paid, waiting for delivery",
+                OrderStatus.Delivered => "Delivered",
+                OrderStatus.Cancelled => "Cancelled",
+                OrderStatus.PaymentProblem => "Payment problem (refund)",
+                _ => status.ToString()
+            };
+        }
+    }
+
+    /// <summary>One item inside an order (a copy of the item as it was at checkout).</summary>
+    public class OrderItem
+    {
+        public int ItemId { get; set; }
+        public string Name { get; set; } = string.Empty;
+        public string Img { get; set; } = string.Empty;
+        public string Server { get; set; } = string.Empty;
+        public double Price { get; set; }          // CAD
+        public string? DeliverTo { get; set; }     // the character it was delivered to
+
+        public string ImageUrl => ItemImages.Url(Img);
+    }
+
+    /// <summary>
+    /// An order, ready for the pages. The data in Firebase (orders/{id}) is <see cref="OrderRecord"/>; this class
+    /// has the same fields but with real dates instead of Unix milliseconds, so the views stay simple.
+    /// Build one with <see cref="FromRecord"/>.
+    /// </summary>
     public class Order
     {
-        private int _id;
-        private Buyer _buyer = null!;       // TODO - should we connect this to a buyer more directly?
-        private List<Item> _items = new();
-        private double _total;
-        private Currency _currency;
-        private double _exchangeRate;       // the exchange rate at time of purchase
-        private DateTime _orderDate;
-        private string _paymentId = string.Empty;
-        private DateTime? _deliveryDate = null;
+        public int Id { get; set; }
+        public string BuyerId { get; set; } = string.Empty;
+        public string BuyerEmail { get; set; } = string.Empty;
+        public OrderStatus Status { get; set; }
 
-        // Parameterless constructor (model binding / Firestore)
-        public Order()
-        {
-        }
+        public DateTimeOffset CreatedAt { get; set; }
+        public DateTimeOffset ExpiresAt { get; set; }
+        public DateTimeOffset? PaidAt { get; set; }
+        public DateTimeOffset? DeliveredAt { get; set; }
+        public string? DeliveredBy { get; set; }
+        public DateTimeOffset? CancelledAt { get; set; }
+        public string? CancelReason { get; set; }
+        public string? PaymentId { get; set; }
 
-        public Order(Buyer buyer, List<Item> items, double total, Currency currency,
-                     double exchangeRate, DateTime orderDate, string paymentId, DateTime? deliveryDate)
-        {
-            _buyer = buyer;
-            _items = items;
-            _total = total;
-            _currency = currency;
-            _exchangeRate = exchangeRate;
-            _orderDate = orderDate;
-            _paymentId = paymentId;
-            _deliveryDate = deliveryDate;
-        }
+        /// <summary>The buyer's currency code ("USD"), fixed at checkout.</summary>
+        public string Currency { get; set; } = "CAD";
+        /// <summary>1 CAD = ExchangeRate units of Currency, fixed at checkout.</summary>
+        public double ExchangeRate { get; set; } = 1.0;
+        public double TotalCad { get; set; }
+        /// <summary>What the buyer pays, in <see cref="Currency"/>.</summary>
+        public double Total { get; set; }
 
-        public int Id
-        {
-            get { return _id; }
-            set { _id = value; }
-        }
+        /// <summary>Server name -> the buyer's character on that server.</summary>
+        public Dictionary<string, string> Characters { get; set; } = new();
+        public List<OrderItem> Items { get; set; } = new();
 
-        public Buyer Buyer
-        {
-            get { return _buyer; }
-            set { _buyer = value; }
-        }
+        public bool IsAllDelivered() => Status == OrderStatus.Delivered;
 
-        public List<Item> Items
-        {
-            get { return _items; }
-            set { _items = value; }
-        }
+        /// <summary>"12.34 USD": the total as the buyer pays it.</summary>
+        public string TotalText => $"{Total:0.00} {Currency}";
 
-        public double Total
+        /// <summary>The character for an item's server ("" when there is none).</summary>
+        public string CharacterFor(string server)
         {
-            get { return _total; }
-            set { _total = value; }
-        }
-
-        public Currency Currency
-        {
-            get { return _currency; }
-            set { _currency = value; }
-        }
-
-        public double ExchangeRate
-        {
-            get { return _exchangeRate; }
-            set { _exchangeRate = value; }
-        }
-
-        public DateTime OrderDate
-        {
-            get { return _orderDate; }
-            set { _orderDate = value; }
-        }
-
-        public string PaymentId
-        {
-            get { return _paymentId; }
-            set { _paymentId = value; }
-        }
-
-        public DateTime? DeliveryDate
-        {
-            get { return _deliveryDate; }
-            set { _deliveryDate = value; }
-        }
-
-        public bool IsAllDelivered()
-        {
-            foreach (Item item in _items)
+            foreach (KeyValuePair<string, string> pair in Characters)
             {
-                if (!item.IsDelivered())
+                if (string.Equals(pair.Key, server, StringComparison.OrdinalIgnoreCase))
                 {
-                    return false;
+                    return pair.Value;
                 }
             }
-            return true;
+            return string.Empty;
         }
+
+        public static Order FromRecord(OrderRecord record)
+        {
+            return new Order
+            {
+                Id = record.OrderId,
+                BuyerId = record.BuyerId,
+                BuyerEmail = record.BuyerEmail,
+                Status = record.Status,
+                CreatedAt = FromMs(record.CreatedAt),
+                ExpiresAt = FromMs(record.ExpiresAt),
+                PaidAt = record.PaidAt.HasValue ? FromMs(record.PaidAt.Value) : null,
+                DeliveredAt = record.DeliveredAt.HasValue ? FromMs(record.DeliveredAt.Value) : null,
+                DeliveredBy = record.DeliveredBy,
+                CancelledAt = record.CancelledAt.HasValue ? FromMs(record.CancelledAt.Value) : null,
+                CancelReason = record.CancelReason,
+                PaymentId = record.PaymentId,
+                Currency = record.Currency,
+                ExchangeRate = record.ExchangeRate,
+                TotalCad = record.TotalCad,
+                Total = record.Total,
+                Characters = new Dictionary<string, string>(record.Characters),
+                Items = record.Items
+                    .Select(pair => new OrderItem
+                    {
+                        ItemId = int.TryParse(pair.Key, out int id) ? id : 0,
+                        Name = pair.Value.Name,
+                        Img = pair.Value.Img,
+                        Server = pair.Value.Server,
+                        Price = pair.Value.Price,
+                        DeliverTo = pair.Value.DeliverTo
+                    })
+                    .OrderBy(i => i.Server, StringComparer.OrdinalIgnoreCase)
+                    .ThenBy(i => i.Name, StringComparer.OrdinalIgnoreCase)
+                    .ToList()
+            };
+        }
+
+        private static DateTimeOffset FromMs(long ms) => DateTimeOffset.FromUnixTimeMilliseconds(ms);
     }
 }

@@ -434,3 +434,19 @@ header .tm-admin-nav .nav-link.active {
 }
 .tm-suggest-list li { padding: 0.15rem 0.75rem; cursor: pointer; }
 .tm-suggest-list li:hover, .tm-suggest-list li.active { background-color: var(--tm-surface-alt); color: var(--tm-gold-text); }
+
+/* ---------- Checkout and orders (Checkout, Orders, Admin Deliveries) ---------- */
+/* Order status labels: same shape as the item status labels (.tm-status). */
+.tm-order-pendingpayment { border-color: var(--tm-gold); color: var(--tm-gold-text); }
+.tm-order-paid           { border-color: var(--tm-blue); color: var(--tm-blue); }
+.tm-order-delivered      { border-color: var(--tm-success); color: var(--tm-success); }
+.tm-order-cancelled      { color: var(--tm-text-muted); }
+.tm-order-paymentproblem { border-color: var(--tm-danger); color: var(--tm-danger); }
+.tm-order-card { max-width: 48rem; background-color: var(--tm-surface); }
+/* Red: needs a refund, or paid more than 1 hour ago and still not delivered. */
+.tm-order-card-danger { border-color: var(--tm-danger); border-width: 2px; }
+.tm-checkout-character { max-width: 24rem; }
+.tm-order-characters { padding-left: 1.25rem; }
+.tm-payment-card { max-width: 48rem; }
+/* STRIPE: the payment area on /Orders/{id}; Brett puts the Stripe Payment Element here. */
+.tm-payment-area { border: 1px dashed var(--tm-gold); border-radius: var(--tm-radius-card); padding: 1rem; }

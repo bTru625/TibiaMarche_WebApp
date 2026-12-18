@@ -78,6 +78,13 @@ namespace TibiaMarche_WebApp.Services.Data
                         {
                             contents.Items.Add(item);
                         }
+                        else if (item != null && item.Status == Status.In_Cart && item.ReservedBy == _user.Uid)
+                        {
+                            // Reserved by THIS buyer's own order (waiting for payment): keep it in the cart but do
+                            // not list it. If the order is cancelled it shows up again; once paid,
+                            // OrderService.MarkPaidAsync removes it from the cart.
+                            continue;
+                        }
                         else
                         {
                             // Gone or not Available any more: take it out of the cart (same rule as Android).

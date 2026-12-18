@@ -14,7 +14,7 @@ namespace TibiaMarche_WebApp.Controllers
     /// S4/S5 [Web] Admin area: All Items (start page) with edit/delete/price/hold, buyer requests table.
     ///
     /// Index (/Admin) is the All Items table: the admin start page the "TibiaMarché ADMIN" logo links to.
-    /// Deliveries and Maintenance are still placeholders so every admin navbar link works before its
+    /// Maintenance is still a placeholder so every admin navbar link works before its
     /// real page exists. When a card builds the real page, point the navbar link in _Layout.cshtml at
     /// it and delete the placeholder here.
     ///
@@ -38,7 +38,9 @@ namespace TibiaMarche_WebApp.Controllers
         private readonly ExchangeRateService _exchangeRates;
         private readonly ItemCatalog _catalog;          // Add Item: the item names and their game data
         private readonly RequestNotifier _notifier;     // Add Item: emails buyers who asked for the new item
-        private readonly ICurrentUser _user;            // Add Item: the admin's uid (sellerUid)
+        private readonly ICurrentUser _user;            // Add Item / Deliveries: the admin's uid
+        private readonly OrderRepository _orderData;    // Deliveries: reads the orders
+        private readonly OrderService _orders;          // Deliveries: Mark delivered
         private readonly ILogger<AdminController> _logger;
 
         public AdminController(
@@ -49,6 +51,8 @@ namespace TibiaMarche_WebApp.Controllers
             ItemCatalog catalog,
             RequestNotifier notifier,
             ICurrentUser user,
+            OrderRepository orderData,
+            OrderService orders,
             ILogger<AdminController> logger)
         {
             _items = items;
@@ -58,6 +62,8 @@ namespace TibiaMarche_WebApp.Controllers
             _catalog = catalog;
             _notifier = notifier;
             _user = user;
+            _orderData = orderData;
+            _orders = orders;
             _logger = logger;
         }
 
@@ -470,6 +476,65 @@ namespace TibiaMarche_WebApp.Controllers
             return View(model);
         }
 
+        // ===================== Deliveries (orders to hand over in the game) =====================
+        // Paid orders, OLDEST first (the promise is delivery within 1 hour), each with "Mark delivered".
+        // Below: orders whose payment went wrong (refund them) and the last 20 delivered.
+
+        [HttpGet]
+        public async Task<IActionResult> Deliveries()
+        {
+            ViewData["AdminSection"] = "Deliveries";
+            ViewData["Title"] = "Deliveries";
+
+            var model = new DeliveriesViewModel { DatabaseConfigured = _orderData.IsConfigured };
+            if (!model.DatabaseConfigured)
+            {
+                return View(model);
+            }
+
+            try
+            {
+                List<Order> all = (await _orderData.GetAllAsync()).Select(Order.FromRecord).ToList();
+                model.ToDeliver = all
+                    .Where(o => o.Status == OrderStatus.Paid)
+                    .OrderBy(o => o.PaidAt)
+                    .ToList();
+                model.NeedRefund = all
+                    .Where(o => o.Status == OrderStatus.PaymentProblem)
+                    .OrderByDescending(o => o.PaidAt)
+                    .ToList();
+                model.RecentlyDelivered = all
+                    .Where(o => o.Status == OrderStatus.Delivered)
+                    .OrderByDescending(o => o.DeliveredAt)
+                    .Take(20)
+                    .ToList();
+            }
+            catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or System.Text.Json.JsonException)
+            {
+                _logger.LogError(ex, "Loading orders failed");
+                TempData["Error"] = "Could not load the orders. Check the database connection.";
+            }
+            return View(model);
+        }
+
+        // "Mark delivered": the order was handed over in the game. OrderService checks it is still Paid.
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> DeliverOrder(int id)
+        {
+            RepoResult result;
+            try
+            {
+                result = await _orders.MarkDeliveredAsync(id, _user.Uid ?? string.Empty);
+            }
+            catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or System.Text.Json.JsonException)
+            {
+                _logger.LogError(ex, "Marking order {Id} delivered failed", id);
+                result = new RepoResult(false, "Could not reach the database. Nothing was changed.");
+            }
+            Flash(result);
+            return RedirectToAction(nameof(Deliveries));
+        }
+
         // ===================== Gold rate (decided 2026-12-02) =====================
         // settings/goldRate: CAD per 1,000,000 gold. Read by the item price calculators on both apps.
         // TODO(B): revisit where this screen lives long-term (see the project Todo, 2026-12-02).
@@ -525,12 +590,6 @@ namespace TibiaMarche_WebApp.Controllers
 
         // ===================== Placeholders (other cards) =====================
 
-        // TODO(S7 "[Web] Admin: orders, sale alerts, mark delivered").
-        [HttpGet]
-        public IActionResult Deliveries()
-            => ComingSoon("Deliveries", "Deliveries",
-                "Orders waiting for in-game delivery, with Mark delivered.",
-                "Sprint 7");
 
         // TODO(J - S8 "Maintenance mode").
         [HttpGet]

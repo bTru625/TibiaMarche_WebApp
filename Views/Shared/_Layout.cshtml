@@ -1,5 +1,6 @@
 ﻿@inject TibiaMarche_WebApp.Services.Auth.ICurrentUser CurrentUser
 @inject TibiaMarche_WebApp.Services.Data.CartService Cart
+@inject TibiaMarche_WebApp.Services.Data.OrderRepository Orders
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -47,10 +48,25 @@
                                 <a class="nav-link @AdminActive("Requests")" aria-current="@AdminCurrent("Requests")" asp-area="" asp-controller="Admin" asp-action="Requests">Requests</a>
                             </li>
                             <li class="nav-item">
-                                @* TODO(S7 "[Web] Admin: orders, sale alerts, mark delivered"):
-                                   Sold items waiting for in-game delivery (target: within 1 hour), grouped
-                                   by character, with "Mark delivered". Currently a placeholder (AdminController.Deliveries). *@
-                                <a class="nav-link @AdminActive("Deliveries")" aria-current="@AdminCurrent("Deliveries")" asp-area="" asp-controller="Admin" asp-action="Deliveries">Deliveries</a>
+                                @* Paid orders waiting for in-game delivery (promise: within 1 hour), with "Mark delivered"
+                                   (AdminController.Deliveries). The badge is how many Paid orders are waiting. *@
+                                @{
+                                    int toDeliver = 0;
+                                    if (Orders.IsConfigured)
+                                    {
+                                        try
+                                        {
+                                            toDeliver = (await Orders.GetAllAsync()).Count(o => o.Status == TibiaMarche_WebApp.Models.OrderStatus.Paid);
+                                        }
+                                        catch (Exception)
+                                        {
+                                            // No badge when the database can't be read; the page itself shows the error.
+                                        }
+                                    }
+                                }
+                                <a class="nav-link @AdminActive("Deliveries")" aria-current="@AdminCurrent("Deliveries")" asp-area="" asp-controller="Admin" asp-action="Deliveries">
+                                    Deliveries @if (toDeliver > 0) { <span class="tm-cart-count" aria-label="@toDeliver orders to deliver">@toDeliver</span> }
+                                </a>
                             </li>
                             <li class="nav-item">
                                 @* TODO(J - S8 "Maintenance mode"): start and stop the daily maintenance
@@ -134,6 +150,10 @@
                                     <a class="nav-link" asp-area="" asp-controller="Cart" asp-action="Index">
                                         Cart @if (cartCount > 0) { <span class="tm-cart-count" aria-label="@cartCount items">@cartCount</span> }
                                     </a>
+                                </li>
+                                <li class="nav-item">
+                                    @* The buyer's orders (OrdersController): status, totals, pay or cancel while waiting. *@
+                                    <a class="nav-link" asp-area="" asp-controller="Orders" asp-action="Index">My orders</a>
                                 </li>
                                 <li class="nav-item">
                                     @* Account page: currency (saves right away, shows an example converted

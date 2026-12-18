@@ -131,11 +131,8 @@ namespace TibiaMarche_WebApp.Services.Data
         /// </summary>
         public async Task<(RepoResult Result, ItemRecord? Item)> AddAsync(NewItem newItem, CancellationToken ct = default)
         {
-            // Step 1: the highest whole-number id already used.
-            long highest = await GetHighestIdAsync(ct);
-
-            // Step 2: take the next number from the counter.
-            long? id = await TakeNextIdAsync(highest, ct);
+            // Steps 1 and 2: take the next number from meta/nextItemId (see IdCounter).
+            int? id = await IdCounter.TakeNextAsync(_db, Root, CounterPath, ct);
             if (id == null)
             {
                 return (new RepoResult(false, "The item number kept changing while saving. Please try again."), null);
@@ -179,7 +176,7 @@ namespace TibiaMarche_WebApp.Services.Data
             // The saved item as an ItemRecord, so the page can pass it on (for example to the request emails).
             var saved = new ItemRecord
             {
-                Id = (int)id.Value,
+                Id = id.Value,
                 Name = newItem.Name,
                 Img = newItem.Img,
                 Price = price,
@@ -192,58 +189,6 @@ namespace TibiaMarche_WebApp.Services.Data
                 Status = Models.Status.Available
             };
             return (new RepoResult(true, "Item added."), saved);
-        }
-
-        /// <summary>The highest whole-number key in items/ (0 when there are none). Other keys are ignored.</summary>
-        private async Task<long> GetHighestIdAsync(CancellationToken ct)
-        {
-            JsonElement root = await _db.GetAsync<JsonElement>(Root, ct);
-            long highest = 0;
-
-            if (root.ValueKind == JsonValueKind.Object)
-            {
-                foreach (JsonProperty property in root.EnumerateObject())
-                {
-                    if (long.TryParse(property.Name, out long key))
-                    {
-                        highest = Math.Max(highest, key);
-                    }
-                }
-            }
-            else if (root.ValueKind == JsonValueKind.Array)
-            {
-                // Firebase sends an array when the keys are 0,1,2...: the last index is the highest key.
-                highest = Math.Max(0, root.GetArrayLength() - 1);
-            }
-            return highest;
-        }
-
-        /// <summary>
-        /// Moves meta/nextItemId to max(counter, highest) + 1 and returns that number, or null when the
-        /// counter kept changing. Same as Android's takeNextId(), with an ETag instead of a transaction.
-        /// </summary>
-        private async Task<long?> TakeNextIdAsync(long highest, CancellationToken ct)
-        {
-            for (int attempt = 0; attempt < MaxAttempts; attempt++)
-            {
-                (long? current, string? etag) = await _db.GetWithETagAsync<long?>(CounterPath, ct);
-                if (etag == null)
-                {
-                    return null;
-                }
-
-                long next = Math.Max(current ?? 0, highest) + 1;
-                if (next > int.MaxValue)
-                {
-                    return null;   // the website keeps ids as 32-bit numbers
-                }
-                if (await _db.PutIfMatchAsync(CounterPath, next, etag, ct))
-                {
-                    return next;
-                }
-                // Someone else took a number at the same moment: read the counter again.
-            }
-            return null;
         }
 
         private static void AddItem(List<ItemRecord> items, JsonElement element, string key)

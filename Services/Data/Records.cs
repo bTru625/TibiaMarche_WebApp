@@ -42,6 +42,17 @@ namespace TibiaMarche_WebApp.Services.Data
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public Status Status { get; set; }
 
+        /// <summary>
+        /// Checkout: the buyer (uid) who reserved this item. Set when the item goes Available -> In_Cart for an
+        /// order, removed again when the order is cancelled. Not written at all when empty.
+        /// </summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? ReservedBy { get; set; }
+
+        /// <summary>Checkout: the order (orders/{id}) this item is reserved for or sold in. Not written when empty.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public int? OrderId { get; set; }
+
         /// <summary>The vocations to show or filter by: the list, else the legacy single value, else ANY.</summary>
         public IReadOnlyList<Vocation> EffectiveVocations()
         {
@@ -124,6 +135,125 @@ namespace TibiaMarche_WebApp.Services.Data
         string Description,
         List<Vocation> Vocations,
         string SellerUid);
+
+    /// <summary>
+    /// One order as stored at orders/{orderId} (the Android app reads the same node, so keep these names).
+    /// Times are Unix milliseconds (UTC), like the rest of the database. Empty optional fields are not written.
+    /// </summary>
+    public class OrderRecord
+    {
+        public int OrderId { get; set; }
+        public string BuyerId { get; set; } = string.Empty;
+        public string BuyerEmail { get; set; } = string.Empty;
+
+        [JsonConverter(typeof(JsonStringEnumConverter))]
+        public OrderStatus Status { get; set; } = OrderStatus.PendingPayment;
+
+        public long CreatedAt { get; set; }
+        /// <summary>Pay before this time, otherwise the order is cancelled (OrderExpiryService).</summary>
+        public long ExpiresAt { get; set; }
+
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public long? PaidAt { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public long? DeliveredAt { get; set; }
+        /// <summary>The admin's uid.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? DeliveredBy { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public long? CancelledAt { get; set; }
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? CancelReason { get; set; }
+        /// <summary>The payment's id (later: Stripe's PaymentIntent id; for now "TEST-..." from the simulate button).</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? PaymentId { get; set; }
+
+        /// <summary>The buyer's currency code, e.g. "USD".</summary>
+        public string Currency { get; set; } = "CAD";
+        /// <summary>1 CAD = exchangeRate units of currency, fixed at checkout.</summary>
+        public double ExchangeRate { get; set; } = 1.0;
+        public double TotalCad { get; set; }
+        /// <summary>What the buyer pays, in currency, 2 decimals.</summary>
+        public double Total { get; set; }
+
+        /// <summary>Server name -> character name, e.g. { "Antica": "Bubble" }.</summary>
+        public Dictionary<string, string> Characters { get; set; } = new();
+
+        /// <summary>Item key (items/{key}) -> a copy of the item at checkout.</summary>
+        [JsonConverter(typeof(FirebaseMapConverter<OrderItemRecord>))]
+        public Dictionary<string, OrderItemRecord> Items { get; set; } = new();
+
+        [JsonExtensionData]
+        public Dictionary<string, JsonElement>? Extra { get; set; }
+    }
+
+    /// <summary>orders/{id}/items/{itemKey}.</summary>
+    public class OrderItemRecord
+    {
+        public string Name { get; set; } = string.Empty;
+        public string Img { get; set; } = string.Empty;
+        public string Server { get; set; } = string.Empty;
+        public double Price { get; set; }   // CAD
+
+        /// <summary>The character it was delivered to (set by Mark delivered).</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? DeliverTo { get; set; }
+    }
+
+    /// <summary>
+    /// Reads a Firebase "map" keyed by numbers. Firebase sends {"3": {...}, "7": {...}} as an object, but when the
+    /// keys are small numbers in a row ({"1": ..., "2": ...}) it sends an ARRAY instead ([null, {...}, {...}]).
+    /// Both become a Dictionary keyed by the number as text. Written back as a normal object.
+    /// </summary>
+    public class FirebaseMapConverter<T> : JsonConverter<Dictionary<string, T>>
+    {
+        public override Dictionary<string, T> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)
+        {
+            var result = new Dictionary<string, T>();
+            using JsonDocument document = JsonDocument.ParseValue(ref reader);
+            JsonElement root = document.RootElement;
+
+            if (root.ValueKind == JsonValueKind.Object)
+            {
+                foreach (JsonProperty property in root.EnumerateObject())
+                {
+                    T? value = property.Value.Deserialize<T>(options);
+                    if (value != null)
+                    {
+                        result[property.Name] = value;
+                    }
+                }
+            }
+            else if (root.ValueKind == JsonValueKind.Array)
+            {
+                int index = 0;
+                foreach (JsonElement element in root.EnumerateArray())
+                {
+                    if (element.ValueKind != JsonValueKind.Null)   // the holes in the array
+                    {
+                        T? value = element.Deserialize<T>(options);
+                        if (value != null)
+                        {
+                            result[index.ToString()] = value;
+                        }
+                    }
+                    index++;
+                }
+            }
+            return result;
+        }
+
+        public override void Write(Utf8JsonWriter writer, Dictionary<string, T> value, JsonSerializerOptions options)
+        {
+            writer.WriteStartObject();
+            foreach (KeyValuePair<string, T> pair in value)
+            {
+                writer.WritePropertyName(pair.Key);
+                JsonSerializer.Serialize(writer, pair.Value, options);
+            }
+            writer.WriteEndObject();
+        }
+    }
 
     /// <summary>Outcome of a repository change: a message the page can show.</summary>
     public record RepoResult(bool Ok, string Message);

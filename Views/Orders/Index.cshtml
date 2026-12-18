@@ -1,0 +1,39 @@
+@model List<TibiaMarche_WebApp.Models.Order>
+@using TibiaMarche_WebApp.Models
+@*
+    My orders (/Orders): the signed-in buyer's orders, newest first (OrdersController.Index only loads their own).
+    Each card: number, status, date, total in the order's currency, items and characters. The number opens the order.
+*@
+
+<h1>My orders</h1>
+<hr />
+
+@if (Model.Count == 0)
+{
+    <p class="tm-muted">You have no orders yet.</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Go to the store</a>
+}
+else
+{
+    foreach (var order in Model)
+    {
+        <div class="card mb-3 tm-order-card">
+            <div class="card-body">
+                <div class="tm-page-header mb-2">
+                    <h2 class="h5 mb-0"><a asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">Order #@order.Id</a></h2>
+                    <span class="tm-status tm-order-@order.Status.ToString().ToLowerInvariant()">@order.Status.DisplayName()</span>
+                </div>
+                <div class="tm-muted mb-2">
+                    @order.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm") &middot;
+                    <span class="tm-price">@order.TotalText</span> &middot;
+                    @string.Join(", ", order.Characters.OrderBy(p => p.Key).Select(p => p.Value + " (" + p.Key + ")"))
+                </div>
+                <partial name="_OrderItems" model="order" />
+                @if (order.Status == OrderStatus.PendingPayment)
+                {
+                    <a class="btn btn-primary btn-sm mt-2" asp-controller="Orders" asp-action="Details" asp-route-id="@order.Id">Pay or cancel</a>
+                }
+            </div>
+        </div>
+    }
+}

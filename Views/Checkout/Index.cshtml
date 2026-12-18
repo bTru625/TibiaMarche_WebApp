@@ -1,0 +1,58 @@
+@model TibiaMarche_WebApp.Models.ViewModels.CheckoutViewModel
+@*
+    Checkout (/Checkout): the cart grouped by server, one character box per server, the total and "Place order".
+    The server checks everything again (CheckoutController / OrderService.CheckoutAsync): the character names
+    with TibiaData, that every item is still Available, and the prices. Errors appear next to their box.
+*@
+
+<h1>Checkout</h1>
+<hr />
+
+<form method="post" asp-controller="Checkout" asp-action="Index" id="checkout-form">
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    @foreach (var group in Model.Groups)
+    {
+        string boxId = "character-" + group.Server.ToLowerInvariant();
+        <section class="mb-4">
+            <h2 class="h4">@group.DisplayName</h2>
+            <ul class="list-group tm-cart-list mb-2">
+                @foreach (var item in group.Items)
+                {
+                    <li class="list-group-item tm-cart-row">
+                        <div class="tm-sprite-frame">
+                            <img src="@item.ImageUrl" alt="@item.Name" />
+                        </div>
+                        <div class="tm-cart-info">
+                            <strong>@item.Name</strong>
+                        </div>
+                        <span class="tm-price">@item.Price</span>
+                    </li>
+                }
+            </ul>
+
+            @* One box per server. The name Characters[Antica] makes ASP.NET fill CheckoutInput.Characters["Antica"]. *@
+            <div class="tm-checkout-character">
+                <label for="@boxId" class="form-label">Character name on @group.Server</label>
+                <input type="text" id="@boxId" name="Characters[@group.Server]" value="@group.Character"
+                       class="form-control @(group.Error != null ? "is-invalid" : "")"
+                       required minlength="2" maxlength="29" autocomplete="off" />
+                @if (group.Error != null)
+                {
+                    <span class="text-danger">@group.Error</span>
+                }
+            </div>
+        </section>
+    }
+
+    <div class="tm-cart-total">
+        <span>Total</span>
+        <strong class="tm-price">@Model.Total</strong>
+    </div>
+    <p class="tm-muted mt-2">
+        Placing the order reserves these items for you. You then have @Model.MinutesToPay minutes to pay,
+        otherwise the order is cancelled and the items go back to the store.
+    </p>
+    <button type="submit" class="btn btn-primary">Place order</button>
+    <a class="btn btn-outline-secondary" asp-controller="Cart" asp-action="Index">Back to cart</a>
+</form>

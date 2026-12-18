@@ -13,7 +13,7 @@ namespace TibiaMarche_WebApp.Controllers
     /// the admin pages. The uid always comes from the signed-in user inside CartService, never from the
     /// form or the URL; the forms only send the item id.
     ///
-    /// Checkout is not built yet: the button only says "Checkout is coming soon".
+    /// The Checkout button opens /Checkout (CheckoutController).
     /// </summary>
     [RequireRole]
     [BlockAdmin]

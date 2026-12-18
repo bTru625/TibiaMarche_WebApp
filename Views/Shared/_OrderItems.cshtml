@@ -1,0 +1,27 @@
+@model TibiaMarche_WebApp.Models.Order
+@*
+    The items of one order: picture, name, server, the character it goes to, and the price in the order's currency
+    (CAD price x the exchange rate fixed at checkout). Used by Orders/Details, Orders/Index and Admin/Deliveries.
+*@
+<ul class="list-group tm-cart-list">
+    @foreach (var item in Model.Items)
+    {
+        string character = item.DeliverTo ?? Model.CharacterFor(item.Server);
+        <li class="list-group-item tm-cart-row">
+            <div class="tm-sprite-frame">
+                <img src="@item.ImageUrl" alt="@item.Name" />
+            </div>
+            <div class="tm-cart-info">
+                <strong>@item.Name</strong>
+                <span class="tm-muted">
+                    @TibiaMarche_WebApp.Services.Data.ServerList.DisplayName(item.Server)
+                    @if (!string.IsNullOrEmpty(character))
+                    {
+                        <text>&rarr; @character</text>
+                    }
+                </span>
+            </div>
+            <span class="tm-price">@((item.Price * Model.ExchangeRate).ToString("0.00")) @Model.Currency</span>
+        </li>
+    }
+</ul>

@@ -6,6 +6,7 @@ using TibiaMarche_WebApp.Services.Firebase;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using TibiaMarche_WebApp.Services.Email;
 using TibiaMarche_WebApp.Services;
+using TibiaMarche_WebApp.Services.TibiaData;
 
 var builder = WebApplication.CreateBuilder(args);
 
@@ -46,6 +47,19 @@ builder.Services.AddSingleton<IUserProfileService, UserProfileService>();
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
 builder.Services.AddSingleton<IEmailService, SmtpEmailService>();
 builder.Services.AddSingleton<RequestNotifier>();
+// ===== Checkout and orders (orders/{id}, meta/nextOrderId) =====
+// TibiaData checks the character names at checkout (https://api.tibiadata.com/v4/character/{name}).
+builder.Services.AddHttpClient(TibiaDataClient.HttpClientName, http =>
+{
+    http.BaseAddress = new Uri("https://api.tibiadata.com/");
+    http.Timeout = TimeSpan.FromSeconds(10);   // a slow TibiaData must not hold up checkout for long
+});
+builder.Services.AddSingleton<TibiaDataClient>();
+builder.Services.AddSingleton<OrderRepository>();
+// OrderService: checkout, cancel, MarkPaidAsync (Brett's Stripe code calls it), delivery, expiry.
+builder.Services.AddSingleton<OrderService>();
+// Every minute: cancel the orders that were not paid in time (their items go back to the store).
+builder.Services.AddHostedService<OrderExpiryService>();
 // W7: change password / change email go to the Firebase Auth REST API (typed HttpClient).
 builder.Services.AddHttpClient<IFirebaseAuthService, FirebaseAuthService>();
 // Login cookie. After Firebase says the email + password are good, we save the user's

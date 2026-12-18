@@ -1,0 +1,118 @@
+@model TibiaMarche_WebApp.Models.ViewModels.DeliveriesViewModel
+@using TibiaMarche_WebApp.Models
+@*
+    Admin Deliveries (/Admin/Deliveries), from AdminController.Deliveries.
+      1. Needs refund: PaymentProblem orders (money taken, sale failed), in red.
+      2. Waiting for delivery: Paid orders, OLDEST first, with how long ago they were paid. Red after 1 hour,
+         because the store promises delivery within 1 hour. "Mark delivered" -> AdminController.DeliverOrder.
+      3. Recently delivered: the last 20.
+    Click listeners: wwwroot/js/admin-deliveries.js.
+*@
+@functions {
+    // "5 min ago", "2 h 10 min ago", "3 days ago"
+    static string Ago(DateTimeOffset? when)
+    {
+        if (!when.HasValue) { return "-"; }
+        TimeSpan age = DateTimeOffset.UtcNow - when.Value;
+        if (age.TotalMinutes < 1) { return "just now"; }
+        if (age.TotalHours < 1) { return $"{(int)age.TotalMinutes} min ago"; }
+        if (age.TotalDays < 1) { return $"{(int)age.TotalHours} h {age.Minutes} min ago"; }
+        return $"{(int)age.TotalDays} days ago";
+    }
+}
+
+<h1>Deliveries</h1>
+<hr />
+
+@if (!Model.DatabaseConfigured)
+{
+    <div class="tm-alert tm-alert-danger" role="alert">
+        The database is not connected, so no orders can be shown. Set Firebase:ServiceAccountKeyPath with
+        <code>dotnet user-secrets</code>.
+    </div>
+}
+
+@if (Model.NeedRefund.Count > 0)
+{
+    <section class="mb-4">
+        <h2 class="h4 text-danger">Needs refund (@Model.NeedRefund.Count)</h2>
+        <p class="tm-muted">The payment arrived but the order could not be completed (too late, or an item was no longer reserved). Refund these.</p>
+        @foreach (var order in Model.NeedRefund)
+        {
+            <div class="card mb-3 tm-order-card tm-order-card-danger">
+                <div class="card-body">
+                    <div class="tm-page-header mb-2">
+                        <h3 class="h5 mb-0">Order #@order.Id</h3>
+                        <span class="tm-status tm-order-paymentproblem">@order.Status.DisplayName()</span>
+                    </div>
+                    <div class="tm-muted mb-2">
+                        @order.BuyerEmail &middot; <span class="tm-price">@order.TotalText</span> &middot; payment @order.PaymentId &middot; @Ago(order.PaidAt)
+                    </div>
+                    <partial name="_OrderItems" model="order" />
+                </div>
+            </div>
+        }
+    </section>
+}
+
+<section class="mb-4">
+    <h2 class="h4">Waiting for delivery (@Model.ToDeliver.Count)</h2>
+    @if (Model.ToDeliver.Count == 0)
+    {
+        <p class="tm-muted">Nothing to deliver right now.</p>
+    }
+    @foreach (var order in Model.ToDeliver)
+    {
+        bool late = order.PaidAt.HasValue && DateTimeOffset.UtcNow - order.PaidAt.Value > TimeSpan.FromHours(1);
+        <div class="card mb-3 tm-order-card @(late ? "tm-order-card-danger" : "")">
+            <div class="card-body">
+                <div class="tm-page-header mb-2">
+                    <h3 class="h5 mb-0">Order #@order.Id</h3>
+                    <span class="@(late ? "text-danger fw-bold" : "tm-muted")" title="Delivery is promised within 1 hour">
+                        Paid @Ago(order.PaidAt)
+                    </span>
+                </div>
+                <div class="tm-muted mb-2">@order.BuyerEmail &middot; <span class="tm-price">@order.TotalText</span></div>
+                <partial name="_OrderItems" model="order" />
+                <form method="post" asp-controller="Admin" asp-action="DeliverOrder" class="mt-2 tm-deliver-form">
+                    <input type="hidden" name="id" value="@order.Id" />
+                    <button type="submit" class="btn btn-primary">Mark delivered</button>
+                </form>
+            </div>
+        </div>
+    }
+</section>
+
+<section class="mb-4">
+    <h2 class="h4">Recently delivered</h2>
+    @if (Model.RecentlyDelivered.Count == 0)
+    {
+        <p class="tm-muted">No delivered orders yet.</p>
+    }
+    else
+    {
+        <div class="table-responsive">
+            <table class="table table-striped tm-requests-table">
+                <thead>
+                    <tr><th>Order</th><th>Buyer</th><th>Items</th><th>Total</th><th>Delivered</th></tr>
+                </thead>
+                <tbody>
+                    @foreach (var order in Model.RecentlyDelivered)
+                    {
+                        <tr>
+                            <td>#@order.Id</td>
+                            <td>@order.BuyerEmail</td>
+                            <td>@string.Join(", ", order.Items.Select(i => $"{i.Name} → {i.DeliverTo ?? order.CharacterFor(i.Server)} ({i.Server})"))</td>
+                            <td>@order.TotalText</td>
+                            <td>@order.DeliveredAt?.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    }
+</section>
+
+@section Scripts {
+    <script src="~/js/admin-deliveries.js" asp-append-version="true"></script>
+}

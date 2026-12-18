@@ -3,7 +3,7 @@
     Cart (/Cart): the signed-in buyer's cart, the same one the Android app shows (users/{uid}/cart).
     Each row: picture, name, server, price and a trash button (CartController.Remove).
     Items that are gone or no longer Available were already removed when the cart was read
-    (CartService.GetCartAsync); the layout shows a message for each one. Click listeners: wwwroot/js/cart.js.
+    (CartService.GetCartAsync); the layout shows a message for each one. Checkout opens /Checkout.
 *@
 
 <h1>Cart</h1>
@@ -53,9 +53,7 @@ else
         <span>Total</span>
         <strong class="tm-price">@Model.Total</strong>
     </div>
-    <button type="button" class="btn btn-primary mt-3" id="checkout-btn">Checkout</button>
+    @* Checkout: choose the characters and place the order (CheckoutController). *@
+    <a class="btn btn-primary mt-3" id="checkout-btn" asp-controller="Checkout" asp-action="Index">Checkout</a>
 }
 
-@section Scripts {
-    <script src="~/js/cart.js" asp-append-version="true"></script>
-}

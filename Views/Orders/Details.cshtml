@@ -1,0 +1,90 @@
+@model TibiaMarche_WebApp.Models.ViewModels.OrderDetailsViewModel
+@using TibiaMarche_WebApp.Models
+@*
+    One order (/Orders/{id}), only for the buyer who placed it (OrdersController checks that).
+    While it waits for payment: a countdown to expiresAt (wwwroot/js/order.js), "Cancel order" and the payment area.
+*@
+@{
+    var order = Model.Order;
+}
+
+<div class="tm-page-header">
+    <h1>Order #@order.Id</h1>
+    <span class="tm-status tm-order-@order.Status.ToString().ToLowerInvariant()">@order.Status.DisplayName()</span>
+</div>
+<hr />
+
+<p class="tm-muted">
+    Placed @order.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd HH:mm")
+    @if (order.PaidAt.HasValue && order.Status != OrderStatus.PaymentProblem) { <text>&middot; paid @order.PaidAt.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</text> }
+    @if (order.DeliveredAt.HasValue) { <text>&middot; delivered @order.DeliveredAt.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</text> }
+    @if (order.CancelledAt.HasValue) { <text>&middot; cancelled @order.CancelledAt.Value.ToLocalTime().ToString("yyyy-MM-dd HH:mm") (@order.CancelReason)</text> }
+</p>
+
+@if (order.Status == OrderStatus.Paid)
+{
+    <div class="tm-alert tm-alert-success" role="status">Thank you! Your items will be delivered in the game within 1 hour.</div>
+}
+else if (order.Status == OrderStatus.PaymentProblem)
+{
+    <div class="tm-alert tm-alert-danger" role="alert">
+        Your payment arrived, but the order could not be completed (it ran out of time or an item was no longer reserved).
+        The admin will refund you.
+    </div>
+}
+
+<h2 class="h4">Items</h2>
+<partial name="_OrderItems" model="order" />
+
+<h2 class="h4 mt-4">Characters</h2>
+<ul class="tm-order-characters">
+    @foreach (var pair in order.Characters.OrderBy(p => p.Key))
+    {
+        <li><strong>@pair.Value</strong> <span class="tm-muted">on @pair.Key</span></li>
+    }
+</ul>
+
+<div class="tm-cart-total">
+    <span>Total</span>
+    <strong class="tm-price">@order.TotalText</strong>
+</div>
+
+@if (order.Status == OrderStatus.PendingPayment)
+{
+    <div class="card mt-4 tm-payment-card">
+        <div class="card-body">
+            @* The countdown: order.js counts down to data-expires (Unix milliseconds) and reloads the page at 0. *@
+            <p class="mb-3">
+                Time left to pay: <strong id="pay-countdown" data-expires="@order.ExpiresAt.ToUnixTimeMilliseconds()">--:--</strong>
+            </p>
+
+            @* ===================================================================================================
+               PAYMENT AREA
+               STRIPE: Brett replaces this area with the Stripe Payment Element; on success the server calls
+               OrderService.MarkPaidAsync(orderId, paymentIntentId).
+               Pay order.Total in order.Currency (see docs/STRIPE_HANDOFF.md).
+               =================================================================================================== *@
+            <div id="payment-area" class="tm-payment-area">
+                <p class="mb-2"><strong>Payment coming soon</strong></p>
+                @if (Model.CanSimulatePayment)
+                {
+                    @* TESTING ONLY: shown only in Development (OrdersController.SimulatePayment answers 404 elsewhere). *@
+                    <form method="post" asp-controller="Orders" asp-action="SimulatePayment" asp-route-id="@order.Id" class="d-inline">
+                        <button type="submit" class="btn btn-primary">Simulate payment (test)</button>
+                    </form>
+                }
+            </div>
+            @* ===================================== END OF PAYMENT AREA ===================================== *@
+
+            <form method="post" asp-controller="Orders" asp-action="Cancel" asp-route-id="@order.Id" id="cancel-order-form" class="mt-3">
+                <button type="submit" class="btn btn-outline-danger" id="cancel-order-btn">Cancel order</button>
+            </form>
+        </div>
+    </div>
+}
+
+<a class="btn btn-outline-secondary mt-4" asp-controller="Orders" asp-action="Index">My orders</a>
+
+@section Scripts {
+    <script src="~/js/order.js" asp-append-version="true"></script>
+}
