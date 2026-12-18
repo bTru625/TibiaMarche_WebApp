@@ -363,6 +363,57 @@ header .tm-admin-nav .nav-link.active {
 .tm-nav-form { display: inline; margin: 0; }
 .tm-nav-button { cursor: pointer; text-align: left; }
 
+/* ---------- Store (Home/Index) ---------- */
+/* Same card as the Android Market: dark card, name on top, picture in the middle, price, server chip.
+   The card stays dark in both light and dark mode, using the palette's Ink / Parchment / Gold. */
+.tm-store-search { max-width: 20rem; }
+.tm-store-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(12rem, 1fr));
+  gap: 1rem;
+}
+.tm-store-card {
+  background-color: #0E1830;          /* dark surface (Ink family) */
+  color: #F1E8D2;                     /* Parchment text */
+  border-color: rgba(46, 134, 222, 0.35);
+  padding: 0.75rem;
+  display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
+  text-align: center;
+}
+.tm-store-name { font-size: 1.05rem; margin: 0; color: #F1E8D2; min-height: 2.6em; }
+.tm-store-picture {
+  width: 100%; height: 7rem;
+  display: flex; align-items: center; justify-content: center;
+  background-color: #0A1226; border-radius: var(--tm-radius-btn);
+}
+.tm-store-picture img { max-width: 64px; max-height: 64px; width: 64px; image-rendering: pixelated; }
+.tm-store-price { color: #D9A22F; font-size: 1.2rem; }
+.tm-store-chip {
+  font-family: var(--tm-font-display); font-size: 0.75em;
+  padding: 2px 8px; border-radius: 999px;
+  border: 1px solid #D9A22F; color: #D9A22F;
+}
+.tm-store-btn { width: 100%; margin-top: auto; }
+/* Buttons on the dark card: gold button with navy text (the light-mode navy button would vanish). */
+.tm-store-card .btn-primary,
+.tm-store-card .btn-primary:hover { background-color: #D9A22F; border-color: #D9A22F; color: #0A1226; }
+.tm-store-card .btn-outline-secondary:disabled { color: #F1E8D2; border-color: rgba(241, 232, 210, 0.5); opacity: 0.8; }
+
+/* ---------- Cart ---------- */
+.tm-cart-count {
+  display: inline-block; min-width: 1.4em; padding: 0 0.35em; margin-left: 0.2rem;
+  border-radius: 999px; text-align: center; font-size: 0.8em;
+  background-color: var(--tm-btn-primary-bg); color: var(--tm-btn-primary-fg);
+}
+.tm-cart-list { max-width: 48rem; }
+.tm-cart-list .list-group-item { background-color: var(--tm-surface); border-color: var(--tm-border); color: var(--tm-text); }
+.tm-cart-row { display: flex; align-items: center; gap: 1rem; }
+.tm-cart-info { display: flex; flex-direction: column; flex: 1 1 auto; }
+.tm-cart-total { display: flex; justify-content: space-between; max-width: 48rem; font-size: 1.4rem; }
+
+/* Small item picture next to a name (admin tables, request listings) */
+.tm-thumb { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; margin-right: 0.5rem; vertical-align: middle; }
+
 /* Gold rate page (2026-12-02) */
 .tm-gold-card { max-width: 34rem; }
 .tm-gold-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }

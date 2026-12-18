@@ -1,4 +1,5 @@
 ﻿@inject TibiaMarche_WebApp.Services.Auth.ICurrentUser CurrentUser
+@inject TibiaMarche_WebApp.Services.Data.CartService Cart
 <!DOCTYPE html>
 <html lang="en">
 <head>
@@ -125,11 +126,14 @@
                             @if (CurrentUser.IsAuthenticated)
                             {
                                 <li class="nav-item">
-                                    @* TODO(J - Cart): the buyer's cart (locked items, total in the buyer's
-                                       currency, checkout with a deliver-to character per item). Placeholder until
-                                       the Cart page exists: make this a real link then.
-                                       Optional: badge with the number of items. *@
-                                    <a class="nav-link disabled" aria-disabled="true" tabindex="-1" title="The cart is coming in a later sprint">Cart</a>
+                                    @* The buyer's cart (CartController), shared with the Android app. The number is how
+                                       many items are in it. Reading the cart here also removes items that are no longer
+                                       Available; _Flash shows a message for each (CartService.GetCartAsync).
+                                       This is the buyer navbar, so the admin never gets a cart. *@
+                                    @{ int cartCount = (await Cart.GetCartAsync()).Items.Count; }
+                                    <a class="nav-link" asp-area="" asp-controller="Cart" asp-action="Index">
+                                        Cart @if (cartCount > 0) { <span class="tm-cart-count" aria-label="@cartCount items">@cartCount</span> }
+                                    </a>
                                 </li>
                                 <li class="nav-item">
                                     @* Account page: currency (saves right away, shows an example converted
@@ -165,11 +169,8 @@
     </header>
     <div class="container">
         <main role="main" class="pb-3">
+            @* Success / error messages (TempData) and cart clean-up messages, shown once. *@
             <partial name="_Flash" />
-            @if (TempData["Message"] is string message)
-            {
-                <div class="tm-alert tm-alert-success">@message</div>
-            }
             @RenderBody()
         </main>
     </div>

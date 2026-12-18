@@ -1,0 +1,61 @@
+@model TibiaMarche_WebApp.Models.ViewModels.CartViewModel
+@*
+    Cart (/Cart): the signed-in buyer's cart, the same one the Android app shows (users/{uid}/cart).
+    Each row: picture, name, server, price and a trash button (CartController.Remove).
+    Items that are gone or no longer Available were already removed when the cart was read
+    (CartService.GetCartAsync); the layout shows a message for each one. Click listeners: wwwroot/js/cart.js.
+*@
+
+<h1>Cart</h1>
+<hr />
+
+@if (!Model.DatabaseConfigured)
+{
+    <div class="tm-alert tm-alert-danger" role="alert">The database is not connected, so your cart can't be shown.</div>
+}
+else if (Model.Failed)
+{
+    <div class="tm-alert tm-alert-danger" role="alert">Could not load your cart. Please try again in a moment.</div>
+}
+else if (Model.Items.Count == 0)
+{
+    <p class="tm-muted">Your cart is empty</p>
+    <a class="btn btn-primary" asp-controller="Home" asp-action="Index">Go to the store</a>
+}
+else
+{
+    <ul class="list-group tm-cart-list mb-3">
+        @foreach (var item in Model.Items)
+        {
+            <li class="list-group-item tm-cart-row">
+                <div class="tm-sprite-frame">
+                    <img src="@item.ImageUrl" alt="@item.Name" />
+                </div>
+                <div class="tm-cart-info">
+                    <strong>@item.Name</strong>
+                    <span class="tm-muted">@item.Server</span>
+                </div>
+                <span class="tm-price">@item.Price</span>
+                <form method="post" asp-controller="Cart" asp-action="Remove">
+                    <input type="hidden" name="id" value="@item.Id" />
+                    <button type="submit" class="btn btn-outline-secondary btn-sm" title="Remove from cart" aria-label="Remove @item.Name from your cart">
+                        @* Trash can icon *@
+                        <svg xmlns="http://www.w3.org/2000/svg" width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true">
+                            <path d="M3 6h18M8 6V4h8v2M6 6l1 14h10l1-14M10 11v6M14 11v6" />
+                        </svg>
+                    </button>
+                </form>
+            </li>
+        }
+    </ul>
+
+    <div class="tm-cart-total">
+        <span>Total</span>
+        <strong class="tm-price">@Model.Total</strong>
+    </div>
+    <button type="button" class="btn btn-primary mt-3" id="checkout-btn">Checkout</button>
+}
+
+@section Scripts {
+    <script src="~/js/cart.js" asp-append-version="true"></script>
+}

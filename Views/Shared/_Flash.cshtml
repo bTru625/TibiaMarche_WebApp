@@ -1,4 +1,16 @@
 @* Success / error banner. Controllers set TempData["Message"] or TempData["Error"]; rendered once in _Layout. *@
+@inject TibiaMarche_WebApp.Services.Data.CartService Cart
+@*
+    Cart clean-up: items taken out of the buyer's cart because they are gone or no longer Available.
+    GetCartAsync only reads Firebase once per request (the navbar count already did), so this is free.
+*@
+@if (Cart.HasCart)
+{
+    foreach (string name in (await Cart.GetCartAsync()).RemovedNames)
+    {
+        <div class="tm-alert tm-alert-danger" role="alert">@name is no longer available and was removed from your cart</div>
+    }
+}
 @if (TempData["Message"] is string message)
 {
     <div class="tm-alert tm-alert-success" role="status">@message</div>

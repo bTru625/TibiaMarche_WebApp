@@ -38,6 +38,9 @@ builder.Services.AddSingleton<RequestRepository>();
 builder.Services.AddSingleton<SettingsRepository>();
 // Item catalog (wwwroot/data/items.json): read once at startup, then kept in memory.
 builder.Services.AddSingleton<ItemCatalog>();
+// Store and cart: one of each per web request (they remember what they read during that request).
+builder.Services.AddScoped<CartService>();
+builder.Services.AddScoped<BuyerPrices>();
 builder.Services.AddSingleton<IUserProfileService, UserProfileService>();
 // W16: request emails. Host/Port/FromName from appsettings.json; Email:Username and Email:Password from user-secrets.
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));

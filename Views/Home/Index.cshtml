@@ -1,8 +1,69 @@
-﻿@{
-    ViewData["Title"] = "Home Page";
+﻿@model TibiaMarche_WebApp.Models.ViewModels.StoreViewModel
+@*
+    Store (/): every Available item from Firebase, one card each (same layout as the Android Market:
+    name on top, picture in the middle, price, server chip at the bottom). Click listeners: wwwroot/js/store.js.
+
+    Add to cart: a visitor is sent to Login and comes back here; a buyer posts to CartController.Add,
+    which saves users/{uid}/cart/{itemId} = true (the same cart as the Android app).
+*@
+
+<div class="tm-page-header mb-3">
+    <h1>Store</h1>
+    <input type="search" class="form-control tm-store-search" id="store-search"
+           placeholder="Search items" aria-label="Search items by name" autocomplete="off" />
+</div>
+
+@if (!Model.DatabaseConfigured)
+{
+    <div class="tm-alert tm-alert-danger" role="alert">The database is not connected, so the store can't be shown.</div>
+}
+else if (Model.Items.Count == 0)
+{
+    <p class="tm-muted">No items available right now</p>
+}
+else
+{
+    @if (!Model.IsBuyer)
+    {
+        <p class="tm-muted">Prices are in CAD. <a href="/Account/Login?returnUrl=%2F">Log in</a> to see them in your currency and to add items to your cart.</p>
+    }
+
+    <div class="tm-store-grid" id="store-grid">
+        @foreach (var item in Model.Items)
+        {
+            @* data-name is what the search box filters on (lower case). *@
+            <div class="card tm-listing tm-store-card" data-name="@item.Name.ToLowerInvariant()">
+                <h2 class="tm-store-name">@item.Name</h2>
+                <div class="tm-store-picture">
+                    <img src="@item.ImageUrl" alt="@item.Name" loading="lazy" />
+                </div>
+                <div class="tm-price tm-store-price">@item.Price</div>
+                <span class="tm-store-chip">@item.Server</span>
+
+                @if (!Model.IsBuyer)
+                {
+                    @* Visitors: log in first, then come back to the store. *@
+                    <a class="btn btn-primary btn-sm tm-store-btn" href="/Account/Login?returnUrl=%2F">Add to cart</a>
+                }
+                else if (item.InCart)
+                {
+                    <button type="button" class="btn btn-outline-secondary btn-sm tm-store-btn" disabled>In cart</button>
+                }
+                else
+                {
+                    <form method="post" asp-controller="Cart" asp-action="Add" class="tm-store-btn">
+                        <input type="hidden" name="id" value="@item.Id" />
+                        <button type="submit" class="btn btn-primary btn-sm w-100">Add to cart</button>
+                    </form>
+                }
+            </div>
+        }
+    </div>
+
+    @* Shown by store.js when the search finds nothing. *@
+    <p class="tm-muted" id="store-no-match" hidden>No items match your search</p>
 }
 
-<div class="text-center">
-    <h1 class="display-4">Welcome</h1>
-    <p>Learn about <a href="https://learn.microsoft.com/aspnet/core">building Web apps with ASP.NET Core</a>.</p>
-</div>
+@section Scripts {
+    <script src="~/js/store.js" asp-append-version="true"></script>
+}
