@@ -17,23 +17,23 @@ namespace TibiaMarche_WebApp.Controllers
     public class RequestController : Controller
     {
         private readonly RequestRepository _requests;
-        private readonly ItemRepository _items;
+        private readonly ItemCatalog _catalog;   // the only items buyers may request (wwwroot/data/items.json)
         private readonly ICurrentUser _user;
         private readonly ILogger<RequestController> _logger;
 
-        public RequestController(RequestRepository requests, ItemRepository items, ICurrentUser user, ILogger<RequestController> logger)
+        public RequestController(RequestRepository requests, ItemCatalog catalog, ICurrentUser user, ILogger<RequestController> logger)
         {
             _requests = requests;
-            _items = items;
+            _catalog = catalog;
             _user = user;
             _logger = logger;
         }
 
         [HttpGet]
-        public async Task<IActionResult> Index(bool submitted = false)
+        public IActionResult Index(bool submitted = false)
         {
             ViewData["Title"] = "Request an item";
-            RequestFormViewModel model = await BuildModelAsync(new RequestFormInput());
+            RequestFormViewModel model = BuildModel(new RequestFormInput());
             model.Submitted = submitted;
             return View(model);
         }
@@ -51,9 +51,8 @@ namespace TibiaMarche_WebApp.Controllers
             }
 
             input.ItemName = input.ItemName?.Trim();
-            // Buyers may only request items on the hardcoded list (decided 2026-12-02). Save the list's spelling.
-            // TODO: ItemNameList holds PLACEHOLDER names. Update it (here and on Android) with the real list.
-            string? listedName = ItemNameList.Find(input.ItemName);
+            // Buyers may only request items that are in the catalog. Save the catalog's spelling of the name.
+            string? listedName = _catalog.FindByName(input.ItemName)?.Name;
             if (!string.IsNullOrEmpty(input.ItemName) && listedName == null)
             {
                 ModelState.AddModelError("Input.ItemName", "That item can't be requested. Choose an item from the list.");
@@ -64,7 +63,7 @@ namespace TibiaMarche_WebApp.Controllers
             }
             if (!ModelState.IsValid)
             {
-                return View(await BuildModelAsync(input));
+                return View(BuildModel(input));
             }
 
             try
@@ -73,7 +72,7 @@ namespace TibiaMarche_WebApp.Controllers
                 if (await _requests.HasOpenRequestAsync(_user.Uid, listedName!, input.ServerName!))
                 {
                     ModelState.AddModelError(string.Empty, "You already have an open request for this item on this server.");
-                    return View(await BuildModelAsync(input));
+                    return View(BuildModel(input));
                 }
 
                 await _requests.AddAsync(new RequestRecord
@@ -90,14 +89,14 @@ namespace TibiaMarche_WebApp.Controllers
             {
                 _logger.LogError(ex, "Saving a request failed");
                 ModelState.AddModelError(string.Empty, "We couldn't save your request. Please try again in a moment.");
-                return View(await BuildModelAsync(input));
+                return View(BuildModel(input));
             }
 
             // Post/Redirect/Get so a refresh does not send the request twice.
             return RedirectToAction(nameof(Index), new { submitted = true });
         }
 
-        private async Task<RequestFormViewModel> BuildModelAsync(RequestFormInput input)
+        private RequestFormViewModel BuildModel(RequestFormInput input)
         {
             var model = new RequestFormViewModel
             {
@@ -106,27 +105,10 @@ namespace TibiaMarche_WebApp.Controllers
                 AccountEmail = _user.Email
             };
 
-            // Suggestions for the item box come from ItemNameList (the only items buyers may request).
-            // TODO: ItemNameList holds PLACEHOLDER names. Update it with the real list; these suggestions follow it.
-            // Pictures are matched by name from items already in the catalogue, when there are any.
-            var images = new Dictionary<string, string?>();
-            if (_items.IsConfigured)
-            {
-                try
-                {
-                    foreach (var item in await _items.GetAllAsync())
-                    {
-                        images.TryAdd(RequestRepository.Normalise(item.Name), item.Img);
-                    }
-                }
-                catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or System.Text.Json.JsonException)
-                {
-                    _logger.LogWarning(ex, "Could not load item pictures for the request form");
-                }
-            }
-            model.KnownItems = ItemNameList.All
-                .OrderBy(n => n, StringComparer.OrdinalIgnoreCase)
-                .Select(n => new KnownItemViewModel { Name = n, Img = images.GetValueOrDefault(RequestRepository.Normalise(n)) ?? string.Empty })
+            // Suggestions for the item box: every catalog item (already sorted by name), with its picture.
+            // Img is the ready-to-use address ("/images/items/xxx.gif"), see Item.ImageUrlFor.
+            model.KnownItems = _catalog.GetAll()
+                .Select(item => new KnownItemViewModel { Name = item.Name, Img = item.ImageUrl })
                 .ToList();
             return model;
         }

@@ -35,6 +35,8 @@ builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 builder.Services.AddSingleton<ItemRepository>();
 builder.Services.AddSingleton<RequestRepository>();
 builder.Services.AddSingleton<SettingsRepository>();
+// Item catalog (wwwroot/data/items.json): read once at startup, then kept in memory.
+builder.Services.AddSingleton<ItemCatalog>();
 builder.Services.AddSingleton<IUserProfileService, UserProfileService>();
 // W7: change password / change email go to the Firebase Auth REST API (typed HttpClient).
 builder.Services.AddHttpClient<IFirebaseAuthService, FirebaseAuthService>();

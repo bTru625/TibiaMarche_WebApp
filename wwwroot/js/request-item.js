@@ -29,8 +29,9 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         previewImage.replaceChildren();
-        // Only http(s) pictures are shown; the address comes from the database.
-        if (/^https?:\/\//i.test(img)) {
+        // The server already built the address (see Item.ImageUrlFor): either a local picture
+        // ("/images/items/xxx.gif") or a full http(s) URL. Anything else shows the placeholder.
+        if (img.startsWith('/images/') || /^https?:\/\//i.test(img)) {
             const picture = document.createElement('img');
             picture.src = img;
             picture.alt = typed;

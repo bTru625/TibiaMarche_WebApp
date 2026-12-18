@@ -47,26 +47,82 @@ namespace TibiaMarche_WebApp.Models
             _status = status;
         }
 
-        // Constructor with API_Item (will this be used?)
-        public Item(API_Item apiItem,
-                    double price,
-                    Server server,
+        // Constructor for a catalog entry (one line of wwwroot/data/items.json, read by ItemCatalog).
+        // Only the catalog fields are filled in. The store fields (id, price, server, goldPaid, status,
+        // deliverTo) stay empty / default until the admin puts the item up for sale: see SetStoreDetails.
+        public Item(string name,
+                    string description,
+                    string img,
                     int level,
-                    int goldPaid,
-                    Vocation vocation,
-                    Status status)
+                    List<Vocation> vocations)
         {
-            _name = apiItem.Name;
-            _img = apiItem.Img;
+            _name = name;
+            _description = description;
+            _img = img;
+            _level = level;
+            Vocations = vocations;   // the property turns null into [ANY]
+        }
+
+        /// <summary>
+        /// Fills in the store fields when the admin saves a catalog item for sale.
+        /// The id is not set here: it is the key the item gets in Firebase (items/{id}).
+        /// </summary>
+        public void SetStoreDetails(double price, Server server, int goldPaid, Status status)
+        {
             _price = price;
             _server = server;
-            _description = apiItem.Description;
-            _level = level;
             _goldPaid = goldPaid;
-            _deliverTo = null;   // no deliverTo on creation
-            _vocations = new List<Vocation> { vocation };
             _status = status;
+            _deliverTo = null;   // nobody has bought it yet
         }
+
+        /// <summary>
+        /// Turns the lowercase vocation words from items.json ("knight", "paladin", ...) into Vocation
+        /// values. Unknown words are skipped. If every vocation is listed (or none), the result is [ANY].
+        /// </summary>
+        public static List<Vocation> VocationsFromNames(IEnumerable<string> names)
+        {
+            var result = new List<Vocation>();
+            foreach (string name in names)
+            {
+                // ignoreCase: true, so "knight" matches Vocation.KNIGHT
+                if (Enum.TryParse(name, true, out Vocation vocation) && vocation != Vocation.ANY && !result.Contains(vocation))
+                {
+                    result.Add(vocation);
+                }
+            }
+
+            // Every real vocation in the enum (everything except ANY).
+            int allVocations = Enum.GetValues<Vocation>().Length - 1;
+            if (result.Count == 0 || result.Count == allVocations)
+            {
+                return new List<Vocation> { Vocation.ANY };
+            }
+            return result;
+        }
+
+        /// <summary>
+        /// The address to put in an &lt;img src&gt; for an item picture.
+        /// Catalog pictures are local paths like "items/abyss_hammer.gif" (served from wwwroot/images/).
+        /// Older items in Firebase may still hold a full http(s) URL: that one is used as it is.
+        /// Returns "" when there is no picture.
+        /// </summary>
+        public static string ImageUrlFor(string? img)
+        {
+            if (string.IsNullOrWhiteSpace(img))
+            {
+                return string.Empty;
+            }
+            if (img.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
+                img.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
+            {
+                return img;
+            }
+            return "/images/" + img.TrimStart('/');
+        }
+
+        /// <summary>This item's picture address (see <see cref="ImageUrlFor"/>).</summary>
+        public string ImageUrl => ImageUrlFor(_img);
 
         public int Id
         {
