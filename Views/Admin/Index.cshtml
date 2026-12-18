@@ -51,7 +51,7 @@ else
                 var item = row.Item;
                 string lockTip = row.Locked ? row.LockReason : "";
                 <tr>
-                    <td>@item.Name</td>
+                    <td><img class="tm-thumb" src="@TibiaMarche_WebApp.Services.Data.ItemImages.Url(item.Img)" alt="" />@item.Name</td>
                     <td>@item.Server</td>
                     <td>$ @item.Price.ToString("0.00") CAD</td>
                     <td>@item.Status.DisplayName()</td>
