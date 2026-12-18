@@ -417,3 +417,6 @@ header .tm-admin-nav .nav-link.active {
 /* Gold rate page (2026-12-02) */
 .tm-gold-card { max-width: 34rem; }
 .tm-gold-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
+
+/* Add Item (/Admin/ItemAdd): the picture preview under the Image URL box. */
+.tm-add-preview { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; border: 1px solid var(--tm-border-strong); border-radius: 4px; background: var(--tm-bg); }

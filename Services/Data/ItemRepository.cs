@@ -113,6 +113,139 @@ namespace TibiaMarche_WebApp.Services.Data
             return new RepoResult(false, "The item kept changing while deleting. Please try again.");
         }
 
+        // ===================== Add Item (same as Android's ItemRepository.add) =====================
+
+        private const string CounterPath = "meta/nextItemId";
+
+        /// <summary>
+        /// Adds a new item as items/{n} with status Available and returns it (null when nothing was saved).
+        ///
+        /// How the new id n is chosen (the same steps as the Android app, so both apps never pick the same id):
+        ///  1. Read every key in items/ and find the highest whole-number id (an older item may have been added
+        ///     without the counter).
+        ///  2. Set meta/nextItemId to max(counter, highest) + 1 with a conditional write (ETag). If someone else
+        ///     changed the counter at the same moment, read it again and retry.
+        ///  3. Write items/{n} only if that node is still empty (conditional write on the empty node's ETag).
+        ///
+        /// The fields written are EXACTLY the ones Android writes, so both apps read the same items.
+        /// </summary>
+        public async Task<(RepoResult Result, ItemRecord? Item)> AddAsync(NewItem newItem, CancellationToken ct = default)
+        {
+            // Step 1: the highest whole-number id already used.
+            long highest = await GetHighestIdAsync(ct);
+
+            // Step 2: take the next number from the counter.
+            long? id = await TakeNextIdAsync(highest, ct);
+            if (id == null)
+            {
+                return (new RepoResult(false, "The item number kept changing while saving. Please try again."), null);
+            }
+
+            // Step 3: write the item, but only if items/{id} does not exist yet.
+            string path = $"{Root}/{id}";
+            (JsonElement existing, string? etag) = await _db.GetWithETagAsync<JsonElement>(path, ct);
+            if (existing.ValueKind != JsonValueKind.Undefined || etag == null)
+            {
+                return (new RepoResult(false, "That item number was just taken. Please press Save again."), null);
+            }
+
+            // Same names and values as Android's writeNew(): a Dictionary keeps the field names exactly as typed here.
+            double price = Math.Round(newItem.Price, 2);
+            List<string> vocationNames = newItem.Vocations.Select(v => v.ToString()).ToList();
+            // Old single field for readers that only know one vocation: the name when there is exactly one, else ANY.
+            string single = newItem.Vocations.Count == 1 ? newItem.Vocations[0].ToString() : Models.Vocation.ANY.ToString();
+
+            var values = new Dictionary<string, object>
+            {
+                ["id"] = id.Value,
+                ["name"] = newItem.Name,
+                ["img"] = newItem.Img,
+                ["price"] = price,
+                ["server"] = newItem.Server,
+                ["description"] = newItem.Description,
+                ["level"] = newItem.Level,
+                ["goldPaid"] = newItem.GoldPaid,
+                ["vocations"] = vocationNames,
+                ["vocation"] = single,
+                ["status"] = Models.Status.Available.ToString(),
+                ["sellerUid"] = newItem.SellerUid
+            };
+
+            if (!await _db.PutIfMatchAsync(path, values, etag, ct))
+            {
+                return (new RepoResult(false, "That item number was just taken. Please press Save again."), null);
+            }
+
+            // The saved item as an ItemRecord, so the page can pass it on (for example to the request emails).
+            var saved = new ItemRecord
+            {
+                Id = (int)id.Value,
+                Name = newItem.Name,
+                Img = newItem.Img,
+                Price = price,
+                Server = newItem.Server,
+                Description = newItem.Description,
+                Level = newItem.Level,
+                GoldPaid = newItem.GoldPaid,
+                Vocations = newItem.Vocations.ToList(),
+                Vocation = Enum.Parse<Models.Vocation>(single),
+                Status = Models.Status.Available
+            };
+            return (new RepoResult(true, "Item added."), saved);
+        }
+
+        /// <summary>The highest whole-number key in items/ (0 when there are none). Other keys are ignored.</summary>
+        private async Task<long> GetHighestIdAsync(CancellationToken ct)
+        {
+            JsonElement root = await _db.GetAsync<JsonElement>(Root, ct);
+            long highest = 0;
+
+            if (root.ValueKind == JsonValueKind.Object)
+            {
+                foreach (JsonProperty property in root.EnumerateObject())
+                {
+                    if (long.TryParse(property.Name, out long key))
+                    {
+                        highest = Math.Max(highest, key);
+                    }
+                }
+            }
+            else if (root.ValueKind == JsonValueKind.Array)
+            {
+                // Firebase sends an array when the keys are 0,1,2...: the last index is the highest key.
+                highest = Math.Max(0, root.GetArrayLength() - 1);
+            }
+            return highest;
+        }
+
+        /// <summary>
+        /// Moves meta/nextItemId to max(counter, highest) + 1 and returns that number, or null when the
+        /// counter kept changing. Same as Android's takeNextId(), with an ETag instead of a transaction.
+        /// </summary>
+        private async Task<long?> TakeNextIdAsync(long highest, CancellationToken ct)
+        {
+            for (int attempt = 0; attempt < MaxAttempts; attempt++)
+            {
+                (long? current, string? etag) = await _db.GetWithETagAsync<long?>(CounterPath, ct);
+                if (etag == null)
+                {
+                    return null;
+                }
+
+                long next = Math.Max(current ?? 0, highest) + 1;
+                if (next > int.MaxValue)
+                {
+                    return null;   // the website keeps ids as 32-bit numbers
+                }
+                if (await _db.PutIfMatchAsync(CounterPath, next, etag, ct))
+                {
+                    return next;
+                }
+                // Someone else took a number at the same moment: read the counter again.
+            }
+            return null;
+        }
+
         private static void AddItem(List<ItemRecord> items, JsonElement element, string key)
         {
             if (element.ValueKind != JsonValueKind.Object)

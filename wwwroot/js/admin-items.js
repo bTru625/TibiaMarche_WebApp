@@ -2,12 +2,11 @@
 // expand arrow and Update Price. Buttons never submit by themselves; each handler validates first.
 document.addEventListener('DOMContentLoaded', function () {
 
-    // Add item.
-    // TODO(J - S3 "[Web] Admin: Add Item"): navigate to the Add Item page. No page exists yet.
+    // Add item: open the New Item page (/Admin/ItemAdd).
     const addItem = document.getElementById('add-item-btn');
     if (addItem) {
         addItem.addEventListener('click', function () {
-            window.tm.comingSoon('Add item', 'sprint 3');
+            window.location.href = addItem.dataset.url;
         });
     }
 

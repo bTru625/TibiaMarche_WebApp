@@ -1,10 +1,11 @@
-using Microsoft.AspNetCore.Authorization;
+﻿using Microsoft.AspNetCore.Authorization;
 using Microsoft.AspNetCore.Mvc;
 using RequestStatus = TibiaMarche_WebApp.Models.Request.RequestStatus;
 using TibiaMarche_WebApp.Models;
 using TibiaMarche_WebApp.Models.ViewModels;
 using TibiaMarche_WebApp.Services.Auth;
 using TibiaMarche_WebApp.Services.Data;
+using TibiaMarche_WebApp.Services.Email;
 using TibiaMarche_WebApp.Services.ExchangeRates;
 
 namespace TibiaMarche_WebApp.Controllers
@@ -35,6 +36,9 @@ namespace TibiaMarche_WebApp.Controllers
         private readonly RequestRepository _requests;
         private readonly SettingsRepository _settings;
         private readonly ExchangeRateService _exchangeRates;
+        private readonly ItemCatalog _catalog;          // Add Item: the item names and their game data
+        private readonly RequestNotifier _notifier;     // Add Item: emails buyers who asked for the new item
+        private readonly ICurrentUser _user;            // Add Item: the admin's uid (sellerUid)
         private readonly ILogger<AdminController> _logger;
 
         public AdminController(
@@ -42,12 +46,18 @@ namespace TibiaMarche_WebApp.Controllers
             RequestRepository requests,
             SettingsRepository settings,
             ExchangeRateService exchangeRates,
+            ItemCatalog catalog,
+            RequestNotifier notifier,
+            ICurrentUser user,
             ILogger<AdminController> logger)
         {
             _items = items;
             _requests = requests;
             _settings = settings;
             _exchangeRates = exchangeRates;
+            _catalog = catalog;
+            _notifier = notifier;
+            _user = user;
             _logger = logger;
         }
 
@@ -243,6 +253,178 @@ namespace TibiaMarche_WebApp.Controllers
 
             Flash(result);
             return RedirectToAction(nameof(Index), new { page });
+        }
+
+        // ===================== Add Item (/Admin/ItemAdd) =====================
+        // Works like the Android Add Item screen (AdminAddItemActivity + ItemRepository.add): same fields,
+        // same messages and the same data written to items/{id}. Unlike Edit Item, gold paid can be typed
+        // here (it is fixed once the item exists).
+
+        private const int MaxLevel = 5000;
+
+        [HttpGet]
+        public async Task<IActionResult> ItemAdd()
+        {
+            // A fresh form: profit 10 and vocation Any (same defaults as Android).
+            return View(await BuildAddModelAsync(NewAddInput()));
+        }
+
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> ItemAdd(ItemAddInput input)
+        {
+            // Every field is checked here, by hand, so the messages are the same as on Android.
+            // ASP.NET's own binding errors (for example a made-up vocation name) are replaced by ours.
+            ModelState.Clear();
+            List<Vocation> vocations = input.Vocations?.Distinct().ToList() ?? new List<Vocation>();
+
+            // 1. Item: only names from the catalog. The catalog's spelling is the one saved.
+            Item? catalogItem = _catalog.FindByName(input.ItemName);
+            if (catalogItem == null)
+            {
+                ModelState.AddModelError("Input.ItemName", "Choose an item.");
+            }
+
+            // 2. Server: only worlds from ServerList (the form sends the plain name, e.g. "Antica").
+            Server? server = ServerList.Find(input.Server);
+            if (server == null)
+            {
+                ModelState.AddModelError("Input.Server", "Choose a server.");
+            }
+
+            // 3. Level: whole number from 1 to 5000.
+            if (!int.TryParse(input.Level?.Trim(), out int level) || level < 1 || level > MaxLevel)
+            {
+                ModelState.AddModelError("Input.Level", "Level must be between 1 and 5000.");
+            }
+
+            // 4. Vocations: at least one. Any means every vocation, so it is never saved together with others.
+            if (vocations.Count == 0)
+            {
+                ModelState.AddModelError("Input.Vocations", "Choose at least one vocation.");
+            }
+            else if (vocations.Contains(Vocation.ANY))
+            {
+                vocations = new List<Vocation> { Vocation.ANY };
+            }
+
+            // 5. Image (optional): a catalog picture "items/..." or an http(s) link. Same rule as Android.
+            string img = input.Img?.Trim() ?? string.Empty;
+            if (img.Length > 0 && !IsValidImage(img))
+            {
+                ModelState.AddModelError("Input.Img", "The image must be a catalog picture (items/…) or a link starting with http:// or https://.");
+            }
+
+            // 6. Gold paid: whole number, 0 or more, and it must fit in an int (the website stores it as 32 bits).
+            if (!int.TryParse(input.GoldPaid?.Trim(), out int goldPaid) || goldPaid < 0)
+            {
+                ModelState.AddModelError("Input.GoldPaid", "Gold paid must be a whole number of 0 or more.");
+            }
+
+            // 7. Price: more than 0 and at most 1,000,000 CAD. A comma is accepted as the decimal point.
+            string priceText = (input.Price ?? string.Empty).Trim().Replace(',', '.');
+            if (!double.TryParse(priceText, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double price)
+                || double.IsNaN(price) || !(price > 0) || price > 1_000_000)
+            {
+                ModelState.AddModelError("Input.Price", "Price must be greater than 0.");
+            }
+
+            // The admin's uid from the login (never from the form).
+            string? uid = _user.Uid;
+            if (string.IsNullOrEmpty(uid))
+            {
+                ModelState.AddModelError(string.Empty, "Please sign in again.");
+            }
+
+            if (!ModelState.IsValid)
+            {
+                input.Vocations = vocations;
+                return View(await BuildAddModelAsync(input));
+            }
+
+            // All checked: save it (the ! tells the compiler these are not null, which the checks above made sure of).
+            var newItem = new NewItem(
+                catalogItem!.Name,
+                server!.Name,
+                level,
+                goldPaid,
+                price,
+                img,
+                input.Description?.Trim() ?? string.Empty,
+                vocations,
+                uid!);
+
+            RepoResult result;
+            ItemRecord? saved = null;
+            try
+            {
+                (result, saved) = await _items.AddAsync(newItem);
+            }
+            catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or System.Text.Json.JsonException)
+            {
+                _logger.LogError(ex, "Adding an item failed");
+                result = new RepoResult(false, "Could not reach the database. Nothing was changed.");
+            }
+
+            if (!result.Ok || saved == null)
+            {
+                // Keep what the admin typed so they can press Save again.
+                ModelState.AddModelError(string.Empty, result.Message);
+                input.Vocations = vocations;
+                return View(await BuildAddModelAsync(input));
+            }
+
+            // W16: email the buyers whose request matches the new item (what Android asks for through
+            // POST /api/items/{id}/notify-requests). The item is already saved, so a failure here is only logged.
+            try
+            {
+                string siteUrl = $"{Request.Scheme}://{Request.Host}";
+                await _notifier.NotifyForNewItemAsync(saved, siteUrl);
+            }
+            catch (Exception ex)
+            {
+                _logger.LogError(ex, "Request emails for new item {Id} failed", saved.Id);
+            }
+
+            // Back to an empty form, ready for the next item (Post/Redirect/Get, so a refresh does not add it twice).
+            TempData["Message"] = result.Message;   // "Item added."
+            return RedirectToAction(nameof(ItemAdd));
+        }
+
+        /// <summary>An empty Add Item form with the defaults: vocation Any, profit 10.</summary>
+        private static ItemAddInput NewAddInput()
+        {
+            return new ItemAddInput
+            {
+                Vocations = new List<Vocation> { Vocation.ANY },
+                Profit = "10"
+            };
+        }
+
+        /// <summary>Same as Android's ItemImages.isValid: "items/..." or a link starting with http:// or https://.</summary>
+        private static bool IsValidImage(string img)
+        {
+            return img.StartsWith("items/", StringComparison.Ordinal)
+                || img.StartsWith("http://", StringComparison.OrdinalIgnoreCase)
+                || img.StartsWith("https://", StringComparison.OrdinalIgnoreCase);
+        }
+
+        private async Task<ItemAddViewModel> BuildAddModelAsync(ItemAddInput input)
+        {
+            ViewData["AdminSection"] = "Items";
+            ViewData["Title"] = "New Item";
+
+            var model = new ItemAddViewModel
+            {
+                Input = input,
+                Catalog = _catalog.GetAll(),
+                DatabaseConfigured = _items.IsConfigured
+            };
+            if (model.DatabaseConfigured)
+            {
+                // No gold rate (or the read failed) just means the price helper shows n/a.
+                model.GoldRate = await SafeAsync(() => _settings.GetGoldRateAsync());
+            }
+            return model;
         }
 
         // ===================== Requests =====================

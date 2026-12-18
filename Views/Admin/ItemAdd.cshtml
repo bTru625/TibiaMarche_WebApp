@@ -1,0 +1,163 @@
+@model TibiaMarche_WebApp.Models.ViewModels.ItemAddViewModel
+@using TibiaMarche_WebApp.Models
+@using TibiaMarche_WebApp.Services.Data
+@*
+    Add Item (/Admin/ItemAdd): the web version of the Android Add Item screen (AdminAddItemActivity).
+    Same look as Edit Item (ItemEdit.cshtml). Click listeners and the live helpers: wwwroot/js/admin-item-add.js.
+
+    Fields, in order: Item, Server, Level, Vocations, Image URL, Description, Gold paid, price helper, Set price.
+    Everything is checked again on the server (AdminController.ItemAdd), with the same messages as Android.
+*@
+@{
+    var input = Model.Input;
+
+    // What the page needs to fill in the form when an item is picked from the catalog, as JSON:
+    //   { "Abyss Hammer": { "img": "items/abyss_hammer.gif", "url": "/images/items/abyss_hammer.gif",
+    //                       "description": "...", "level": 60, "vocations": ["KNIGHT"] }, ... }
+    var catalogData = Model.Catalog.ToDictionary(
+        i => i.Name,
+        i => new
+        {
+            img = i.Img,
+            url = i.ImageUrl,                                   // from the ItemImages helper
+            description = i.Description,
+            level = i.Level,
+            vocations = i.Vocations.Select(v => v.ToString())   // enum names, same as the checkbox values
+        });
+}
+
+<h1>New Item</h1>
+<hr />
+
+@if (!Model.DatabaseConfigured)
+{
+    <div class="tm-alert tm-alert-danger" role="alert">
+        The database is not connected, so items cannot be saved. Set Firebase:ServiceAccountKeyPath with
+        <code>dotnet user-secrets</code>.
+    </div>
+}
+
+<form method="post" asp-controller="Admin" asp-action="ItemAdd" id="add-form" novalidate>
+    <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+    <div class="tm-edit-layout">
+        <div>
+            @* 1. Item: type to search the catalog. Only catalog names can be saved. *@
+            <div class="mb-3">
+                <label for="item-input" class="form-label">Item</label>
+                <input name="Input.ItemName" value="@input.ItemName" id="item-input" class="form-control"
+                       list="catalog-items" placeholder="-- ITEM --" autocomplete="off" maxlength="80" />
+                <datalist id="catalog-items">
+                    @foreach (Item item in Model.Catalog)
+                    {
+                        <option value="@item.Name"></option>
+                    }
+                </datalist>
+                <span asp-validation-for="Input.ItemName" class="text-danger"></span>
+            </div>
+
+            @* 2. Server: the value is the plain name ("Antica"), the text shows the PvP type too. *@
+            <div class="mb-3">
+                <label for="server-input" class="form-label">Server</label>
+                <select name="Input.Server" id="server-input" class="form-select">
+                    <option value="">-- SERVER --</option>
+                    @foreach (Server server in ServerList.All)
+                    {
+                        <option value="@server.Name" selected="@(string.Equals(server.Name, input.Server, StringComparison.OrdinalIgnoreCase))">@server.NameAndType</option>
+                    }
+                </select>
+                <span asp-validation-for="Input.Server" class="text-danger"></span>
+            </div>
+
+            @* 3. Level *@
+            <div class="mb-3">
+                <label for="level-input" class="form-label">Level</label>
+                <input name="Input.Level" value="@input.Level" id="level-input" type="number" min="1" max="5000" step="1" class="form-control" />
+                <span asp-validation-for="Input.Level" class="text-danger"></span>
+            </div>
+
+            @* 4. Vocations: Any unticks the others, any other unticks Any (admin-item-add.js). *@
+            <div class="mb-3">
+                <div class="form-label">Vocations</div>
+                @foreach (Vocation vocation in Enum.GetValues<Vocation>())
+                {
+                    string boxId = "vocation-" + vocation.ToString().ToLowerInvariant();
+                    <div class="form-check form-check-inline">
+                        <input class="form-check-input" type="checkbox" name="Input.Vocations" value="@vocation" id="@boxId"
+                               data-vocation="@vocation" checked="@input.Vocations.Contains(vocation)" />
+                        <label class="form-check-label" for="@boxId">@vocation.DisplayName()</label>
+                    </div>
+                }
+                <div><span asp-validation-for="Input.Vocations" class="text-danger"></span></div>
+            </div>
+
+            @* 5. Image URL (optional) with a live preview. *@
+            <div class="mb-3">
+                <label for="image-input" class="form-label">Image URL (optional)</label>
+                <input name="Input.Img" value="@input.Img" id="image-input" class="form-control" maxlength="500"
+                       placeholder="items/... or https://..." />
+                <span asp-validation-for="Input.Img" class="text-danger"></span>
+                <div class="mt-2">
+                    <img id="image-preview" class="tm-add-preview" alt="Picture preview"
+                         src="@ItemImages.Url(input.Img)" data-placeholder="@ItemImages.Placeholder"
+                         hidden="@string.IsNullOrWhiteSpace(input.Img)" />
+                </div>
+            </div>
+
+            @* 6. Description (optional) *@
+            <div class="mb-3">
+                <label for="description-input" class="form-label">Description (optional)</label>
+                <textarea name="Input.Description" id="description-input" class="form-control" rows="3" maxlength="1000">@input.Description</textarea>
+            </div>
+        </div>
+
+        <div>
+            <div class="card">
+                <div class="card-body" id="calculator" data-rate="@(Model.GoldRate?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "")" data-gold-unit="1000000">
+                    @* 7. Gold paid: can be typed here (on Edit Item it is read-only). *@
+                    <div class="mb-3">
+                        <label for="gold-input" class="form-label">Gold paid</label>
+                        <input name="Input.GoldPaid" value="@input.GoldPaid" id="gold-input" type="number" min="0" max="2147483647" step="1" class="form-control" />
+                        <span asp-validation-for="Input.GoldPaid" class="text-danger"></span>
+                    </div>
+                    <hr />
+
+                    @* 8. Price helper (Brett's GoldCalculator formulas, same as Android). *@
+                    <div class="tm-calc-row">
+                        <span>Break even price</span>
+                        <strong id="break-even">n/a</strong>
+                    </div>
+                    <div class="tm-calc-row">
+                        <span><input name="Input.Profit" value="@input.Profit" type="number" min="0" step="1" id="profit-input" class="form-control tm-input-tiny" aria-label="Profit percent" /> % profit</span>
+                        <strong id="profit-price">n/a</strong>
+                    </div>
+                    <button type="button" class="btn btn-outline-primary w-100 mt-2" id="use-profit-btn">Use profit price</button>
+                    @if (Model.GoldRate == null)
+                    {
+                        <p class="tm-muted mt-2 mb-0" id="no-rate">The gold rate is not set, so prices cannot be calculated. You can still type a price.</p>
+                    }
+                    <hr />
+
+                    @* 9. Set price (CAD) *@
+                    <div class="mb-3">
+                        <label for="price-input" class="form-label">Set price (CAD)</label>
+                        <div class="input-group">
+                            <span class="input-group-text">$</span>
+                            <input name="Input.Price" value="@input.Price" id="price-input" type="number" min="0.01" max="1000000" step="0.01" class="form-control" />
+                        </div>
+                        <span asp-validation-for="Input.Price" class="text-danger"></span>
+                    </div>
+                </div>
+            </div>
+            <button type="button" class="btn btn-primary mt-3" id="save-btn" disabled="@(!Model.DatabaseConfigured)">Save</button>
+            <button type="button" class="btn btn-outline-secondary mt-3" id="cancel-btn" data-url="@Url.Action("Index", "Admin")">Cancel</button>
+        </div>
+    </div>
+</form>
+
+@* The catalog data for admin-item-add.js. type="application/json" means the browser does not run it. *@
+<script type="application/json" id="catalog-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(catalogData))</script>
+
+@section Scripts {
+    <script src="~/js/admin-item-add.js" asp-append-version="true"></script>
+}

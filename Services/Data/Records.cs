@@ -110,6 +110,21 @@ namespace TibiaMarche_WebApp.Services.Data
         public Dictionary<string, JsonElement>? Extra { get; set; }
     }
 
+    /// <summary>
+    /// What the Add Item page sends to <see cref="ItemRepository.AddAsync"/> (same as Android's ItemRepository.NewItem).
+    /// Already checked by the page: the repository only saves it.
+    /// </summary>
+    public record NewItem(
+        string Name,
+        string Server,
+        int Level,
+        int GoldPaid,
+        double Price,
+        string Img,
+        string Description,
+        List<Vocation> Vocations,
+        string SellerUid);
+
     /// <summary>Outcome of a repository change: a message the page can show.</summary>
     public record RepoResult(bool Ok, string Message);
 
