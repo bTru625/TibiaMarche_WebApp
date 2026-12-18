@@ -12,9 +12,27 @@
 
 @if (Model.Submitted)
 {
-    <div class="tm-alert tm-alert-success" role="status">Thanks! Your request was sent. We'll email you if the item comes back.</div>
+    <div class="tm-alert tm-alert-success" role="status">Thanks! Your request was sent. We'll email you when a matching item is listed. You can see and cancel your requests under My requests.</div>
 }
 <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+
+@if (Model.AlreadyInStore)
+{
+    <div class="tm-alert tm-alert-success" role="status">
+        @if (Model.InStore.Count > 0)
+        {
+            <text>Good news: this item is already in the store, so no request was made.</text>
+        }
+        else
+        {
+            <text>This item is in the store, but it can't be bought right now (it may be in a cart or on hold). No request was made; check again later.</text>
+        }
+    </div>
+    @if (Model.InStore.Count > 0)
+    {
+        <div class="mb-4"><partial name="_ItemListings" model="Model.InStore" /></div>
+    }
+}
 
 @if (!CurrentUser.IsAuthenticated)
 {
@@ -53,6 +71,13 @@
                 }
             </select>
             <span asp-validation-for="Input.ServerName" class="text-danger"></span>
+        </div>
+
+        <div class="mb-3">
+            <label asp-for="Input.Level" class="form-label">Level</label>
+            <input asp-for="Input.Level" type="number" class="form-control" id="level-input" min="1" max="5000"
+                   placeholder="Level of the item" />
+            <span asp-validation-for="Input.Level" class="text-danger"></span>
         </div>
 
         <fieldset class="mb-3">

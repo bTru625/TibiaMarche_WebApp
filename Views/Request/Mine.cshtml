@@ -1,0 +1,65 @@
+@model TibiaMarche_WebApp.Models.ViewModels.MyRequestsViewModel
+@*
+    W31 Buyer "My requests" (/Request/Mine). A request is fulfilled automatically while a matching item (same name,
+    server and level) is in the store and not Sold or Delivered. A fulfilled request has a collapsible list of the
+    matching items that can be bought now. Cancel closes the request.
+*@
+
+<h1>My requests</h1>
+<hr />
+
+@if (!Model.DatabaseConfigured)
+{
+    <div class="tm-alert tm-alert-danger" role="alert">The database is not connected, so your requests can't be shown.</div>
+}
+else if (Model.Requests.Count == 0)
+{
+    <p class="tm-muted">You have no open requests. <a asp-controller="Request" asp-action="Index">Request an item</a>.</p>
+}
+else
+{
+    foreach (var request in Model.Requests)
+    {
+        <div class="card mb-3">
+            <div class="card-body">
+                <div class="d-flex justify-content-between align-items-start gap-3">
+                    <div>
+                        <h2 class="h5 mb-1">@request.ItemName</h2>
+                        <div class="tm-muted">@request.ServerName, level @request.Level, requested @request.CreatedAt.ToLocalTime().ToString("yyyy-MM-dd")</div>
+                        <span class="badge @(request.IsFulfilled ? "text-bg-success" : "text-bg-secondary") mt-2">
+                            @(request.IsFulfilled ? "Fulfilled" : "Open")
+                        </span>
+                    </div>
+                    <form method="post" asp-controller="Request" asp-action="Cancel">
+                        <input type="hidden" name="id" value="@request.Id" />
+                        <button type="submit" class="btn btn-outline-danger btn-sm">Cancel request</button>
+                    </form>
+                </div>
+
+                @if (request.IsFulfilled)
+                {
+                    <details class="mt-3">
+                        <summary>
+                            @if (request.Available.Count > 0)
+                            {
+                                <text>@request.Available.Count available to buy now</text>
+                            }
+                            else
+                            {
+                                <text>Listed, but not available to buy right now</text>
+                            }
+                        </summary>
+                        @if (request.Available.Count > 0)
+                        {
+                            <div class="mt-2"><partial name="_ItemListings" model="request.Available" /></div>
+                        }
+                        else
+                        {
+                            <p class="tm-muted mt-2 mb-0">A matching item is in a cart or on hold. If it becomes available it will show here.</p>
+                        }
+                    </details>
+                }
+            </div>
+        </div>
+    }
+}

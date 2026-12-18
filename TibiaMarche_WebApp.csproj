@@ -13,6 +13,8 @@
     <PackageReference Include="Google.Apis.Auth" Version="1.76.0" />
     <!-- W15: checks the Firebase ID token the Android app sends to /api/*. -->
     <PackageReference Include="Microsoft.AspNetCore.Authentication.JwtBearer" Version="9.0.0" />
+    <!-- W16: sends the request emails through SMTP (Gmail). -->
+    <PackageReference Include="MailKit" Version="4.9.0" />
   </ItemGroup>
 
 </Project>

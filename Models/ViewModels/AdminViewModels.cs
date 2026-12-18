@@ -55,6 +55,7 @@ namespace TibiaMarche_WebApp.Models.ViewModels
     {
         public string ItemName { get; set; } = string.Empty;
         public string ServerName { get; set; } = string.Empty;
+        public int Level { get; set; }
         public int Count { get; set; }
         public DateTimeOffset Latest { get; set; }
     }

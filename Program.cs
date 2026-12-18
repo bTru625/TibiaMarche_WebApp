@@ -4,6 +4,7 @@ using TibiaMarche_WebApp.Services.Data;
 using TibiaMarche_WebApp.Services.ExchangeRates;
 using TibiaMarche_WebApp.Services.Firebase;
 using Microsoft.AspNetCore.Authentication.Cookies;
+using TibiaMarche_WebApp.Services.Email;
 using TibiaMarche_WebApp.Services;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -36,6 +37,10 @@ builder.Services.AddSingleton<ItemRepository>();
 builder.Services.AddSingleton<RequestRepository>();
 builder.Services.AddSingleton<SettingsRepository>();
 builder.Services.AddSingleton<IUserProfileService, UserProfileService>();
+// W16: request emails. Host/Port/FromName from appsettings.json; Email:Username and Email:Password from user-secrets.
+builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
+builder.Services.AddSingleton<IEmailService, SmtpEmailService>();
+builder.Services.AddSingleton<RequestNotifier>();
 // W7: change password / change email go to the Firebase Auth REST API (typed HttpClient).
 builder.Services.AddHttpClient<IFirebaseAuthService, FirebaseAuthService>();
 // Login cookie. After Firebase says the email + password are good, we save the user's
