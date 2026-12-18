@@ -5,6 +5,7 @@ using TibiaMarche_WebApp.Models;
 using TibiaMarche_WebApp.Models.ViewModels;
 using TibiaMarche_WebApp.Services.Auth;
 using TibiaMarche_WebApp.Services.Data;
+using TibiaMarche_WebApp.Services.ExchangeRates;
 
 namespace TibiaMarche_WebApp.Controllers
 {
@@ -33,17 +34,20 @@ namespace TibiaMarche_WebApp.Controllers
         private readonly ItemRepository _items;
         private readonly RequestRepository _requests;
         private readonly SettingsRepository _settings;
+        private readonly ExchangeRateService _exchangeRates;
         private readonly ILogger<AdminController> _logger;
 
         public AdminController(
             ItemRepository items,
             RequestRepository requests,
             SettingsRepository settings,
+            ExchangeRateService exchangeRates,
             ILogger<AdminController> logger)
         {
             _items = items;
             _requests = requests;
             _settings = settings;
+            _exchangeRates = exchangeRates;
             _logger = logger;
         }
 
@@ -294,7 +298,12 @@ namespace TibiaMarche_WebApp.Controllers
             ViewData["AdminSection"] = "GoldRate";
             ViewData["Title"] = "Gold rate";
 
-            var model = new GoldRateViewModel { DatabaseConfigured = _items.IsConfigured };
+            // W23: refresh status of the currency rates (read from memory, so it works even without the database).
+            var model = new GoldRateViewModel
+            {
+                DatabaseConfigured = _items.IsConfigured,
+                ExchangeRates = _exchangeRates.GetStatus()
+            };
             if (model.DatabaseConfigured)
             {
                 try

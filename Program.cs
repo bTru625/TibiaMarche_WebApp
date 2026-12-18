@@ -112,7 +112,11 @@ if (!app.Environment.IsDevelopment())
     app.UseHsts();
 }
 
-app.UseHttpsRedirection();
+// Development: the Android emulator calls /api over plain http (http://10.0.2.2:5065), which a redirect to https would break.
+if (!app.Environment.IsDevelopment())
+{
+    app.UseHttpsRedirection();
+}
 app.UseRouting();
 
 app.UseAuthentication();   // reads the login cookie (must be BEFORE UseAuthorization)
