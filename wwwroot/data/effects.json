@@ -1,0 +1,776 @@
+[
+  {
+    "name": "Black Blood Effect",
+    "type": "attack",
+    "file": "effects/black_blood_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1600
+  },
+  {
+    "name": "Blood Effect",
+    "type": "attack",
+    "file": "effects/blood_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1600
+  },
+  {
+    "name": "Bloody Fire Effect",
+    "type": "attack",
+    "file": "effects/bloody_fire_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 15,
+    "durationMs": 2400
+  },
+  {
+    "name": "Blue Electricity Effect",
+    "type": "attack",
+    "file": "effects/blue_electricity_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 18,
+    "durationMs": 1680
+  },
+  {
+    "name": "Bone Capsule Effect",
+    "type": "attack",
+    "file": "effects/bone_capsule_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 10,
+    "durationMs": 1000
+  },
+  {
+    "name": "Candy Floss Effect",
+    "type": "attack",
+    "file": "effects/candy_floss_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 13,
+    "durationMs": 1600
+  },
+  {
+    "name": "Carnivorous Plant Effect",
+    "type": "attack",
+    "file": "effects/carnivorous_plant_effect.gif",
+    "width": 32,
+    "height": 64,
+    "frames": 9,
+    "durationMs": 1800
+  },
+  {
+    "name": "Chain Effect (Blue)",
+    "type": "attack",
+    "file": "effects/chain_effect_blue.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1480
+  },
+  {
+    "name": "Chain Effect (Green)",
+    "type": "attack",
+    "file": "effects/chain_effect_green.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1480
+  },
+  {
+    "name": "Chain Effect (Grey)",
+    "type": "attack",
+    "file": "effects/chain_effect_grey.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1480
+  },
+  {
+    "name": "Chain Effect (Orange)",
+    "type": "attack",
+    "file": "effects/chain_effect_orange.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1480
+  },
+  {
+    "name": "Chain Effect (Pink)",
+    "type": "attack",
+    "file": "effects/chain_effect_pink.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1480
+  },
+  {
+    "name": "Chain Effect (Yellow)",
+    "type": "attack",
+    "file": "effects/chain_effect_yellow.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1480
+  },
+  {
+    "name": "Challenge Effect",
+    "type": "attack",
+    "file": "effects/challenge_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 9,
+    "durationMs": 1450
+  },
+  {
+    "name": "Cloud Effect",
+    "type": "attack",
+    "file": "effects/cloud_effect.gif",
+    "width": 64,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1600
+  },
+  {
+    "name": "Cream Effect",
+    "type": "attack",
+    "file": "effects/cream_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 21,
+    "durationMs": 3000
+  },
+  {
+    "name": "Critical Hit Effect",
+    "type": "attack",
+    "file": "effects/critical_hit_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 14,
+    "durationMs": 1100
+  },
+  {
+    "name": "Critical Hit Effect (Static)",
+    "type": "attack",
+    "file": "effects/critical_hit_effect_static.gif",
+    "width": 37,
+    "height": 29,
+    "frames": 1,
+    "durationMs": 100
+  },
+  {
+    "name": "Death Echo Effect",
+    "type": "attack",
+    "file": "effects/death_echo_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "durationMs": 800
+  },
+  {
+    "name": "Death Echo Effect (Orange)",
+    "type": "attack",
+    "file": "effects/death_echo_effect_orange.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "durationMs": 800
+  },
+  {
+    "name": "Death Echo Effect (Purple)",
+    "type": "attack",
+    "file": "effects/death_echo_effect_purple.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 8,
+    "durationMs": 800
+  },
+  {
+    "name": "Death Effect",
+    "type": "attack",
+    "file": "effects/death_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 12,
+    "durationMs": 1800
+  },
+  {
+    "name": "Divine Barrage Effect",
+    "type": "attack",
+    "file": "effects/divine_barrage_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 12,
+    "durationMs": 1200
+  },
+  {
+    "name": "Divine Dazzle Effect",
+    "type": "attack",
+    "file": "effects/divine_dazzle_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 9,
+    "durationMs": 1450
+  },
+  {
+    "name": "Divine Empowerment Effect",
+    "type": "attack",
+    "file": "effects/divine_empowerment_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 12,
+    "durationMs": 1200
+  },
+  {
+    "name": "Divine Grenade Effect",
+    "type": "attack",
+    "file": "effects/divine_grenade_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 700
+  },
+  {
+    "name": "Divine Grenade Explosion",
+    "type": "attack",
+    "file": "effects/divine_grenade_explosion.gif",
+    "width": 32,
+    "height": 64,
+    "frames": 9,
+    "durationMs": 4700
+  },
+  {
+    "name": "Divine Grenade Ticking",
+    "type": "attack",
+    "file": "effects/divine_grenade_ticking.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 31,
+    "durationMs": 4700
+  },
+  {
+    "name": "Dust Effect",
+    "type": "attack",
+    "file": "effects/dust_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 12,
+    "durationMs": 1660
+  },
+  {
+    "name": "Electrical Spark Effect",
+    "type": "attack",
+    "file": "effects/electrical_spark_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 17,
+    "durationMs": 2750
+  },
+  {
+    "name": "Energy Effect",
+    "type": "attack",
+    "file": "effects/energy_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 12,
+    "durationMs": 1960
+  },
+  {
+    "name": "Energy Pulse (White)",
+    "type": "attack",
+    "file": "effects/energy_pulse_white.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 12,
+    "durationMs": 1880
+  },
+  {
+    "name": "Energy Shock (White)",
+    "type": "attack",
+    "file": "effects/energy_shock_white.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 16,
+    "durationMs": 1600
+  },
+  {
+    "name": "Ethereal Barrage Effect",
+    "type": "attack",
+    "file": "effects/ethereal_barrage_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 12,
+    "durationMs": 1200
+  },
+  {
+    "name": "Explosion Effect",
+    "type": "attack",
+    "file": "effects/explosion_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 14,
+    "durationMs": 1750
+  },
+  {
+    "name": "Explosion Hit (White)",
+    "type": "attack",
+    "file": "effects/explosion_hit_white.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 11,
+    "durationMs": 1640
+  },
+  {
+    "name": "Fire Effect",
+    "type": "attack",
+    "file": "effects/fire_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 10,
+    "durationMs": 1900
+  },
+  {
+    "name": "Fire Effect (Black)",
+    "type": "attack",
+    "file": "effects/fire_effect_black.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 9,
+    "durationMs": 900
+  },
+  {
+    "name": "Fire Effect (Purple)",
+    "type": "attack",
+    "file": "effects/fire_effect_purple.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 9,
+    "durationMs": 900
+  },
+  {
+    "name": "Fireball Effect",
+    "type": "attack",
+    "file": "effects/fireball_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 15,
+    "durationMs": 1800
+  },
+  {
+    "name": "Flame Effect",
+    "type": "attack",
+    "file": "effects/flame_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 9,
+    "durationMs": 1800
+  },
+  {
+    "name": "Flurry of Blows (White)",
+    "type": "attack",
+    "file": "effects/flurry_of_blows_white.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 9,
+    "durationMs": 1800
+  },
+  {
+    "name": "Forked Glacier Effect",
+    "type": "attack",
+    "file": "effects/forked_glacier_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 13,
+    "durationMs": 1280
+  },
+  {
+    "name": "Forked Thorns Effect",
+    "type": "attack",
+    "file": "effects/forked_thorns_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 19,
+    "durationMs": 1900
+  },
+  {
+    "name": "Holy Cross Effect",
+    "type": "attack",
+    "file": "effects/holy_cross_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 25,
+    "durationMs": 1960
+  },
+  {
+    "name": "Holy Effect",
+    "type": "attack",
+    "file": "effects/holy_effect.gif",
+    "width": 32,
+    "height": 64,
+    "frames": 8,
+    "durationMs": 1700
+  },
+  {
+    "name": "Ice Crystal Effect",
+    "type": "attack",
+    "file": "effects/ice_crystal_effect.gif",
+    "width": 96,
+    "height": 96,
+    "frames": 23,
+    "durationMs": 2200
+  },
+  {
+    "name": "Ice Explosion Effect",
+    "type": "attack",
+    "file": "effects/ice_explosion_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 13,
+    "durationMs": 1800
+  },
+  {
+    "name": "Ice Tornado Effect",
+    "type": "attack",
+    "file": "effects/ice_tornado_effect.gif",
+    "width": 96,
+    "height": 96,
+    "frames": 16,
+    "durationMs": 2050
+  },
+  {
+    "name": "Ice Tornado Effect NW",
+    "type": "attack",
+    "file": "effects/ice_tornado_effect_nw.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 16,
+    "durationMs": 2200
+  },
+  {
+    "name": "Ice Tornado Effect SE",
+    "type": "attack",
+    "file": "effects/ice_tornado_effect_se.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 10,
+    "durationMs": 2200
+  },
+  {
+    "name": "Icicle Effect",
+    "type": "attack",
+    "file": "effects/icicle_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 18,
+    "durationMs": 1680
+  },
+  {
+    "name": "Ink Splash Effect",
+    "type": "attack",
+    "file": "effects/ink_splash_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1600
+  },
+  {
+    "name": "Insect Swarm Effect",
+    "type": "attack",
+    "file": "effects/insect_swarm_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 16,
+    "durationMs": 1490
+  },
+  {
+    "name": "Large Plant Effect",
+    "type": "attack",
+    "file": "effects/large_plant_effect.gif",
+    "width": 96,
+    "height": 96,
+    "frames": 18,
+    "durationMs": 2630
+  },
+  {
+    "name": "Large Plant Effect NW",
+    "type": "attack",
+    "file": "effects/large_plant_effect_nw.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 18,
+    "durationMs": 2630
+  },
+  {
+    "name": "Large Plant Effect SE",
+    "type": "attack",
+    "file": "effects/large_plant_effect_se.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 13,
+    "durationMs": 2630
+  },
+  {
+    "name": "Melting Cream Effect",
+    "type": "attack",
+    "file": "effects/melting_cream_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 10,
+    "durationMs": 1900
+  },
+  {
+    "name": "Momentum Effect",
+    "type": "attack",
+    "file": "effects/momentum_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 14,
+    "durationMs": 1640
+  },
+  {
+    "name": "Onslaught Effect",
+    "type": "attack",
+    "file": "effects/onslaught_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 4,
+    "durationMs": 1350
+  },
+  {
+    "name": "Paper Plane Effect",
+    "type": "attack",
+    "file": "effects/paper_plane_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 13,
+    "durationMs": 2200
+  },
+  {
+    "name": "Plant Effect",
+    "type": "attack",
+    "file": "effects/plant_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 13,
+    "durationMs": 2030
+  },
+  {
+    "name": "Poison Effect 1",
+    "type": "attack",
+    "file": "effects/poison_effect_1.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 9,
+    "durationMs": 1640
+  },
+  {
+    "name": "Poison Effect 2",
+    "type": "attack",
+    "file": "effects/poison_effect_2.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1600
+  },
+  {
+    "name": "Poison Effect 3",
+    "type": "attack",
+    "file": "effects/poison_effect_3.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 13,
+    "durationMs": 1600
+  },
+  {
+    "name": "Purple Electricity Effect",
+    "type": "attack",
+    "file": "effects/purple_electricity_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 18,
+    "durationMs": 1680
+  },
+  {
+    "name": "Reaper Effect",
+    "type": "attack",
+    "file": "effects/reaper_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 12,
+    "durationMs": 2200
+  },
+  {
+    "name": "Ripple Effect",
+    "type": "attack",
+    "file": "effects/ripple_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 13,
+    "durationMs": 2200
+  },
+  {
+    "name": "Rooting Effect",
+    "type": "attack",
+    "file": "effects/rooting_effect.gif",
+    "width": 64,
+    "height": 32,
+    "frames": 13,
+    "durationMs": 1900
+  },
+  {
+    "name": "Ruse Effect",
+    "type": "attack",
+    "file": "effects/ruse_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 5,
+    "durationMs": 1560
+  },
+  {
+    "name": "Shield Bash Effect",
+    "type": "attack",
+    "file": "effects/shield_bash_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 11,
+    "durationMs": 1120
+  },
+  {
+    "name": "Sirup Effect",
+    "type": "attack",
+    "file": "effects/sirup_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 7,
+    "durationMs": 1600
+  },
+  {
+    "name": "Slicing Plant Effect",
+    "type": "attack",
+    "file": "effects/slicing_plant_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 15,
+    "durationMs": 2400
+  },
+  {
+    "name": "Stars Effect",
+    "type": "attack",
+    "file": "effects/stars_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 15,
+    "durationMs": 1560
+  },
+  {
+    "name": "Steam Effect 2",
+    "type": "attack",
+    "file": "effects/steam_effect_2.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 12,
+    "durationMs": 1200
+  },
+  {
+    "name": "Stone Shower Effect",
+    "type": "attack",
+    "file": "effects/stone_shower_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 20,
+    "durationMs": 2200
+  },
+  {
+    "name": "Sweeping Takedown Effect",
+    "type": "attack",
+    "file": "effects/sweeping_takedown_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 12,
+    "durationMs": 1660
+  },
+  {
+    "name": "Thousand Fist Effect",
+    "type": "attack",
+    "file": "effects/thousand_fist_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 12,
+    "durationMs": 2100
+  },
+  {
+    "name": "Thunderstorm Effect",
+    "type": "attack",
+    "file": "effects/thunderstorm_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 18,
+    "durationMs": 2700
+  },
+  {
+    "name": "Tiger Clash (White)",
+    "type": "attack",
+    "file": "effects/tiger_clash_white.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 9,
+    "durationMs": 1720
+  },
+  {
+    "name": "Trembling Effect",
+    "type": "attack",
+    "file": "effects/trembling_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 9,
+    "durationMs": 1800
+  },
+  {
+    "name": "Wooden Spikes Effect",
+    "type": "attack",
+    "file": "effects/wooden_spikes_effect.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 8,
+    "durationMs": 2200
+  },
+  {
+    "name": "Yellow Electricity Effect",
+    "type": "attack",
+    "file": "effects/yellow_electricity_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 18,
+    "durationMs": 1680
+  },
+  {
+    "name": "Yellow Poison Effect",
+    "type": "attack",
+    "file": "effects/yellow_poison_effect.gif",
+    "width": 32,
+    "height": 32,
+    "frames": 9,
+    "durationMs": 1640
+  },
+  {
+    "name": "Fireworks Effect (Circle)",
+    "type": "fireworks",
+    "file": "effects/fireworks_effect_circle.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 17,
+    "durationMs": 3740
+  },
+  {
+    "name": "Fireworks Effect (Star)",
+    "type": "fireworks",
+    "file": "effects/fireworks_effect_star.gif",
+    "width": 64,
+    "height": 64,
+    "frames": 19,
+    "durationMs": 3740
+  }
+]
