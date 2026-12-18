@@ -5,6 +5,7 @@ using TibiaMarche_WebApp.Models;
 using TibiaMarche_WebApp.Services.Email;
 using TibiaMarche_WebApp.Services.ExchangeRates;
 using TibiaMarche_WebApp.Services.Firebase;
+using TibiaMarche_WebApp.Services.Payments;
 using TibiaMarche_WebApp.Services.TibiaData;
 
 namespace TibiaMarche_WebApp.Services.Data
@@ -44,6 +45,7 @@ namespace TibiaMarche_WebApp.Services.Data
         private readonly ExchangeRateService _rates;
         private readonly TibiaDataClient _tibiaData;
         private readonly IEmailService _email;
+        private readonly PaymentService _payments;
         private readonly ILogger<OrderService> _logger;
 
         public OrderService(
@@ -53,6 +55,7 @@ namespace TibiaMarche_WebApp.Services.Data
             ExchangeRateService rates,
             TibiaDataClient tibiaData,
             IEmailService email,
+            PaymentService payments,
             ILogger<OrderService> logger)
         {
             _orders = orders;
@@ -61,6 +64,7 @@ namespace TibiaMarche_WebApp.Services.Data
             _rates = rates;
             _tibiaData = tibiaData;
             _email = email;
+            _payments = payments;
             _logger = logger;
         }
 
@@ -266,6 +270,8 @@ namespace TibiaMarche_WebApp.Services.Data
                         await ReleaseItemAsync(itemId, orderId, ct);
                     }
                 }
+                // W19: also cancel the Stripe PaymentIntent, so a payment form left open in another tab cannot be paid.
+                await _payments.CancelIntentAsync(cancelled.PaymentIntentId, ct);
                 _logger.LogInformation("Order {OrderId} cancelled: {Reason}.", orderId, reason);
             }
             return result;

@@ -6,6 +6,7 @@ using TibiaMarche_WebApp.Services.Firebase;
 using Microsoft.AspNetCore.Authentication.Cookies;
 using TibiaMarche_WebApp.Services.Email;
 using TibiaMarche_WebApp.Services;
+using TibiaMarche_WebApp.Services.Payments;
 using TibiaMarche_WebApp.Services.TibiaData;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -60,6 +61,11 @@ builder.Services.AddSingleton<OrderRepository>();
 builder.Services.AddSingleton<OrderService>();
 // Every minute: cancel the orders that were not paid in time (their items go back to the store).
 builder.Services.AddHostedService<OrderExpiryService>();
+
+// ===== Stripe (W19) =====
+// Stripe:SecretKey, Stripe:PublishableKey and Stripe:WebhookSecret come from dotnet user-secrets, never from appsettings.json.
+builder.Services.Configure<StripeOptions>(builder.Configuration.GetSection(StripeOptions.SectionName));
+builder.Services.AddSingleton<PaymentService>();
 // W7: change password / change email go to the Firebase Auth REST API (typed HttpClient).
 builder.Services.AddHttpClient<IFirebaseAuthService, FirebaseAuthService>();
 // Login cookie. After Firebase says the email + password are good, we save the user's

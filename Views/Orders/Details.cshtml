@@ -65,7 +65,13 @@ else if (order.Status == OrderStatus.PaymentProblem)
                Pay order.Total in order.Currency (see docs/STRIPE_HANDOFF.md).
                =================================================================================================== *@
             <div id="payment-area" class="tm-payment-area">
-                <p class="mb-2"><strong>Payment coming soon</strong></p>
+                @* W19: the server makes the PaymentIntent from this order's total; payment.js mounts the Payment Element. *@
+                <form id="payment-form" data-order-id="@order.Id">
+                    <div id="payment-element"></div>
+                    <button id="pay-button" type="submit" class="btn btn-primary mt-3" disabled>Pay @order.TotalText</button>
+                    <div id="payment-message" class="mt-2" role="alert"></div>
+                </form>
+                <p id="payment-waiting" class="d-none mb-0">Confirming your payment&hellip; this page updates by itself.</p>
                 @if (Model.CanSimulatePayment)
                 {
                     @* TESTING ONLY: shown only in Development (OrdersController.SimulatePayment answers 404 elsewhere). *@
@@ -86,5 +92,10 @@ else if (order.Status == OrderStatus.PaymentProblem)
 <a class="btn btn-outline-secondary mt-4" asp-controller="Orders" asp-action="Index">My orders</a>
 
 @section Scripts {
+    @if (order.Status == OrderStatus.PendingPayment)
+    {
+        <script src="https://js.stripe.com/v3/"></script>
+        <script src="~/js/payment.js" asp-append-version="true"></script>
+    }
     <script src="~/js/order.js" asp-append-version="true"></script>
 }

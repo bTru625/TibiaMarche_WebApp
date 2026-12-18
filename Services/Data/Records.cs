@@ -168,6 +168,10 @@ namespace TibiaMarche_WebApp.Services.Data
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? PaymentId { get; set; }
 
+        /// <summary>W19: the Stripe PaymentIntent made for this order, so reloading the page reuses it instead of creating another.</summary>
+        [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
+        public string? PaymentIntentId { get; set; }
+
         /// <summary>The buyer's currency code, e.g. "USD".</summary>
         public string Currency { get; set; } = "CAD";
         /// <summary>1 CAD = exchangeRate units of currency, fixed at checkout.</summary>
