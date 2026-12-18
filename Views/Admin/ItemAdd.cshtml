@@ -42,17 +42,20 @@
 
     <div class="tm-edit-layout">
         <div>
-            @* 1. Item: type to search the catalog. Only catalog names can be saved. *@
+            @*
+                1. Item: type to search the catalog. Only catalog names can be saved.
+                Not a <datalist>: the browser draws that list as tall as the window and its size cannot be
+                changed. Instead admin-item-add.js fills #item-suggestions (a short list that scrolls, like
+                the Server dropdown) with the catalog names that match what is typed.
+            *@
             <div class="mb-3">
                 <label for="item-input" class="form-label">Item</label>
-                <input name="Input.ItemName" value="@input.ItemName" id="item-input" class="form-control"
-                       list="catalog-items" placeholder="-- ITEM --" autocomplete="off" maxlength="80" />
-                <datalist id="catalog-items">
-                    @foreach (Item item in Model.Catalog)
-                    {
-                        <option value="@item.Name"></option>
-                    }
-                </datalist>
+                <div class="tm-suggest">
+                    <input name="Input.ItemName" value="@input.ItemName" id="item-input" class="form-control"
+                           placeholder="-- ITEM --" autocomplete="off" maxlength="80"
+                           role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="item-suggestions" />
+                    <ul id="item-suggestions" class="tm-suggest-list" role="listbox" hidden></ul>
+                </div>
                 <span asp-validation-for="Input.ItemName" class="text-danger"></span>
             </div>
 

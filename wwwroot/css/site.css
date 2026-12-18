@@ -420,3 +420,17 @@ header .tm-admin-nav .nav-link.active {
 
 /* Add Item (/Admin/ItemAdd): the picture preview under the Image URL box. */
 .tm-add-preview { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; border: 1px solid var(--tm-border-strong); border-radius: 4px; background: var(--tm-bg); }
+
+/* Add Item: the Item search list. A short box that scrolls (like the Server dropdown) instead of a <datalist>, */
+/* which the browser draws as tall as the window. Filled by admin-item-add.js. */
+.tm-suggest { position: relative; }
+.tm-suggest-list {
+  position: absolute; top: 100%; left: 0; right: 0; z-index: 1000;
+  max-height: 15rem; overflow-y: auto;
+  margin: 2px 0 0; padding: 0.25rem 0; list-style: none;
+  background-color: var(--tm-bg); border: 1px solid var(--tm-gold); border-radius: var(--tm-radius-btn);
+  box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+  font-family: var(--tm-font-body); font-size: 1.15rem; color: var(--tm-text);
+}
+.tm-suggest-list li { padding: 0.15rem 0.75rem; cursor: pointer; }
+.tm-suggest-list li:hover, .tm-suggest-list li.active { background-color: var(--tm-surface-alt); color: var(--tm-gold-text); }
