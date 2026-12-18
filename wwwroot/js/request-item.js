@@ -3,7 +3,6 @@
 document.addEventListener('DOMContentLoaded', function () {
     const itemInput = document.getElementById('item-input');
     const serverSelect = document.getElementById('server-select');
-    const levelInput = document.getElementById('level-input');
     const useAccount = document.getElementById('notify-account');
     const useAlt = document.getElementById('notify-alt');
     const altEmail = document.getElementById('alt-email-input');
@@ -57,9 +56,6 @@ document.addEventListener('DOMContentLoaded', function () {
         } else if (!serverSelect.value) {
             window.tm.showNotice('Choose a server.', 'danger');
             serverSelect.focus();
-        } else if (!levelInput.value || Number(levelInput.value) < 1 || Number(levelInput.value) > 5000) {
-            window.tm.showNotice('Enter a level between 1 and 5000.', 'danger');
-            levelInput.focus();
         } else if (useAlt.checked && !altEmail.checkValidity()) {
             window.tm.showNotice('Enter a valid email address.', 'danger');
             altEmail.focus();

@@ -45,23 +45,31 @@ namespace TibiaMarche_WebApp.Services.Email
 
             try
             {
+                // An item can match more than one RequestedItem: the "any level" one (level 0, new requests) and an
+                // older one with this exact level. Notify the buyers of every match that was not already fulfilled.
                 Dictionary<string, RequestedItemRecord> wanted = await _requests.GetRequestedItemsAsync(ct);
-                RequestedItemRecord? target = wanted.Values.FirstOrDefault(w => RequestMatching.Matches(item, w));
-                if (target?.Id == null)
+                List<RequestedItemRecord> targets = wanted.Values
+                    .Where(w => w.Id != null && RequestMatching.Matches(item, w))
+                    .ToList();
+                if (targets.Count == 0)
                 {
                     return 0;
                 }
 
+                // Skip a RequestedItem when another matching item is already in the store (its buyers were told then).
                 List<ItemRecord> all = await _items.GetAllAsync(ct);
-                bool alreadyListed = all.Any(i => i.Id != item.Id && RequestMatching.Matches(i, target) && RequestMatching.IsInStore(i));
-                if (alreadyListed)
+                HashSet<string> targetKeys = targets
+                    .Where(t => !all.Any(i => i.Id != item.Id && RequestMatching.Matches(i, t) && RequestMatching.IsInStore(i)))
+                    .Select(t => t.Id!)
+                    .ToHashSet();
+                if (targetKeys.Count == 0)
                 {
                     return 0;
                 }
 
                 List<RequestRecord> open = (await _requests.GetAllAsync(ct))
                     .Where(r => r.Status == Request.RequestStatus.OPEN
-                                && r.RequestedItemKey == target.Id
+                                && targetKeys.Contains(r.RequestedItemKey)
                                 && r.LastEmailItemId != item.Id
                                 && !string.IsNullOrWhiteSpace(r.NotifyEmail))
                     .ToList();
