@@ -101,28 +101,8 @@ namespace TibiaMarche_WebApp.Models
             return result;
         }
 
-        /// <summary>
-        /// The address to put in an &lt;img src&gt; for an item picture.
-        /// Catalog pictures are local paths like "items/abyss_hammer.gif" (served from wwwroot/images/).
-        /// Older items in Firebase may still hold a full http(s) URL: that one is used as it is.
-        /// Returns "" when there is no picture.
-        /// </summary>
-        public static string ImageUrlFor(string? img)
-        {
-            if (string.IsNullOrWhiteSpace(img))
-            {
-                return string.Empty;
-            }
-            if (img.StartsWith("http://", StringComparison.OrdinalIgnoreCase) ||
-                img.StartsWith("https://", StringComparison.OrdinalIgnoreCase))
-            {
-                return img;
-            }
-            return "/images/" + img.TrimStart('/');
-        }
-
-        /// <summary>This item's picture address (see <see cref="ImageUrlFor"/>).</summary>
-        public string ImageUrl => ImageUrlFor(_img);
+        /// <summary>This item's picture address for an &lt;img src&gt; (see Services/Data/ItemImages.cs).</summary>
+        public string ImageUrl => TibiaMarche_WebApp.Services.Data.ItemImages.Url(_img);
 
         public int Id
         {

@@ -111,5 +111,21 @@ namespace TibiaMarche_WebApp.Services.Data
         {
             return All.Any(s => string.Equals(s.Name, name, StringComparison.Ordinal));
         }
+
+        /// <summary>The server with this name (case ignored), or null when it is not on the list.</summary>
+        public static Server? Find(string? name)
+        {
+            return All.FirstOrDefault(s => string.Equals(s.Name, name?.Trim(), StringComparison.OrdinalIgnoreCase));
+        }
+
+        /// <summary>
+        /// How a server is shown to buyers: "Nociva (Open PvP)".
+        /// A name that is not on the list (an old item, a merged world) is shown as it is.
+        /// </summary>
+        public static string DisplayName(string? name)
+        {
+            Server? server = Find(name);
+            return server == null ? (name ?? string.Empty) : server.NameAndType;
+        }
     }
 }

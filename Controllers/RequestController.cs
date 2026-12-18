@@ -218,7 +218,7 @@ namespace TibiaMarche_WebApp.Controllers
 
             // Suggestions for the item box: every catalog item (already sorted by name), with its picture.
             // The catalog has a picture for every item, so Firebase no longer needs to be read here.
-            // Img is the ready-to-use address ("/images/items/xxx.gif"), see Item.ImageUrlFor.
+            // Img is the ready-to-use address ("/images/items/xxx.gif"), see Services/Data/ItemImages.cs.
             model.KnownItems = _catalog.GetAll()
                 .Select(item => new KnownItemViewModel { Name = item.Name, Img = item.ImageUrl })
                 .ToList();

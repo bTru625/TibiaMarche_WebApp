@@ -30,7 +30,7 @@ document.addEventListener('DOMContentLoaded', function () {
         });
 
         previewImage.replaceChildren();
-        // The server already built the address (see Item.ImageUrlFor): either a local picture
+        // The server already built the address (see Services/Data/ItemImages.cs): either a local picture
         // ("/images/items/xxx.gif") or a full http(s) URL. Anything else shows the placeholder.
         if (img.startsWith('/images/') || /^https?:\/\//i.test(img)) {
             const picture = document.createElement('img');

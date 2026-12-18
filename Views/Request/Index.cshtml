@@ -67,7 +67,7 @@
                 <option value="">Select a server</option>
                 @foreach (var server in Model.Servers)
                 {
-                    <option value="@server" selected="@(Model.Input.ServerName == server)">@server</option>
+                    <option value="@server" selected="@(Model.Input.ServerName == server)">@TibiaMarche_WebApp.Services.Data.ServerList.DisplayName(server)</option>
                 }
             </select>
             <span asp-validation-for="Input.ServerName" class="text-danger"></span>
