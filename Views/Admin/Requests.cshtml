@@ -37,7 +37,7 @@ else
                 <tr>
                     <td>@group.ItemName</td>
                     <td>@group.ServerName</td>
-                    <td class="text-end">@group.Level</td>
+                    <td class="text-end">@(group.Level == 0 ? "Any" : group.Level.ToString())</td>
                     <td class="text-end">@group.Count</td>
                     <td>@group.Latest.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
                 </tr>

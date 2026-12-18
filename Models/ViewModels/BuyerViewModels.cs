@@ -13,11 +13,6 @@ namespace TibiaMarche_WebApp.Models.ViewModels
         [Display(Name = "Server")]
         public string? ServerName { get; set; }
 
-        [Required(ErrorMessage = "Enter the level of the item.")]
-        [Range(1, 5000, ErrorMessage = "Level must be between 1 and 5000.")]
-        [Display(Name = "Level")]
-        public int? Level { get; set; }
-
         /// <summary>false = notify the account email, true = notify AltEmail.</summary>
         public bool UseAltEmail { get; set; }
 

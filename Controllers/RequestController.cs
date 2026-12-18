@@ -9,7 +9,7 @@ namespace TibiaMarche_WebApp.Controllers
 {
     /// <summary>
     /// S5 / W31 [Web] Buyer "Request an item" form (/Request) and "My requests" (/Request/Mine). A request points to
-    /// a shared RequestedItem (item + server + level) and is fulfilled automatically while a matching item is in the
+    /// a shared RequestedItem (item + server; new requests use level 0 = any level) and is fulfilled automatically while a matching item is in the
     /// store. The admin list of RequestedItems lives in AdminController.Requests.
     ///
     /// Guests may open the form; when a guest submits, they are sent to Login and come back to the form.
@@ -71,7 +71,8 @@ namespace TibiaMarche_WebApp.Controllers
 
             try
             {
-                int level = input.Level!.Value;
+                // Buyers no longer choose a level: the request is for the item at any level.
+                int level = RequestMatching.AnyLevel;
 
                 // W31: if a matching item is already in the store (not Sold or Delivered) there is nothing to wait for.
                 // Show it instead of making a request.
@@ -87,11 +88,11 @@ namespace TibiaMarche_WebApp.Controllers
                     return View(inStoreModel);
                 }
 
-                // One OPEN request per buyer + item + server + level.
+                // One OPEN request per buyer + item + server.
                 string key = RequestRepository.BuildKey(listedName, input.ServerName, level);
                 if (await _requests.HasOpenRequestAsync(_user.Uid, key))
                 {
-                    ModelState.AddModelError(string.Empty, "You already have an open request for this item, server and level.");
+                    ModelState.AddModelError(string.Empty, "You already have an open request for this item and server.");
                     return View(await BuildModelAsync(input));
                 }
 
