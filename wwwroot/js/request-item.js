@@ -100,7 +100,20 @@ document.addEventListener('DOMContentLoaded', function () {
         updatePreview();   // typing the full name also shows the picture
     });
     itemInput.addEventListener('focus', showSuggestions);
-    itemInput.addEventListener('click', function () { if (suggestions.hidden) { showSuggestions(); } });
+    // A click on the arrow at the right of the box opens or closes the list, like the Server dropdown.
+    // A click on the text only opens it (so clicking to move the cursor doesn't close it).
+    // wasOpen is read on mousedown, before the focus event opens the list, so a first click on the
+    // arrow of a box without focus opens the list instead of opening and closing it at once.
+    let wasOpen = false;
+    itemInput.addEventListener('mousedown', function () { wasOpen = !suggestions.hidden; });
+    itemInput.addEventListener('click', function (event) {
+        const onArrow = event.offsetX >= itemInput.clientWidth - 40;   // the arrow area is about 40px wide
+        if (!wasOpen) {
+            showSuggestions();
+        } else if (onArrow) {
+            setOpen(false);
+        }
+    });
     itemInput.addEventListener('blur', function () { setOpen(false); });
     // Dragging the list's scrollbar must not take the focus away (that would close the list).
     suggestions.addEventListener('mousedown', function (event) { event.preventDefault(); });
