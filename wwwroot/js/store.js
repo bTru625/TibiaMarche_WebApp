@@ -151,8 +151,6 @@ document.addEventListener('DOMContentLoaded', function () {
             group.querySelectorAll('input[type=checkbox]').forEach(function (box) {
                 box.checked = wanted.includes(box.value);
             });
-            // A ticked server hidden behind "Show all" would be invisible: open the full list.
-            if (group.querySelector('.tm-filter-extra input:checked')) { showAll(group, true); }
         });
         priceMin.value = params.get('min') || '';
         priceMax.value = params.get('max') || '';
@@ -160,20 +158,38 @@ document.addEventListener('DOMContentLoaded', function () {
         sort.value = Array.from(sort.options).some(function (o) { return o.value === order; }) ? order : 'name';
     }
 
-    // ---------- "Show all" on long lists (Server) ----------
-    function showAll(group, open) {
-        const button = group.querySelector('.tm-filter-more');
-        if (!button) { return; }
-        group.querySelectorAll('.tm-filter-extra').forEach(function (row) { row.hidden = !open; });
-        button.setAttribute('aria-expanded', open ? 'true' : 'false');
-        button.textContent = open ? 'Show fewer' : 'Show all (' + group.querySelectorAll('.tm-filter-check').length + ')';
+    // ---------- "Find a server" box on long lists ----------
+    // Hides the names that don't contain the typed text. It only helps find a box: it doesn't filter
+    // the cards and isn't saved in the address. A ticked box always stays visible so it can be unticked.
+    function findInList(group) {
+        const find = group.querySelector('.tm-filter-find');
+        if (!find) { return; }
+        const typed = find.value.trim().toLowerCase();
+        let visible = 0;
+        group.querySelectorAll('.tm-filter-check').forEach(function (row) {
+            const box = row.querySelector('input');
+            const show = box.checked || box.value.toLowerCase().includes(typed);
+            row.hidden = !show;
+            if (show) { visible++; }
+        });
+        group.querySelector('.tm-filter-none').hidden = visible > 0;
     }
 
     groups.forEach(function (group) {
-        const button = group.querySelector('.tm-filter-more');
-        if (button) {
-            button.addEventListener('click', function () {
-                showAll(group, button.getAttribute('aria-expanded') !== 'true');
+        const find = group.querySelector('.tm-filter-find');
+        if (find) {
+            find.addEventListener('input', function () { findInList(group); });
+            // Enter in the box ticks the only name left, e.g. type "nociva" + Enter.
+            find.addEventListener('keydown', function (event) {
+                if (event.key !== 'Enter') { return; }
+                event.preventDefault();
+                const left = Array.from(group.querySelectorAll('.tm-filter-check:not([hidden]) input:not(:checked)'));
+                if (left.length === 1) {
+                    left[0].checked = true;
+                    find.value = '';
+                    findInList(group);
+                    apply();
+                }
             });
         }
     });
@@ -181,6 +197,8 @@ document.addEventListener('DOMContentLoaded', function () {
     // ---------- Clear filters ----------
     clear.addEventListener('click', function () {
         panel.querySelectorAll('input[type=checkbox]').forEach(function (box) { box.checked = false; });
+        panel.querySelectorAll('.tm-filter-find').forEach(function (find) { find.value = ''; });
+        groups.forEach(findInList);
         priceMin.value = '';
         priceMax.value = '';
         search.value = '';

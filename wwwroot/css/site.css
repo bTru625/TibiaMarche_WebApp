@@ -421,7 +421,10 @@ header .tm-admin-nav .nav-link.active {
 }
 .tm-filter-check { margin-bottom: 0.1rem; }
 .tm-filter-check .form-check-label { cursor: pointer; }
-.tm-filter-more { color: var(--tm-blue); font-family: var(--tm-font-body); font-size: 1.05rem; }
+/* Long lists (Server): a "Find a server" box, then a short list that scrolls (about 8 rows). */
+.tm-filter-find { margin-bottom: 0.4rem; }
+.tm-filter-scroll { max-height: 13.5rem; overflow-y: auto; padding-right: 0.25rem; }
+.tm-filter-none { margin: 0; }
 .tm-filter-price { display: flex; align-items: center; gap: 0.4rem; }
 .tm-filter-price .form-control { min-width: 0; }
 .tm-store-toolbar {
