@@ -164,7 +164,7 @@ namespace TibiaMarche_WebApp.Services.Data
         public long? CancelledAt { get; set; }
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? CancelReason { get; set; }
-        /// <summary>The payment's id (later: Stripe's PaymentIntent id; for now "TEST-..." from the simulate button).</summary>
+        /// <summary>The payment's id (Stripe's PaymentIntent id).</summary>
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? PaymentId { get; set; }
 

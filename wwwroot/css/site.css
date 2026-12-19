@@ -450,3 +450,14 @@ header .tm-admin-nav .nav-link.active {
 .tm-payment-card { max-width: 48rem; }
 /* STRIPE: the payment area on /Orders/{id}; Brett puts the Stripe Payment Element here. */
 .tm-payment-area { border: 1px dashed var(--tm-gold); border-radius: var(--tm-radius-card); padding: 1rem; }
+
+/* W22: maintenance banner (wwwroot/js/maintenance-banner.js) and page */
+.tm-maintenance-banner {
+  padding: 0.6rem 1rem;
+  text-align: center;
+  font-weight: 600;
+  border-bottom: 1px solid transparent;
+}
+.tm-maintenance-banner[hidden] { display: none; }
+.tm-maintenance-warning { background: #fff3cd; color: #664d03; border-color: #ffe69c; }
+.tm-maintenance-active  { background: #cfe2ff; color: #052c65; border-color: #9ec5fe; }

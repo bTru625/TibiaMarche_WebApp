@@ -72,13 +72,6 @@ else if (order.Status == OrderStatus.PaymentProblem)
                     <div id="payment-message" class="mt-2" role="alert"></div>
                 </form>
                 <p id="payment-waiting" class="d-none mb-0">Confirming your payment&hellip; this page updates by itself.</p>
-                @if (Model.CanSimulatePayment)
-                {
-                    @* TESTING ONLY: shown only in Development (OrdersController.SimulatePayment answers 404 elsewhere). *@
-                    <form method="post" asp-controller="Orders" asp-action="SimulatePayment" asp-route-id="@order.Id" class="d-inline">
-                        <button type="submit" class="btn btn-primary">Simulate payment (test)</button>
-                    </form>
-                }
             </div>
             @* ===================================== END OF PAYMENT AREA ===================================== *@
 

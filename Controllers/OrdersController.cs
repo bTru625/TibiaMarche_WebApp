@@ -11,7 +11,6 @@ namespace TibiaMarche_WebApp.Controllers
     ///   GET  /Orders                        My orders, newest first
     ///   GET  /Orders/{id}                   one order (countdown, Cancel, payment area while waiting for payment)
     ///   POST /Orders/{id}/cancel            cancel it (only while waiting for payment)
-    ///   POST /Orders/{id}/simulate-payment  TESTING ONLY, Development only (404 elsewhere), until Stripe exists
     ///
     /// Buyers only, and only their OWN orders: the uid comes from the login, and an order of someone else is
     /// answered exactly like a missing one.
@@ -24,15 +23,13 @@ namespace TibiaMarche_WebApp.Controllers
         private readonly OrderRepository _orderData;
         private readonly OrderService _orders;
         private readonly ICurrentUser _user;
-        private readonly IWebHostEnvironment _env;
         private readonly ILogger<OrdersController> _logger;
 
-        public OrdersController(OrderRepository orderData, OrderService orders, ICurrentUser user, IWebHostEnvironment env, ILogger<OrdersController> logger)
+        public OrdersController(OrderRepository orderData, OrderService orders, ICurrentUser user, ILogger<OrdersController> logger)
         {
             _orderData = orderData;
             _orders = orders;
             _user = user;
-            _env = env;
             _logger = logger;
         }
 
@@ -71,7 +68,6 @@ namespace TibiaMarche_WebApp.Controllers
             return View(new OrderDetailsViewModel
             {
                 Order = Order.FromRecord(record),
-                CanSimulatePayment = _env.IsDevelopment()
             });
         }
 
@@ -79,25 +75,6 @@ namespace TibiaMarche_WebApp.Controllers
         public async Task<IActionResult> Cancel(int id)
         {
             RepoResult result = await RunAsync(() => _orders.CancelAsync(id, _user.Uid!, "Cancelled by the buyer"));
-            TempData[result.Ok ? "Message" : "Error"] = result.Message;
-            return RedirectToAction(nameof(Details), new { id });
-        }
-
-        // TESTING ONLY until Stripe exists. STRIPE: Brett removes this action when the real payment works.
-        [HttpPost("{id:int}/simulate-payment"), ValidateAntiForgeryToken]
-        public async Task<IActionResult> SimulatePayment(int id)
-        {
-            if (!_env.IsDevelopment())
-            {
-                return NotFound();
-            }
-            if (await LoadOwnAsync(id) == null)
-            {
-                TempData["Error"] ??= "That order was not found.";
-                return RedirectToAction(nameof(Index));
-            }
-
-            RepoResult result = await RunAsync(() => _orders.MarkPaidAsync(id, "TEST-" + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds()));
             TempData[result.Ok ? "Message" : "Error"] = result.Message;
             return RedirectToAction(nameof(Details), new { id });
         }

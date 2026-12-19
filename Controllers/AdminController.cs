@@ -7,6 +7,7 @@ using TibiaMarche_WebApp.Services.Auth;
 using TibiaMarche_WebApp.Services.Data;
 using TibiaMarche_WebApp.Services.Email;
 using TibiaMarche_WebApp.Services.ExchangeRates;
+using TibiaMarche_WebApp.Services.SiteMaintenance;
 
 namespace TibiaMarche_WebApp.Controllers
 {
@@ -14,9 +15,7 @@ namespace TibiaMarche_WebApp.Controllers
     /// S4/S5 [Web] Admin area: All Items (start page) with edit/delete/price/hold, buyer requests table.
     ///
     /// Index (/Admin) is the All Items table: the admin start page the "TibiaMarché ADMIN" logo links to.
-    /// Maintenance is still a placeholder so every admin navbar link works before its
-    /// real page exists. When a card builds the real page, point the navbar link in _Layout.cshtml at
-    /// it and delete the placeholder here.
+    /// Maintenance (W22): see the Maintenance actions near the end of this file.
     ///
     /// Admin navbar highlighting: every admin page sets ViewData["AdminSection"]
     /// to "Items", "Requests", "Deliveries" or "Maintenance".
@@ -41,6 +40,8 @@ namespace TibiaMarche_WebApp.Controllers
         private readonly ICurrentUser _user;            // Add Item / Deliveries: the admin's uid
         private readonly OrderRepository _orderData;    // Deliveries: reads the orders
         private readonly OrderService _orders;          // Deliveries: Mark delivered
+        private readonly MaintenanceState _maintenanceState;      // W22: is maintenance on? (also: release goes to Maintenance)
+        private readonly MaintenanceService _maintenanceService;  // W22: start / stop
         private readonly ILogger<AdminController> _logger;
 
         public AdminController(
@@ -53,6 +54,8 @@ namespace TibiaMarche_WebApp.Controllers
             ICurrentUser user,
             OrderRepository orderData,
             OrderService orders,
+            MaintenanceState maintenanceState,
+            MaintenanceService maintenanceService,
             ILogger<AdminController> logger)
         {
             _items = items;
@@ -64,6 +67,8 @@ namespace TibiaMarche_WebApp.Controllers
             _user = user;
             _orderData = orderData;
             _orders = orders;
+            _maintenanceState = maintenanceState;
+            _maintenanceService = maintenanceService;
             _logger = logger;
         }
 
@@ -229,22 +234,21 @@ namespace TibiaMarche_WebApp.Controllers
             return BackTo(returnTo, id, page);
         }
 
-        // Release: On Hold -> Available.
-        // TODO(J - S8 "Maintenance mode"): if a daily maintenance window is active, release to
-        // Status.Maintenance instead (it becomes Available when maintenance stops). MaintenanceWindow
-        // data does not exist yet, so for now this always goes to Available.
+        // Release: On Hold -> Available. While maintenance holds the items (W22: active, or the countdown of a manual
+        // maintenance) it goes to Maintenance instead, and becomes Available when maintenance ends.
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> ItemRelease(int id, string? returnTo, int page = 1)
         {
+            bool maintenanceHoldsItems = (await _maintenanceState.GetAsync()).ItemsAreHeld;
             RepoResult result = await RunAsync(() => _items.UpdateAsync(id, item =>
             {
                 if (item.Status != Status.On_Hold)
                 {
                     return $"Only an item on hold can be released (this one is {item.Status.DisplayName()}).";
                 }
-                item.Status = Status.Available;
+                item.Status = maintenanceHoldsItems ? Status.Maintenance : Status.Available;
                 return null;
-            }, "Item released."));
+            }, maintenanceHoldsItems ? "Item released. It goes to Maintenance and becomes Available when maintenance ends." : "Item released."));
 
             Flash(result);
             return BackTo(returnTo, id, page);
@@ -588,15 +592,38 @@ namespace TibiaMarche_WebApp.Controllers
             return RedirectToAction(nameof(GoldRate));
         }
 
-        // ===================== Placeholders (other cards) =====================
+        // ===================== Maintenance (W22) =====================
 
-
-        // TODO(J - S8 "Maintenance mode").
+        // Status of the maintenance, and the buttons to start a manual (emergency) one or stop the running one.
         [HttpGet]
-        public IActionResult Maintenance()
-            => ComingSoon("Maintenance", "Maintenance",
-                "Start and stop daily maintenance.",
-                "Sprint 8");
+        public async Task<IActionResult> Maintenance()
+        {
+            ViewData["AdminSection"] = "Maintenance";
+            ViewData["Title"] = "Maintenance";
+            return View(new MaintenanceViewModel
+            {
+                DatabaseConfigured = _items.IsConfigured,
+                Status = await _maintenanceState.GetAsync()
+            });
+        }
+
+        // Emergency maintenance: the 5-minute countdown first, then the site closes until an admin stops it.
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> MaintenanceStart()
+        {
+            RepoResult result = await RunAsync(() => _maintenanceService.StartManualAsync(_user.Uid ?? string.Empty));
+            Flash(result);
+            return RedirectToAction(nameof(Maintenance));
+        }
+
+        // Stops the maintenance that is planned or running (manual or daily): items go back to Available.
+        [HttpPost, ValidateAntiForgeryToken]
+        public async Task<IActionResult> MaintenanceStop()
+        {
+            RepoResult result = await RunAsync(() => _maintenanceService.StopAsync());
+            Flash(result);
+            return RedirectToAction(nameof(Maintenance));
+        }
 
         // ===================== Helpers =====================
 

@@ -31,8 +31,6 @@ namespace TibiaMarche_WebApp.Models.ViewModels
     public class OrderDetailsViewModel
     {
         public Order Order { get; set; } = null!;
-        /// <summary>True only in Development: shows the "Simulate payment (test)" button.</summary>
-        public bool CanSimulatePayment { get; set; }
     }
 
     public class DeliveriesViewModel

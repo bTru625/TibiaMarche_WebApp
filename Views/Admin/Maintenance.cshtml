@@ -1,0 +1,134 @@
+@model TibiaMarche_WebApp.Models.ViewModels.MaintenanceViewModel
+@using TibiaMarche_WebApp.Services.SiteMaintenance
+@*
+    Maintenance (/Admin/Maintenance), W22.
+    Daily maintenance runs by itself every day (times in MaintenanceSchedule); the countdown banner starts 5 minutes earlier.
+    This page shows its status and lets an admin start an EMERGENCY maintenance or stop the one that is planned or running.
+    Both buttons ask "are you sure" first (Bootstrap modal). The countdown banner at the top of every page is maintenance-banner.js.
+*@
+@{
+    MaintenanceStatus status = Model.Status;
+    MaintenanceWindow? window = status.Window;
+    string kind = window == null ? "" : (window.IsManual ? "emergency (manual)" : "daily");
+    string dailyStart = DateTime.Today.Add(MaintenanceSchedule.DailyStart).ToString("h:mm tt", System.Globalization.CultureInfo.InvariantCulture);
+    string dailyEnd = DateTime.Today.Add(MaintenanceSchedule.DailyEnd).ToString("h:mm tt", System.Globalization.CultureInfo.InvariantCulture);
+}
+
+<h1>Maintenance</h1>
+<hr />
+
+@if (!Model.DatabaseConfigured)
+{
+    <div class="tm-alert tm-alert-danger" role="alert">
+        The database is not connected, so maintenance can't be read or changed. Set Firebase:ServiceAccountKeyPath with
+        <code>dotnet user-secrets</code>.
+    </div>
+}
+else
+{
+    <div class="card mb-3">
+        <div class="card-body">
+            <h2 class="h5">Status</h2>
+            @switch (status.Phase)
+            {
+                case MaintenancePhase.None:
+                    <p class="mb-0">The site is <strong>open</strong>. No maintenance is planned right now.</p>
+                    break;
+                case MaintenancePhase.Warning:
+                    <p class="mb-1">A <strong>@kind</strong> maintenance starts at <strong>@MaintenanceSchedule.LocalTimeText(window!.StartsAt)</strong> (Montreal time). The countdown is showing on every page.</p>
+                    <p class="tm-muted mb-0">Buyers can still pay for what is already in their carts until it starts@(window.IsManual ? ". Items that are not in a cart are already in Maintenance." : ".")</p>
+                    break;
+                default:
+                    <p class="mb-1">A <strong>@kind</strong> maintenance is <strong>on</strong>. Buyers and visitors see the maintenance page.</p>
+                    <p class="tm-muted mb-0">
+                        Started at @MaintenanceSchedule.LocalTimeText(window!.StartsAt) (Montreal time).
+                        @if (window.EndsAt != null)
+                        {
+                            <text>It ends by itself at @MaintenanceSchedule.LocalTimeText(window.EndsAt.Value).</text>
+                        }
+                        else
+                        {
+                            <text>It stays on until you stop it.</text>
+                        }
+                    </p>
+                    break;
+            }
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            <h2 class="h5">Every day</h2>
+            <p class="mb-1">Maintenance runs automatically from <strong>@dailyStart</strong> to <strong>@dailyEnd</strong> (Montreal time). This covers the Tibia server save.</p>
+            <ul class="mb-0">
+                <li>5 minutes before the start, a countdown shows on every page so buyers can check out.</li>
+                <li>At the start, orders still waiting for payment are cancelled, carts are emptied and every available item goes to Maintenance.</li>
+                <li>At the end, every item in Maintenance becomes Available again. Sold, delivered and on hold items are never touched.</li>
+            </ul>
+        </div>
+    </div>
+
+    <div class="card mb-3">
+        <div class="card-body">
+            @if (status.Phase == MaintenancePhase.None)
+            {
+                <h2 class="h5">Emergency maintenance</h2>
+                <p class="tm-muted">Only for emergencies; it should not be needed often. It starts the same 5-minute countdown. Items that nobody has in a cart go to Maintenance right away, and only items already in carts can still be bought during the 5 minutes. It stays on until you stop it.</p>
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#maintenance-start-modal" id="maintenance-start-button">Start emergency maintenance</button>
+            }
+            else
+            {
+                <h2 class="h5">Stop maintenance</h2>
+                <p class="tm-muted">
+                    Opens the site again right now: items in Maintenance become Available.
+                    @if (!window!.IsManual)
+                    {
+                        <text>This ends today's daily maintenance; the next one starts tomorrow.</text>
+                    }
+                </p>
+                <button type="button" class="btn btn-danger" data-bs-toggle="modal" data-bs-target="#maintenance-stop-modal" id="maintenance-stop-button">Stop maintenance</button>
+            }
+        </div>
+    </div>
+
+    @* "Are you sure" pop ups *@
+    <div class="modal fade" id="maintenance-start-modal" tabindex="-1" aria-labelledby="maintenance-start-title" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="post" asp-controller="Admin" asp-action="MaintenanceStart">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5" id="maintenance-start-title">Start emergency maintenance?</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-0">A 5-minute countdown starts for everyone. Then the site closes, unpaid orders are cancelled and carts are emptied, until you stop the maintenance. Are you sure?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, go back</button>
+                        <button type="submit" class="btn btn-danger" id="maintenance-start-confirm">Yes, start maintenance</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+    <div class="modal fade" id="maintenance-stop-modal" tabindex="-1" aria-labelledby="maintenance-stop-title" aria-hidden="true">
+        <div class="modal-dialog">
+            <div class="modal-content">
+                <form method="post" asp-controller="Admin" asp-action="MaintenanceStop">
+                    <div class="modal-header">
+                        <h2 class="modal-title h5" id="maintenance-stop-title">Stop maintenance?</h2>
+                        <button type="button" class="btn-close" data-bs-dismiss="modal" aria-label="Close"></button>
+                    </div>
+                    <div class="modal-body">
+                        <p class="mb-0">The site opens again right away and every item in Maintenance becomes Available. Are you sure?</p>
+                    </div>
+                    <div class="modal-footer">
+                        <button type="button" class="btn btn-secondary" data-bs-dismiss="modal">No, go back</button>
+                        <button type="submit" class="btn btn-danger" id="maintenance-stop-confirm">Yes, stop maintenance</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+}

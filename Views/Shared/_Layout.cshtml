@@ -69,9 +69,7 @@
                                 </a>
                             </li>
                             <li class="nav-item">
-                                @* TODO(J - S8 "Maintenance mode"): start and stop the daily maintenance
-                                   (Available and In Cart items become Maintenance, carts are emptied,
-                                   no orders while active). Currently a placeholder (AdminController.Maintenance). *@
+                                @* W22: maintenance status, manual start and stop (AdminController.Maintenance). *@
                                 <a class="nav-link @AdminActive("Maintenance")" aria-current="@AdminCurrent("Maintenance")" asp-area="" asp-controller="Admin" asp-action="Maintenance">Maintenance</a>
                             </li>
                             <li class="nav-item">
@@ -187,6 +185,9 @@
             </nav>
         }
     </header>
+    @* W22: maintenance countdown banner (filled by maintenance-banner.js; hidden when there is no maintenance). *@
+    <div id="tm-maintenance-banner" class="tm-maintenance-banner" role="status" aria-live="polite" hidden
+         data-admin="@(isAdmin ? "true" : "false")" data-page="@(ViewData["MaintenancePage"] is true ? "maintenance" : "")"></div>
     <div class="container">
         <main role="main" class="pb-3">
             @* Success / error messages (TempData) and cart clean-up messages, shown once. *@
@@ -203,6 +204,7 @@
     <script src="~/lib/jquery/dist/jquery.min.js"></script>
     <script src="~/lib/bootstrap/dist/js/bootstrap.bundle.min.js"></script>
     <script src="~/js/site.js" asp-append-version="true"></script>
+    <script src="~/js/maintenance-banner.js" asp-append-version="true"></script>
     @await RenderSectionAsync("Scripts", required: false)
 </body>
 </html>

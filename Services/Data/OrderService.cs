@@ -281,7 +281,7 @@ namespace TibiaMarche_WebApp.Services.Data
 
         /// <summary>
         /// STRIPE: BRETT CALLS THIS WHEN STRIPE CONFIRMS A PAYMENT (ideally from the Stripe webhook), with the
-        /// PaymentIntent id. Until then the "Simulate payment (test)" button calls it in Development.
+        /// PaymentIntent id.
         ///
         /// - Only for a PendingPayment order. Calling it twice with the same paymentId is harmless.
         /// - In time and every item still reserved for this order: items -> Sold, order -> Paid, the items leave

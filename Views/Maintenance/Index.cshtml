@@ -1,0 +1,23 @@
+@*
+    W22: shown to buyers and visitors while the site is in maintenance (MaintenanceMiddleware redirects here).
+    The banner script (maintenance-banner.js) checks /Maintenance/Status and sends the visitor home when maintenance ends.
+*@
+@{
+    string? backAt = ViewData["BackAt"] as string;
+}
+
+<div class="tm-maintenance-page text-center py-5">
+    <h1>The site is under maintenance for today</h1>
+    <p class="lead mt-3">
+        We reset the store every day around the Tibia server save, so every item is available again afterwards.
+    </p>
+    @if (backAt != null)
+    {
+        <p>We expect to be back around <strong>@backAt</strong> (Montreal time). This page reopens the store by itself.</p>
+    }
+    else
+    {
+        <p>We are doing some maintenance and will be back soon. This page reopens the store by itself.</p>
+    }
+    <p class="tm-muted">Orders that were waiting for payment were cancelled and no payment was taken for them.</p>
+</div>

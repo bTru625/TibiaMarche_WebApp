@@ -13,7 +13,6 @@ namespace TibiaMarche_WebApp.Controllers.Api
     ///   POST /api/orders/checkout              buyers   body { "itemKeys": [3, 7], "characters": { "Antica": "Bubble" }, "currency": "USD" }
     ///   POST /api/orders/{id}/cancel           the buyer who owns the order
     ///   POST /api/orders/{id}/deliver          admins
-    ///   POST /api/orders/{id}/simulate-payment ONLY in Development (404 everywhere else), the buyer who owns it
     ///
     /// SECURITY: the uid and email always come from the token (ICurrentUser), never from the body.
     /// Errors come back as { "error": "...", "unavailableItems": [...], "characterErrors": { server: message } }.
@@ -26,15 +25,13 @@ namespace TibiaMarche_WebApp.Controllers.Api
         private readonly OrderService _orders;
         private readonly OrderRepository _orderData;
         private readonly ICurrentUser _user;
-        private readonly IWebHostEnvironment _env;
         private readonly ILogger<OrdersApiController> _logger;
 
-        public OrdersApiController(OrderService orders, OrderRepository orderData, ICurrentUser user, IWebHostEnvironment env, ILogger<OrdersApiController> logger)
+        public OrdersApiController(OrderService orders, OrderRepository orderData, ICurrentUser user, ILogger<OrdersApiController> logger)
         {
             _orders = orders;
             _orderData = orderData;
             _user = user;
-            _env = env;
             _logger = logger;
         }
 
@@ -91,26 +88,6 @@ namespace TibiaMarche_WebApp.Controllers.Api
         public async Task<IActionResult> Deliver(int id, CancellationToken ct)
         {
             return await RunAsync(() => _orders.MarkDeliveredAsync(id, _user.Uid!, ct), id, ct);
-        }
-
-        /// <summary>
-        /// TESTING ONLY, until Stripe exists: pretends the payment went through. Answers 404 outside Development,
-        /// so it can never be used on the real site.
-        /// </summary>
-        [HttpPost("{id:int}/simulate-payment")]
-        [Authorize(Roles = Roles.Buyer)]
-        public async Task<IActionResult> SimulatePayment(int id, CancellationToken ct)
-        {
-            if (!_env.IsDevelopment())
-            {
-                return NotFound();
-            }
-            OrderRecord? order = await _orderData.GetAsync(id, ct);
-            if (order == null || order.BuyerId != _user.Uid)
-            {
-                return NotFound(new { error = "That order was not found." });
-            }
-            return await RunAsync(() => _orders.MarkPaidAsync(id, "TEST-" + DateTimeOffset.UtcNow.ToUnixTimeMilliseconds(), ct), id, ct);
         }
 
         /// <summary>Runs an order change and answers 200 with the order, or 400/404 with the message.</summary>

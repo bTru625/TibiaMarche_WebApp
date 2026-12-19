@@ -7,6 +7,7 @@ using Microsoft.AspNetCore.Authentication.Cookies;
 using TibiaMarche_WebApp.Services.Email;
 using TibiaMarche_WebApp.Services;
 using TibiaMarche_WebApp.Services.Payments;
+using TibiaMarche_WebApp.Services.SiteMaintenance;
 using TibiaMarche_WebApp.Services.TibiaData;
 
 var builder = WebApplication.CreateBuilder(args);
@@ -61,6 +62,13 @@ builder.Services.AddSingleton<OrderRepository>();
 builder.Services.AddSingleton<OrderService>();
 // Every minute: cancel the orders that were not paid in time (their items go back to the store).
 builder.Services.AddHostedService<OrderExpiryService>();
+
+// ===== Maintenance mode (W22): daily 3:55 to 4:55 AM Montreal time, plus a manual emergency maintenance =====
+// MaintenanceState: reads maintenance/current (cached a few seconds). MaintenanceService: starts, runs and ends it.
+// The background service checks every 10 seconds; MaintenanceMiddleware (below) closes the site while it is active.
+builder.Services.AddSingleton<MaintenanceState>();
+builder.Services.AddSingleton<MaintenanceService>();
+builder.Services.AddHostedService<MaintenanceBackgroundService>();
 
 // ===== Stripe (W19) =====
 // Stripe:SecretKey, Stripe:PublishableKey and Stripe:WebhookSecret come from dotnet user-secrets, never from appsettings.json.
@@ -145,6 +153,7 @@ if (!app.Environment.IsDevelopment())
 app.UseRouting();
 
 app.UseAuthentication();   // reads the login cookie (must be BEFORE UseAuthorization)
+app.UseMiddleware<MaintenanceMiddleware>();   // W22: while maintenance is active, only admins, login and the Stripe webhook get through
 app.UseAuthorization();
 
 app.MapStaticAssets();
