@@ -60,9 +60,18 @@ public class HomeController : Controller
                     ImageUrl = ItemImages.Url(i.Img),
                     Server = ServerList.DisplayName(i.Server),
                     Price = _prices.Format(i.Price, model.Currency),
-                    InCart = inCart.Contains(i.Id)
+                    InCart = inCart.Contains(i.Id),
+
+                    // For the filter panel (store.js reads these from the card's data- attributes).
+                    VocationKeys = VocationKeys(i.EffectiveVocations()),
+                    PvpType = ServerList.Find(i.Server)?.Type.ToString() ?? string.Empty,
+                    ServerName = i.Server,
+                    Level = i.Level,
+                    PriceValue = _prices.Amount(i.Price, model.Currency)
                 })
                 .ToList();
+
+            BuildFilterOptions(model);
         }
         catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or System.Text.Json.JsonException)
         {
@@ -70,6 +79,87 @@ public class HomeController : Controller
             TempData["Error"] = "Could not load the store. Please try again in a moment.";
         }
         return View(model);
+    }
+
+    // ---------- Store filters ----------
+
+    // The real vocations (everything except ANY), in the order the filter shows them.
+    private static readonly Vocation[] RealVocations =
+        Enum.GetValues<Vocation>().Where(v => v != Vocation.ANY).ToArray();
+
+    // The level ranges of the filter. Level 0 means "no level". Max is inclusive.
+    private static readonly StoreFilterOption[] LevelRanges =
+    {
+        new() { Value = "none",    Label = "No level", Min = 0,   Max = 0 },
+        new() { Value = "1-49",    Label = "1–49",     Min = 1,   Max = 49 },
+        new() { Value = "50-99",   Label = "50–99",    Min = 50,  Max = 99 },
+        new() { Value = "100-199", Label = "100–199",  Min = 100, Max = 199 },
+        new() { Value = "200-299", Label = "200–299",  Min = 200, Max = 299 },
+        new() { Value = "300-up",  Label = "300+",     Min = 300, Max = int.MaxValue }
+    };
+
+    /// <summary>
+    /// "knight druid" for an item only some vocations can use, or "any" when ANY is in the list
+    /// or every vocation is listed (such an item matches every vocation box).
+    /// </summary>
+    private static string VocationKeys(IReadOnlyList<Vocation> vocations)
+    {
+        if (vocations.Contains(Vocation.ANY) || RealVocations.All(vocations.Contains))
+        {
+            return "any";
+        }
+        return string.Join(" ", vocations.Select(v => v.ToString().ToLowerInvariant()));
+    }
+
+    /// <summary>
+    /// Fills the four checkbox lists of the filter panel. Only values that at least one item in stock has
+    /// are listed, each with the number of items that match it.
+    /// </summary>
+    private static void BuildFilterOptions(StoreViewModel model)
+    {
+        List<StoreItemViewModel> items = model.Items;
+
+        // Vocation: an "any" item counts for every vocation.
+        foreach (Vocation vocation in RealVocations)
+        {
+            string key = vocation.ToString().ToLowerInvariant();
+            int count = items.Count(i => i.VocationKeys == "any" || i.VocationKeys.Split(' ').Contains(key));
+            if (count > 0)
+            {
+                model.VocationOptions.Add(new StoreFilterOption { Value = key, Label = vocation.DisplayName(), Count = count });
+            }
+        }
+
+        // PvP type, in the order of the ServerType enum.
+        foreach (ServerType type in Enum.GetValues<ServerType>())
+        {
+            int count = items.Count(i => i.PvpType == type.ToString());
+            if (count > 0)
+            {
+                model.PvpOptions.Add(new StoreFilterOption { Value = type.ToString(), Label = type.DisplayName(), Count = count });
+            }
+        }
+
+        // Server: the names in stock, alphabetical.
+        model.ServerOptions = items
+            .Where(i => !string.IsNullOrEmpty(i.ServerName))
+            .GroupBy(i => i.ServerName)
+            .OrderBy(g => g.Key, StringComparer.OrdinalIgnoreCase)
+            .Select(g => new StoreFilterOption { Value = g.Key, Label = g.Key, Count = g.Count() })
+            .ToList();
+
+        // Level ranges.
+        foreach (StoreFilterOption range in LevelRanges)
+        {
+            int count = items.Count(i => i.Level >= range.Min && i.Level <= range.Max);
+            if (count > 0)
+            {
+                model.LevelOptions.Add(new StoreFilterOption
+                {
+                    Value = range.Value, Label = range.Label, Min = range.Min, Max = range.Max, Count = count
+                });
+            }
+        }
     }
 
     public IActionResult Privacy()

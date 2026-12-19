@@ -13,6 +13,35 @@ namespace TibiaMarche_WebApp.Models.ViewModels
         public string Price { get; set; } = string.Empty;
         /// <summary>True when this item is already in the signed-in buyer's cart.</summary>
         public bool InCart { get; set; }
+
+        // ----- Used only by the store filters (written on the card as data- attributes, not shown) -----
+
+        /// <summary>Vocation words in lower case, "knight druid", or "any" when every vocation can use it.</summary>
+        public string VocationKeys { get; set; } = "any";
+        /// <summary>The server's PvP type as the enum name ("OPEN_PVP"); empty when the server is not on the list.</summary>
+        public string PvpType { get; set; } = string.Empty;
+        /// <summary>The plain server name ("Nociva").</summary>
+        public string ServerName { get; set; } = string.Empty;
+        /// <summary>Required level; 0 means no level.</summary>
+        public int Level { get; set; }
+        /// <summary>The price as a number in the buyer's currency (the same amount as <see cref="Price"/>).</summary>
+        public double PriceValue { get; set; }
+    }
+
+    /// <summary>
+    /// One checkbox in the store filter panel, e.g. Value "knight", Label "Knight", Count 12 → "Knight (12)".
+    /// Level ranges also carry Min/Max so the script knows which levels the box covers.
+    /// </summary>
+    public class StoreFilterOption
+    {
+        /// <summary>What goes in the checkbox value and in the address bar (?voc=knight).</summary>
+        public string Value { get; set; } = string.Empty;
+        public string Label { get; set; } = string.Empty;
+        /// <summary>How many items in stock match this box.</summary>
+        public int Count { get; set; }
+        /// <summary>Level ranges only: lowest and highest level in the range (inclusive).</summary>
+        public int Min { get; set; }
+        public int Max { get; set; }
     }
 
     /// <summary>The store page (Home/Index): every Available item.</summary>
@@ -23,6 +52,12 @@ namespace TibiaMarche_WebApp.Models.ViewModels
         /// <summary>True for a signed-in buyer; false for a visitor (who is sent to Login by "Add to cart").</summary>
         public bool IsBuyer { get; set; }
         public Currency Currency { get; set; } = Currency.CAD;
+
+        // ----- Filter panel: only values that some item in stock has, with how many items have it -----
+        public List<StoreFilterOption> VocationOptions { get; set; } = new();
+        public List<StoreFilterOption> PvpOptions { get; set; } = new();
+        public List<StoreFilterOption> ServerOptions { get; set; } = new();
+        public List<StoreFilterOption> LevelOptions { get; set; } = new();
     }
 
     /// <summary>The cart page (Cart/Index).</summary>

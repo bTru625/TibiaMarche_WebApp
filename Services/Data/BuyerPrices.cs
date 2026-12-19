@@ -65,5 +65,17 @@ namespace TibiaMarche_WebApp.Services.Data
             double amount = _rates.Convert(amountCad, Currency.CAD, currency);
             return $"{amount:0.00} {currency}";
         }
+
+        /// <summary>
+        /// The same converted amount as <see cref="Format"/>, as a number rounded to 2 decimals
+        /// (the store filters compare it with the Min/Max price boxes).
+        /// </summary>
+        public double Amount(double amountCad, Currency currency)
+        {
+            // Rounded with the same "0.00" format as Format, so the number always equals the price text.
+            double amount = _rates.Convert(amountCad, Currency.CAD, currency);
+            string text = amount.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
+            return double.Parse(text, System.Globalization.CultureInfo.InvariantCulture);
+        }
     }
 }

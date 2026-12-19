@@ -1,0 +1,32 @@
+@model (string Key, string Title, List<TibiaMarche_WebApp.Models.ViewModels.StoreFilterOption> Options)
+@*
+    One group of checkboxes in the store filter panel (Views/Home/Index.cshtml), e.g. "Vocation".
+    Key is the group's name in the address bar (?voc=knight,druid); store.js reads data-filter.
+    Only the first 8 boxes are shown; the rest open with "Show all" (used by the Server list).
+    The group is left out when no item in stock has a value for it.
+*@
+@{
+    const int shownAtFirst = 8;
+}
+@if (Model.Options.Count > 0)
+{
+    <fieldset class="tm-filter-group" data-filter="@Model.Key">
+        <legend class="tm-filter-heading">@Model.Title</legend>
+        @for (int i = 0; i < Model.Options.Count; i++)
+        {
+            var option = Model.Options[i];
+            string id = $"filter-{Model.Key}-{i}";   // by position, so odd characters in a name can't break the id
+            bool extra = i >= shownAtFirst;           // past the first 8: hidden until "Show all"
+            @* data-min / data-max: the level range of the box (only the Level boxes use them; 0 elsewhere). *@
+            <div class="form-check tm-filter-check @(extra ? "tm-filter-extra" : null)" hidden="@extra">
+                <input class="form-check-input" type="checkbox" id="@id" value="@option.Value" autocomplete="off"
+                       data-min="@option.Min" data-max="@option.Max" />
+                <label class="form-check-label" for="@id">@option.Label <span class="tm-muted">(@option.Count)</span></label>
+            </div>
+        }
+        @if (Model.Options.Count > shownAtFirst)
+        {
+            <button type="button" class="btn btn-link btn-sm p-0 tm-filter-more" aria-expanded="false">Show all (@Model.Options.Count)</button>
+        }
+    </fieldset>
+}

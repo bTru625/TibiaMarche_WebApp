@@ -399,6 +399,42 @@ header .tm-admin-nav .nav-link.active {
 .tm-store-card .btn-primary:hover { background-color: #D9A22F; border-color: #D9A22F; color: #0A1226; }
 .tm-store-card .btn-outline-secondary:disabled { color: #F1E8D2; border-color: rgba(241, 232, 210, 0.5); opacity: 0.8; }
 
+/* ---------- Store filters (Home/Index, wwwroot/js/store.js) ---------- */
+/* Desktop: filter panel on the left (16rem, stays in view while scrolling), cards on the right.
+   Phones (under 768px): one column; the panel is closed until the "Filters" button opens it. */
+.tm-store-layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
+.tm-filter-panel {
+  position: sticky; top: 1rem;
+  max-height: calc(100vh - 2rem); overflow-y: auto;   /* a long panel scrolls on its own */
+  padding: 1rem;
+  border-top: 3px solid var(--tm-gold);                /* gold accent */
+}
+.tm-filter-toggle { display: none; }
+.tm-filter-group { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
+.tm-filter-group:last-child { margin-bottom: 0; }
+.tm-filter-heading {
+  display: block; float: none; width: 100%;
+  font-family: var(--tm-font-display); font-size: 1rem; font-weight: 600;
+  color: var(--tm-text);                               /* navy in light mode */
+  margin-bottom: 0.35rem; padding-bottom: 0.2rem;
+  border-bottom: 1px solid var(--tm-border);
+}
+.tm-filter-check { margin-bottom: 0.1rem; }
+.tm-filter-check .form-check-label { cursor: pointer; }
+.tm-filter-more { color: var(--tm-blue); font-family: var(--tm-font-body); font-size: 1.05rem; }
+.tm-filter-price { display: flex; align-items: center; gap: 0.4rem; }
+.tm-filter-price .form-control { min-width: 0; }
+.tm-store-toolbar {
+  display: flex; align-items: center; justify-content: space-between; gap: 1rem; flex-wrap: wrap;
+  margin-bottom: 0.75rem;
+}
+@media (max-width: 767.98px) {
+  .tm-store-layout { grid-template-columns: 1fr; }
+  .tm-filter-toggle { display: inline-block; }
+  .tm-filter-panel { display: none; position: static; max-height: none; }
+  .tm-filter-panel.tm-filter-open { display: block; }
+}
+
 /* ---------- Cart ---------- */
 .tm-cart-count {
   display: inline-block; min-width: 1.4em; padding: 0 0.35em; margin-left: 0.2rem;
