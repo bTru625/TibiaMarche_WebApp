@@ -18,15 +18,16 @@ document.addEventListener('DOMContentLoaded', function () {
     useAccount.addEventListener('click', syncEmailChoice);
     useAlt.addEventListener('click', syncEmailChoice);
 
+    // Every catalog item: [{ name, img }, ...], already sorted by name (Views/Request/Index.cshtml).
+    const knownItems = JSON.parse(document.getElementById('known-items-data').textContent);
+
     // Item box: show the picture and name of the chosen item when it is one we know.
     function updatePreview() {
         const typed = itemInput.value.trim();
         previewName.textContent = typed || 'Your item';
 
-        let img = '';
-        document.querySelectorAll('#known-items option').forEach(function (option) {
-            if (option.value.toLowerCase() === typed.toLowerCase()) { img = option.dataset.img || ''; }
-        });
+        const known = knownItems.find(function (item) { return item.name.toLowerCase() === typed.toLowerCase(); });
+        const img = known ? (known.img || '') : '';
 
         previewImage.replaceChildren();
         // The server already built the address (see Services/Data/ItemImages.cs): either a local picture
@@ -44,9 +45,82 @@ document.addEventListener('DOMContentLoaded', function () {
             previewImage.appendChild(placeholder);
         }
     }
-    itemInput.addEventListener('input', updatePreview);
     itemInput.addEventListener('change', updatePreview);
     updatePreview();
+
+    // ----- The suggestion list under the Item box (same as Admin > New Item) -----
+    // Opens with every name when the box is clicked; typing keeps the names that contain the text.
+
+    const suggestions = document.getElementById('item-suggestions');
+    let activeIndex = -1;   // the row picked with the arrow keys (-1 = none)
+
+    function showSuggestions() {
+        const typed = itemInput.value.trim().toLowerCase();
+        const matches = knownItems.filter(function (item) { return item.name.toLowerCase().includes(typed); });
+
+        suggestions.replaceChildren();
+        matches.forEach(function (item) {
+            const row = document.createElement('li');
+            row.textContent = item.name;
+            row.setAttribute('role', 'option');
+            // mousedown (not click) runs before the box loses focus, so the list is still there.
+            row.addEventListener('mousedown', function (event) {
+                event.preventDefault();
+                pick(item.name);
+            });
+            suggestions.appendChild(row);
+        });
+        activeIndex = -1;
+        setOpen(matches.length > 0);
+    }
+
+    function setOpen(open) {
+        suggestions.hidden = !open;
+        itemInput.setAttribute('aria-expanded', String(open));
+    }
+
+    // Puts the chosen name in the box, closes the list and updates the preview card.
+    function pick(name) {
+        itemInput.value = name;
+        setOpen(false);
+        updatePreview();
+    }
+
+    // Highlights a row (arrow keys) and scrolls the list so it can be seen.
+    function highlight(index) {
+        const rows = suggestions.children;
+        if (rows.length === 0) { return; }
+        activeIndex = (index + rows.length) % rows.length;   // wraps around at both ends
+        Array.from(rows).forEach(function (row, i) { row.classList.toggle('active', i === activeIndex); });
+        rows[activeIndex].scrollIntoView({ block: 'nearest' });
+    }
+
+    itemInput.addEventListener('input', function () {
+        showSuggestions();
+        updatePreview();   // typing the full name also shows the picture
+    });
+    itemInput.addEventListener('focus', showSuggestions);
+    itemInput.addEventListener('click', function () { if (suggestions.hidden) { showSuggestions(); } });
+    itemInput.addEventListener('blur', function () { setOpen(false); });
+    // Dragging the list's scrollbar must not take the focus away (that would close the list).
+    suggestions.addEventListener('mousedown', function (event) { event.preventDefault(); });
+    itemInput.addEventListener('keydown', function (event) {
+        if (event.key === 'ArrowDown') {
+            event.preventDefault();
+            if (suggestions.hidden) { showSuggestions(); }
+            highlight(activeIndex + 1);
+        } else if (event.key === 'ArrowUp') {
+            event.preventDefault();
+            highlight(activeIndex - 1);
+        } else if (event.key === 'Enter') {
+            event.preventDefault();   // never submit the form from this box
+            if (!suggestions.hidden && activeIndex >= 0) {
+                pick(suggestions.children[activeIndex].textContent);
+            }
+        } else if (event.key === 'Escape') {
+            setOpen(false);
+        }
+    });
 
     // Submit: check the form, then post. The server checks everything again.
     submit.addEventListener('click', function () {

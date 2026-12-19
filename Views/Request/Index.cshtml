@@ -1,8 +1,9 @@
 @model TibiaMarche_WebApp.Models.ViewModels.RequestFormViewModel
 @*
     S5 Buyer "Request an item" (/Request). Click listeners: wwwroot/js/request-item.js.
-    The item box suggests every item in the catalog (ItemCatalog, wwwroot/data/items.json) in a datalist;
-    only those names can be saved. data-img holds each item's ready-to-use picture address.
+    The item box suggests every item in the catalog (ItemCatalog, wwwroot/data/items.json) in a scrolling
+    list that typing filters; only those names can be saved. The names and ready-to-use picture addresses
+    are in the "known-items-data" JSON at the bottom.
     Guests can fill in the form; submitting sends them to Login and back here (RequestController).
 *@
 @inject TibiaMarche_WebApp.Services.Auth.ICurrentUser CurrentUser
@@ -50,14 +51,14 @@
     <form method="post" asp-controller="Request" asp-action="Index" id="request-form" novalidate>
         <div class="mb-3">
             <label asp-for="Input.ItemName" class="form-label">Item</label>
-            <input asp-for="Input.ItemName" class="form-control" id="item-input" list="known-items" maxlength="80"
-                   autocomplete="off" placeholder="Start typing an item name" />
-            <datalist id="known-items">
-                @foreach (var known in Model.KnownItems)
-                {
-                    <option value="@known.Name" data-img="@known.Img"></option>
-                }
-            </datalist>
+            @* A box with a short scrolling list under it (like the Server box): typing filters the names.
+               It replaces a <datalist>, whose list was as tall as the whole window. *@
+            <div class="tm-suggest">
+                <input asp-for="Input.ItemName" class="form-select" id="item-input" maxlength="80"
+                       autocomplete="off" placeholder="Start typing an item name"
+                       role="combobox" aria-autocomplete="list" aria-expanded="false" aria-controls="item-suggestions" />
+                <ul id="item-suggestions" class="tm-suggest-list" role="listbox" hidden></ul>
+            </div>
             <span asp-validation-for="Input.ItemName" class="text-danger"></span>
         </div>
 
@@ -93,6 +94,11 @@
         <button type="button" class="btn btn-primary" id="request-submit-btn">Submit</button>
     </form>
 </div>
+
+@* Every catalog item for the suggestion list: [{ "name": "Axe", "img": "/images/items/axe.gif" }, ...]
+   (Serialize escapes < and >, so a name can't close this tag.) *@
+<script type="application/json" id="known-items-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(
+    Model.KnownItems.Select(k => new { name = k.Name, img = k.Img })))</script>
 
 @section Scripts {
     <partial name="_ValidationScriptsPartial" />
