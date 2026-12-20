@@ -1,6 +1,6 @@
 @model TibiaMarche_WebApp.Models.ViewModels.RequestListViewModel
 @*
-    W31 Admin requests (/Admin/Requests): one row per requested item (item + server + level) with the number of
+    W31 Admin requests (/Admin/Requests): one row per requested item (picture, item, server) with the number of
     open requests and the date of the latest one. There is no Fulfil button: requests are fulfilled automatically
     while a matching item is in the store.
 *@
@@ -26,20 +26,23 @@ else
             <tr>
                 <th scope="col">Item</th>
                 <th scope="col">Server</th>
-                <th scope="col" class="text-end">Level</th>
                 <th scope="col" class="text-end">Open requests</th>
-                <th scope="col">Latest request</th>
+                <th scope="col" class="text-end">Latest request</th>
             </tr>
         </thead>
         <tbody>
             @foreach (var group in Model.Groups)
             {
                 <tr>
-                    <td>@group.ItemName</td>
+                    <td>
+                        <span class="tm-request-row-item">
+                            <img src="@group.ImageUrl" alt="" class="tm-request-thumb" loading="lazy" />
+                            @group.ItemName
+                        </span>
+                    </td>
                     <td>@group.ServerName</td>
-                    <td class="text-end">@(group.Level == 0 ? "Any" : group.Level.ToString())</td>
                     <td class="text-end">@group.Count</td>
-                    <td>@group.Latest.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
+                    <td class="text-end">@group.Latest.ToLocalTime().ToString("yyyy-MM-dd HH:mm")</td>
                 </tr>
             }
         </tbody>

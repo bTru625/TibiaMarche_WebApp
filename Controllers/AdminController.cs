@@ -464,7 +464,8 @@ namespace TibiaMarche_WebApp.Controllers
                     {
                         ItemName = wanted[g.Key].ItemName,
                         ServerName = wanted[g.Key].ServerName,
-                        Level = wanted[g.Key].Level,
+                        // Small picture next to the name: from the item catalog (wwwroot/data/items.json).
+                        ImageUrl = _catalog.FindByName(wanted[g.Key].ItemName)?.ImageUrl ?? ItemImages.Url(null),
                         Count = g.Count(),
                         Latest = DateTimeOffset.FromUnixTimeMilliseconds(g.Max(r => r.CreatedAt))
                     })

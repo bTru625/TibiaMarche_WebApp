@@ -99,7 +99,8 @@ namespace TibiaMarche_WebApp.Models.ViewModels
     {
         public string ItemName { get; set; } = string.Empty;
         public string ServerName { get; set; } = string.Empty;
-        public int Level { get; set; }
+        /// <summary>The item's picture from the catalog (ItemImages.Url), or the placeholder when the name isn't in it.</summary>
+        public string ImageUrl { get; set; } = string.Empty;
         public int Count { get; set; }
         public DateTimeOffset Latest { get; set; }
     }

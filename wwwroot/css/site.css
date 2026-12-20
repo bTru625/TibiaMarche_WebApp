@@ -346,6 +346,9 @@ header .tm-admin-nav .nav-link.active {
 .tm-request-img { width: 96px; height: 96px; object-fit: contain; image-rendering: pixelated; }
 /* Before an item is chosen: the TibiMarché logo (wwwroot/images/logo_tibimarche.png, same as the Android app). */
 .tm-request-logo { max-width: 85%; max-height: 75%; }
+/* Admin > Item Requests: a small item picture (32px, its real size) to the left of the name. */
+.tm-request-row-item { display: inline-flex; align-items: center; gap: 0.6rem; }
+.tm-request-thumb { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
 .tm-alt-email-row { display: flex; align-items: center; gap: 0.5rem; padding-left: 1.5em; }
 .tm-alt-email-row .form-check-input { margin-left: -1.5em; }
 .tm-alt-email-row .form-control { max-width: 22rem; }
