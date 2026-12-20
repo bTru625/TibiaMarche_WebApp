@@ -1,16 +1,9 @@
 namespace TibiaMarche_WebApp.Services.Data
 {
-    /// <summary>
-    /// Turns the "img" value of an item into an address for an &lt;img src="..."&gt;.
-    /// Use it everywhere an item picture is shown (store, cart, admin pages, request pages).
-    ///
-    ///   "items/abyss_hammer.gif"        -> "/images/items/abyss_hammer.gif"  (catalog picture in wwwroot/images/)
-    ///   "https://example.com/a.gif"     -> used as it is (older items in Firebase may still have a full link)
-    ///   "" or null                      -> the placeholder picture
-    /// </summary>
+    // Builds the <img src> for an item's "img" field.
+    // "items/axe.gif" -> "/images/items/axe.gif", full links are kept (some old items have them), empty -> placeholder.
     public static class ItemImages
     {
-        /// <summary>Shown when an item has no picture (wwwroot/images/item-placeholder.svg).</summary>
         public const string Placeholder = "/images/item-placeholder.svg";
 
         public static string Url(string? img)

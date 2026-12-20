@@ -6,15 +6,7 @@ using TibiaMarche_WebApp.Services.Data;
 
 namespace TibiaMarche_WebApp.Controllers
 {
-    /// <summary>
-    /// The buyer's orders:
-    ///   GET  /Orders                        My orders, newest first
-    ///   GET  /Orders/{id}                   one order (countdown, Cancel, payment area while waiting for payment)
-    ///   POST /Orders/{id}/cancel            cancel it (only while waiting for payment)
-    ///
-    /// Buyers only, and only their OWN orders: the uid comes from the login, and an order of someone else is
-    /// answered exactly like a missing one.
-    /// </summary>
+    // My orders, one order, and cancel. Someone else's order looks the same as one that doesn't exist.
     [RequireRole]
     [BlockAdmin]
     [Route("Orders")]
@@ -79,7 +71,6 @@ namespace TibiaMarche_WebApp.Controllers
             return RedirectToAction(nameof(Details), new { id });
         }
 
-        /// <summary>The order if it belongs to the signed-in buyer, otherwise null.</summary>
         private async Task<OrderRecord?> LoadOwnAsync(int id)
         {
             try

@@ -1,8 +1,5 @@
 @model TibiaMarche_WebApp.Models.Order
-@*
-    The items of one order: picture, name, server, the character it goes to, and the price in the order's currency
-    (CAD price x the exchange rate fixed at checkout). Used by Orders/Details, Orders/Index and Admin/Deliveries.
-*@
+@* Used by Orders/Details, Orders/Index and Admin/Deliveries. Prices use the rate locked at checkout. *@
 <ul class="list-group tm-cart-list">
     @foreach (var item in Model.Items)
     {

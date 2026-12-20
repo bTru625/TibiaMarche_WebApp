@@ -35,11 +35,11 @@ namespace TibiaMarche_WebApp.Controllers
         private readonly RequestRepository _requests;
         private readonly SettingsRepository _settings;
         private readonly ExchangeRateService _exchangeRates;
-        private readonly ItemCatalog _catalog;          // Add Item: the item names and their game data
-        private readonly RequestNotifier _notifier;     // Add Item: emails buyers who asked for the new item
-        private readonly ICurrentUser _user;            // Add Item / Deliveries: the admin's uid
-        private readonly OrderRepository _orderData;    // Deliveries: reads the orders
-        private readonly OrderService _orders;          // Deliveries: Mark delivered
+        private readonly ItemCatalog _catalog;
+        private readonly RequestNotifier _notifier;     // emails buyers who requested a new item
+        private readonly ICurrentUser _user;
+        private readonly OrderRepository _orderData;
+        private readonly OrderService _orders;
         private readonly MaintenanceState _maintenanceState;      // W22: is maintenance on? (also: release goes to Maintenance)
         private readonly MaintenanceService _maintenanceService;  // W22: start / stop
         private readonly ILogger<AdminController> _logger;
@@ -265,49 +265,43 @@ namespace TibiaMarche_WebApp.Controllers
             return RedirectToAction(nameof(Index), new { page });
         }
 
-        // ===================== Add Item (/Admin/ItemAdd) =====================
-        // Works like the Android Add Item screen (AdminAddItemActivity + ItemRepository.add): same fields,
-        // same messages and the same data written to items/{id}. Unlike Edit Item, gold paid can be typed
-        // here (it is fixed once the item exists).
+        // Add Item. Mirrors Android's AdminAddItemActivity (same fields, messages and data).
+        // Gold paid can only be set here, Edit Item doesn't allow changing it.
 
         private const int MaxLevel = 5000;
 
         [HttpGet]
         public async Task<IActionResult> ItemAdd()
         {
-            // A fresh form: profit 10 and vocation Any (same defaults as Android).
             return View(await BuildAddModelAsync(NewAddInput()));
         }
 
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> ItemAdd(ItemAddInput input)
         {
-            // Every field is checked here, by hand, so the messages are the same as on Android.
-            // ASP.NET's own binding errors (for example a made-up vocation name) are replaced by ours.
+            // Validated by hand so the messages match Android. Drop ASP.NET's binding errors.
             ModelState.Clear();
             List<Vocation> vocations = input.Vocations?.Distinct().ToList() ?? new List<Vocation>();
 
-            // 1. Item: only names from the catalog. The catalog's spelling is the one saved.
+            // Save the catalog's spelling of the name.
             Item? catalogItem = _catalog.FindByName(input.ItemName);
             if (catalogItem == null)
             {
                 ModelState.AddModelError("Input.ItemName", "Choose an item.");
             }
 
-            // 2. Server: only worlds from ServerList (the form sends the plain name, e.g. "Antica").
             Server? server = ServerList.Find(input.Server);
             if (server == null)
             {
                 ModelState.AddModelError("Input.Server", "Choose a server.");
             }
 
-            // 3. Level: whole number from 1 to 5000.
             if (!int.TryParse(input.Level?.Trim(), out int level) || level < 1 || level > MaxLevel)
             {
                 ModelState.AddModelError("Input.Level", "Level must be between 1 and 5000.");
             }
 
-            // 4. Vocations: at least one. Any means every vocation, so it is never saved together with others.
+            // Any already means every vocation, so never save it with others.
             if (vocations.Count == 0)
             {
                 ModelState.AddModelError("Input.Vocations", "Choose at least one vocation.");
@@ -317,20 +311,19 @@ namespace TibiaMarche_WebApp.Controllers
                 vocations = new List<Vocation> { Vocation.ANY };
             }
 
-            // 5. Image (optional): a catalog picture "items/..." or an http(s) link. Same rule as Android.
             string img = input.Img?.Trim() ?? string.Empty;
             if (img.Length > 0 && !IsValidImage(img))
             {
                 ModelState.AddModelError("Input.Img", "The image must be a catalog picture (items/…) or a link starting with http:// or https://.");
             }
 
-            // 6. Gold paid: whole number, 0 or more, and it must fit in an int (the website stores it as 32 bits).
+            // Has to fit in an int.
             if (!int.TryParse(input.GoldPaid?.Trim(), out int goldPaid) || goldPaid < 0)
             {
                 ModelState.AddModelError("Input.GoldPaid", "Gold paid must be a whole number of 0 or more.");
             }
 
-            // 7. Price: more than 0 and at most 1,000,000 CAD. A comma is accepted as the decimal point.
+            // Accept a comma as the decimal point too.
             string priceText = (input.Price ?? string.Empty).Trim().Replace(',', '.');
             if (!double.TryParse(priceText, System.Globalization.NumberStyles.Float, System.Globalization.CultureInfo.InvariantCulture, out double price)
                 || double.IsNaN(price) || !(price > 0) || price > 1_000_000)
@@ -338,7 +331,6 @@ namespace TibiaMarche_WebApp.Controllers
                 ModelState.AddModelError("Input.Price", "Price must be greater than 0.");
             }
 
-            // The admin's uid from the login (never from the form).
             string? uid = _user.Uid;
             if (string.IsNullOrEmpty(uid))
             {
@@ -351,7 +343,6 @@ namespace TibiaMarche_WebApp.Controllers
                 return View(await BuildAddModelAsync(input));
             }
 
-            // All checked: save it (the ! tells the compiler these are not null, which the checks above made sure of).
             var newItem = new NewItem(
                 catalogItem!.Name,
                 server!.Name,
@@ -377,14 +368,12 @@ namespace TibiaMarche_WebApp.Controllers
 
             if (!result.Ok || saved == null)
             {
-                // Keep what the admin typed so they can press Save again.
                 ModelState.AddModelError(string.Empty, result.Message);
                 input.Vocations = vocations;
                 return View(await BuildAddModelAsync(input));
             }
 
-            // W16: email the buyers whose request matches the new item (what Android asks for through
-            // POST /api/items/{id}/notify-requests). The item is already saved, so a failure here is only logged.
+            // W16: email buyers who requested this item. The item is saved already, so failures are just logged.
             try
             {
                 string siteUrl = $"{Request.Scheme}://{Request.Host}";
@@ -395,12 +384,11 @@ namespace TibiaMarche_WebApp.Controllers
                 _logger.LogError(ex, "Request emails for new item {Id} failed", saved.Id);
             }
 
-            // Back to an empty form, ready for the next item (Post/Redirect/Get, so a refresh does not add it twice).
-            TempData["Message"] = result.Message;   // "Item added."
+            // Redirect so a refresh doesn't add it twice.
+            TempData["Message"] = result.Message;
             return RedirectToAction(nameof(ItemAdd));
         }
 
-        /// <summary>An empty Add Item form with the defaults: vocation Any, profit 10.</summary>
         private static ItemAddInput NewAddInput()
         {
             return new ItemAddInput
@@ -410,7 +398,7 @@ namespace TibiaMarche_WebApp.Controllers
             };
         }
 
-        /// <summary>Same as Android's ItemImages.isValid: "items/..." or a link starting with http:// or https://.</summary>
+        // Same rule as Android's ItemImages.isValid.
         private static bool IsValidImage(string img)
         {
             return img.StartsWith("items/", StringComparison.Ordinal)
@@ -431,7 +419,7 @@ namespace TibiaMarche_WebApp.Controllers
             };
             if (model.DatabaseConfigured)
             {
-                // No gold rate (or the read failed) just means the price helper shows n/a.
+                // Price helper just shows n/a.
                 model.GoldRate = await SafeAsync(() => _settings.GetGoldRateAsync());
             }
             return model;
@@ -464,7 +452,6 @@ namespace TibiaMarche_WebApp.Controllers
                     {
                         ItemName = wanted[g.Key].ItemName,
                         ServerName = wanted[g.Key].ServerName,
-                        // Small picture next to the name: from the item catalog (wwwroot/data/items.json).
                         ImageUrl = _catalog.FindByName(wanted[g.Key].ItemName)?.ImageUrl ?? ItemImages.Url(null),
                         Count = g.Count(),
                         Latest = DateTimeOffset.FromUnixTimeMilliseconds(g.Max(r => r.CreatedAt))
@@ -481,9 +468,8 @@ namespace TibiaMarche_WebApp.Controllers
             return View(model);
         }
 
-        // ===================== Deliveries (orders to hand over in the game) =====================
-        // Paid orders, OLDEST first (the promise is delivery within 1 hour), each with "Mark delivered".
-        // Below: orders whose payment went wrong (refund them) and the last 20 delivered.
+        // Deliveries: paid orders oldest first (we promise delivery within 1 hour),
+        // then payment problems to refund and the last 20 delivered.
 
         [HttpGet]
         public async Task<IActionResult> Deliveries()
@@ -522,7 +508,7 @@ namespace TibiaMarche_WebApp.Controllers
             return View(model);
         }
 
-        // "Mark delivered": the order was handed over in the game. OrderService checks it is still Paid.
+        // OrderService checks the order is still Paid.
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> DeliverOrder(int id)
         {

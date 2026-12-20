@@ -1,11 +1,5 @@
 @model (string Key, string Title, List<TibiaMarche_WebApp.Models.ViewModels.StoreFilterOption> Options)
-@*
-    One group of checkboxes in the store filter panel (Views/Home/Index.cshtml), e.g. "Vocation".
-    Key is the group's name in the address bar (?voc=knight,druid); store.js reads data-filter.
-    A long list (more than 8 boxes, like Server) gets a "Find a server" box on top and scrolls:
-    typing hides the names that don't contain the text (store.js). Ticked boxes always stay visible.
-    The group is left out when no item in stock has a value for it.
-*@
+@* Key is the URL param (?voc=knight,druid). Lists over 8 get a find box. *@
 @{
     bool longList = Model.Options.Count > 8;
     string findId = $"filter-{Model.Key}-find";
@@ -24,8 +18,7 @@
             @for (int i = 0; i < Model.Options.Count; i++)
             {
                 var option = Model.Options[i];
-                string id = $"filter-{Model.Key}-{i}";   // by position, so odd characters in a name can't break the id
-                @* data-min / data-max: the level range of the box (only the Level boxes use them; 0 elsewhere). *@
+                string id = $"filter-{Model.Key}-{i}";   // index, not name, so the id is always valid
                 <div class="form-check tm-filter-check">
                     <input class="form-check-input" type="checkbox" id="@id" value="@option.Value" autocomplete="off"
                            data-min="@option.Min" data-max="@option.Max" />

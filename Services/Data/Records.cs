@@ -42,14 +42,11 @@ namespace TibiaMarche_WebApp.Services.Data
         [JsonConverter(typeof(JsonStringEnumConverter))]
         public Status Status { get; set; }
 
-        /// <summary>
-        /// Checkout: the buyer (uid) who reserved this item. Set when the item goes Available -> In_Cart for an
-        /// order, removed again when the order is cancelled. Not written at all when empty.
-        /// </summary>
+        // uid of the buyer who reserved it at checkout. Cleared if the order is cancelled.
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? ReservedBy { get; set; }
 
-        /// <summary>Checkout: the order (orders/{id}) this item is reserved for or sold in. Not written when empty.</summary>
+        // Order it's reserved for or sold in.
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public int? OrderId { get; set; }
 
@@ -121,10 +118,7 @@ namespace TibiaMarche_WebApp.Services.Data
         public Dictionary<string, JsonElement>? Extra { get; set; }
     }
 
-    /// <summary>
-    /// What the Add Item page sends to <see cref="ItemRepository.AddAsync"/> (same as Android's ItemRepository.NewItem).
-    /// Already checked by the page: the repository only saves it.
-    /// </summary>
+    // Input for ItemRepository.AddAsync, already validated by the controller.
     public record NewItem(
         string Name,
         string Server,
@@ -136,10 +130,7 @@ namespace TibiaMarche_WebApp.Services.Data
         List<Vocation> Vocations,
         string SellerUid);
 
-    /// <summary>
-    /// One order as stored at orders/{orderId} (the Android app reads the same node, so keep these names).
-    /// Times are Unix milliseconds (UTC), like the rest of the database. Empty optional fields are not written.
-    /// </summary>
+    // orders/{orderId}. Android reads this too, so don't rename fields. Times are Unix ms (UTC).
     public class OrderRecord
     {
         public int OrderId { get; set; }
@@ -150,14 +141,14 @@ namespace TibiaMarche_WebApp.Services.Data
         public OrderStatus Status { get; set; } = OrderStatus.PendingPayment;
 
         public long CreatedAt { get; set; }
-        /// <summary>Pay before this time, otherwise the order is cancelled (OrderExpiryService).</summary>
+        // OrderExpiryService cancels it after this.
         public long ExpiresAt { get; set; }
 
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public long? PaidAt { get; set; }
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public long? DeliveredAt { get; set; }
-        /// <summary>The admin's uid.</summary>
+        // admin uid
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? DeliveredBy { get; set; }
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
@@ -172,18 +163,18 @@ namespace TibiaMarche_WebApp.Services.Data
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? PaymentIntentId { get; set; }
 
-        /// <summary>The buyer's currency code, e.g. "USD".</summary>
+        // e.g. "USD"
         public string Currency { get; set; } = "CAD";
-        /// <summary>1 CAD = exchangeRate units of currency, fixed at checkout.</summary>
+        // 1 CAD = ExchangeRate currency, locked at checkout
         public double ExchangeRate { get; set; } = 1.0;
         public double TotalCad { get; set; }
-        /// <summary>What the buyer pays, in currency, 2 decimals.</summary>
+        // in Currency
         public double Total { get; set; }
 
-        /// <summary>Server name -> character name, e.g. { "Antica": "Bubble" }.</summary>
+        // server -> character, e.g. { "Antica": "Bubble" }
         public Dictionary<string, string> Characters { get; set; } = new();
 
-        /// <summary>Item key (items/{key}) -> a copy of the item at checkout.</summary>
+        // item key -> copy of the item at checkout
         [JsonConverter(typeof(FirebaseMapConverter<OrderItemRecord>))]
         public Dictionary<string, OrderItemRecord> Items { get; set; } = new();
 
@@ -191,7 +182,6 @@ namespace TibiaMarche_WebApp.Services.Data
         public Dictionary<string, JsonElement>? Extra { get; set; }
     }
 
-    /// <summary>orders/{id}/items/{itemKey}.</summary>
     public class OrderItemRecord
     {
         public string Name { get; set; } = string.Empty;
@@ -199,16 +189,13 @@ namespace TibiaMarche_WebApp.Services.Data
         public string Server { get; set; } = string.Empty;
         public double Price { get; set; }   // CAD
 
-        /// <summary>The character it was delivered to (set by Mark delivered).</summary>
+        // set by Mark delivered
         [JsonIgnore(Condition = JsonIgnoreCondition.WhenWritingNull)]
         public string? DeliverTo { get; set; }
     }
 
-    /// <summary>
-    /// Reads a Firebase "map" keyed by numbers. Firebase sends {"3": {...}, "7": {...}} as an object, but when the
-    /// keys are small numbers in a row ({"1": ..., "2": ...}) it sends an ARRAY instead ([null, {...}, {...}]).
-    /// Both become a Dictionary keyed by the number as text. Written back as a normal object.
-    /// </summary>
+    // Firebase turns maps with small sequential number keys into arrays ([null, {...}, {...}]),
+    // so accept both shapes and always give back a Dictionary.
     public class FirebaseMapConverter<T> : JsonConverter<Dictionary<string, T>>
     {
         public override Dictionary<string, T> Read(ref Utf8JsonReader reader, Type typeToConvert, JsonSerializerOptions options)

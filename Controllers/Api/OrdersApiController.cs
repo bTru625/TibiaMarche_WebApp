@@ -6,17 +6,11 @@ using TibiaMarche_WebApp.Services.Data;
 
 namespace TibiaMarche_WebApp.Controllers.Api
 {
-    /// <summary>
-    /// Orders API for the Android app. It sends the user's Firebase ID token ("Authorization: Bearer ...") like
-    /// ItemsApiController; the website's login cookie works too. Without a login: 401; wrong role: 403.
-    ///
-    ///   POST /api/orders/checkout              buyers   body { "itemKeys": [3, 7], "characters": { "Antica": "Bubble" }, "currency": "USD" }
-    ///   POST /api/orders/{id}/cancel           the buyer who owns the order
-    ///   POST /api/orders/{id}/deliver          admins
-    ///
-    /// SECURITY: the uid and email always come from the token (ICurrentUser), never from the body.
-    /// Errors come back as { "error": "...", "unavailableItems": [...], "characterErrors": { server: message } }.
-    /// </summary>
+    // Orders API for Android (Firebase token, the cookie works too).
+    //   POST /api/orders/checkout       { "itemKeys": [3, 7], "characters": { "Antica": "Bubble" }, "currency": "USD" }
+    //   POST /api/orders/{id}/cancel
+    //   POST /api/orders/{id}/deliver   admin
+    // uid/email come from the token, not the body. Errors: { "error", "unavailableItems", "characterErrors" }.
     [ApiController]
     [Route("api/orders")]
     [Authorize]
@@ -35,7 +29,7 @@ namespace TibiaMarche_WebApp.Controllers.Api
             _logger = logger;
         }
 
-        /// <summary>The JSON body of POST /api/orders/checkout. Prices are NOT part of it: the server reads them.</summary>
+        // No prices in here on purpose, we read them from the database.
         public class CheckoutRequest
         {
             public List<int> ItemKeys { get; set; } = new();
@@ -79,7 +73,7 @@ namespace TibiaMarche_WebApp.Controllers.Api
         [Authorize(Roles = Roles.Buyer)]
         public async Task<IActionResult> Cancel(int id, CancellationToken ct)
         {
-            // CancelAsync itself checks that this buyer owns the order.
+            // CancelAsync checks the owner.
             return await RunAsync(() => _orders.CancelAsync(id, _user.Uid!, "Cancelled by the buyer", ct), id, ct);
         }
 
@@ -90,7 +84,6 @@ namespace TibiaMarche_WebApp.Controllers.Api
             return await RunAsync(() => _orders.MarkDeliveredAsync(id, _user.Uid!, ct), id, ct);
         }
 
-        /// <summary>Runs an order change and answers 200 with the order, or 400/404 with the message.</summary>
         private async Task<IActionResult> RunAsync(Func<Task<RepoResult>> change, int id, CancellationToken ct)
         {
             if (string.IsNullOrEmpty(_user.Uid))

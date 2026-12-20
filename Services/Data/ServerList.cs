@@ -2,15 +2,8 @@ using TibiaMarche_WebApp.Models;
 
 namespace TibiaMarche_WebApp.Services.Data
 {
-    /// <summary>
-    /// Every Tibia server (world) and its PvP type, for dropdowns and checks.
-    /// Source: the official world list on tibia.com (https://www.tibia.com/community/?subtopic=worlds),
-    /// read through the TibiaData API on 2026-12-17: 90 worlds.
-    ///
-    /// The Android app has the SAME list in Services/ServerList.java: keep the two in step, so an item
-    /// or request saved in one app matches the other. When CipSoft opens, closes or merges a world,
-    /// update both files.
-    /// </summary>
+    // All 90 Tibia worlds and their PvP type (from tibia.com's world list, 2026-12-17).
+    // Android has the same list in ServerList.java, if a world opens/closes/merges update both.
     public static class ServerList
     {
         public static IReadOnlyList<Server> All { get; } = new List<Server>
@@ -112,16 +105,12 @@ namespace TibiaMarche_WebApp.Services.Data
             return All.Any(s => string.Equals(s.Name, name, StringComparison.Ordinal));
         }
 
-        /// <summary>The server with this name (case ignored), or null when it is not on the list.</summary>
         public static Server? Find(string? name)
         {
             return All.FirstOrDefault(s => string.Equals(s.Name, name?.Trim(), StringComparison.OrdinalIgnoreCase));
         }
 
-        /// <summary>
-        /// How a server is shown to buyers: "Nociva (Open PvP)".
-        /// A name that is not on the list (an old item, a merged world) is shown as it is.
-        /// </summary>
+        // "Nociva (Open PvP)". Names not on the list (old or merged worlds) are shown as they are.
         public static string DisplayName(string? name)
         {
             Server? server = Find(name);

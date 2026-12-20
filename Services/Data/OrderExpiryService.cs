@@ -2,13 +2,8 @@ using TibiaMarche_WebApp.Services.Firebase;
 
 namespace TibiaMarche_WebApp.Services.Data
 {
-    /// <summary>
-    /// Background job (same style as ExchangeRateRefreshService): every minute, cancels the orders that were not
-    /// paid within OrderService.PaymentTime (15 minutes), so their items go back to the store.
-    ///
-    /// Errors are logged and never escape, so the website keeps running. Like the exchange rates, this only runs
-    /// while the web app is running; an order that expired while it was off is cancelled at the next start.
-    /// </summary>
+    // Runs every minute and cancels orders that weren't paid in time, so the items go back to the store.
+    // Same pattern as ExchangeRateRefreshService.
     public class OrderExpiryService : BackgroundService
     {
         private static readonly TimeSpan Interval = TimeSpan.FromMinutes(1);
@@ -45,17 +40,17 @@ namespace TibiaMarche_WebApp.Services.Data
                 }
                 catch (OperationCanceledException) when (stoppingToken.IsCancellationRequested)
                 {
-                    return;   // the app is shutting down
+                    return;
                 }
                 catch (Exception ex)
                 {
+                    // Log and keep going, we don't want this to take the site down.
                     _logger.LogError(ex, "Checking for expired orders failed. Trying again in a minute.");
                 }
             }
             while (await WaitAsync(timer, stoppingToken));
         }
 
-        /// <summary>Waits for the next tick; false when the app is shutting down.</summary>
         private static async Task<bool> WaitAsync(PeriodicTimer timer, CancellationToken stoppingToken)
         {
             try

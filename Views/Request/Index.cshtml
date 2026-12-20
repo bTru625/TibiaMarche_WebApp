@@ -51,8 +51,7 @@
     <form method="post" asp-controller="Request" asp-action="Index" id="request-form" novalidate>
         <div class="mb-3">
             <label asp-for="Input.ItemName" class="form-label">Item</label>
-            @* A box with a short scrolling list under it (like the Server box): typing filters the names.
-               It replaces a <datalist>, whose list was as tall as the whole window. *@
+            @* Not a <datalist>, those open as tall as the window *@
             <div class="tm-suggest">
                 <input asp-for="Input.ItemName" class="form-select" id="item-input" maxlength="80"
                        autocomplete="off" placeholder="Start typing an item name"
@@ -95,8 +94,6 @@
     </form>
 </div>
 
-@* Every catalog item for the suggestion list: [{ "name": "Axe", "img": "/images/items/axe.gif" }, ...]
-   (Serialize escapes < and >, so a name can't close this tag.) *@
 <script type="application/json" id="known-items-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(
     Model.KnownItems.Select(k => new { name = k.Name, img = k.Img })))</script>
 

@@ -44,29 +44,21 @@ namespace TibiaMarche_WebApp.Models.ViewModels
         public string LockReason { get; set; } = string.Empty;
     }
 
-    /// <summary>
-    /// What the Add Item form posts (/Admin/ItemAdd). The numbers come in as text and are checked in
-    /// AdminController.ItemAdd, so each mistake gets the same message as the Android Add Item screen
-    /// (instead of ASP.NET's default "The value 'abc' is not valid").
-    /// </summary>
+    // Numbers come in as strings so AdminController.ItemAdd can show the same errors as Android.
     public class ItemAddInput
     {
         public string? ItemName { get; set; }
         public string? Server { get; set; }
         public string? Level { get; set; }
 
-        /// <summary>
-        /// The ticked vocation boxes. Empty here on purpose: when no box is ticked the browser sends nothing,
-        /// and the list must then stay empty so "Choose at least one vocation." is shown. The GET action
-        /// ticks Any on a new form.
-        /// </summary>
+        // Left empty on purpose so "Choose at least one vocation." shows when nothing is ticked.
         public List<Vocation> Vocations { get; set; } = new();
 
         public string? Img { get; set; }
         public string? Description { get; set; }
         public string? GoldPaid { get; set; }
 
-        /// <summary>Only for the price helper (not saved). A new form starts at 10.</summary>
+        // Price helper only, not saved.
         public string? Profit { get; set; }
 
         public string? Price { get; set; }
@@ -76,12 +68,11 @@ namespace TibiaMarche_WebApp.Models.ViewModels
     {
         public ItemAddInput Input { get; set; } = new();
 
-        /// <summary>CAD per 1,000,000 gold (settings/goldRate), or null when it is not set.</summary>
+        // CAD per 1M gold, null if not set
         public double? GoldRate { get; set; }
 
         public bool DatabaseConfigured { get; set; }
 
-        /// <summary>Every catalog item, for the Item box and to fill in the other fields when one is picked.</summary>
         public IReadOnlyList<Item> Catalog { get; set; } = new List<Item>();
     }
 
@@ -99,7 +90,6 @@ namespace TibiaMarche_WebApp.Models.ViewModels
     {
         public string ItemName { get; set; } = string.Empty;
         public string ServerName { get; set; } = string.Empty;
-        /// <summary>The item's picture from the catalog (ItemImages.Url), or the placeholder when the name isn't in it.</summary>
         public string ImageUrl { get; set; } = string.Empty;
         public int Count { get; set; }
         public DateTimeOffset Latest { get; set; }

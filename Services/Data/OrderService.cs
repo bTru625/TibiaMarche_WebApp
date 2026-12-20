@@ -10,33 +10,20 @@ using TibiaMarche_WebApp.Services.TibiaData;
 
 namespace TibiaMarche_WebApp.Services.Data
 {
-    /// <summary>
-    /// Everything about orders except the real payment: checkout, cancel, "payment confirmed", delivery and
-    /// expiry. Used by the website pages, the Android API (OrdersApiController) and OrderExpiryService.
-    ///
-    /// The life of an order and its items:
-    ///   Checkout       order PendingPayment (15 minutes to pay)   items Available -> In_Cart (reservedBy, orderId)
-    ///   Cancel/expire  order Cancelled                            items In_Cart -> Available (reservedBy, orderId removed)
-    ///   MarkPaid       order Paid                                 items In_Cart -> Sold, removed from the buyer's cart
-    ///   MarkDelivered  order Delivered                            items Sold -> Delivered (deliverTo = the character)
-    ///
-    /// SECURITY: the callers pass the uid of the signed-in user (cookie or Firebase token), never one from a form.
-    /// Prices always come from items/ in the database, never from the client.
-    ///
-    /// Every change to an item or an order is a conditional write (ItemRepository.UpdateAsync /
-    /// OrderRepository.UpdateAsync), so two people can never change the same thing at the same moment.
-    ///
-    /// STRIPE: Brett's payment code only has to call <see cref="MarkPaidAsync"/> when Stripe confirms a payment.
-    /// See docs/STRIPE_HANDOFF.md.
-    /// </summary>
+    // Order logic for the website, the Android API and OrderExpiryService.
+    //   Checkout:       order PendingPayment, items Available -> In_Cart (reservedBy, orderId)
+    //   Cancel/expire:  order Cancelled, items back to Available
+    //   MarkPaid:       order Paid, items -> Sold and out of the buyer's cart
+    //   MarkDelivered:  order Delivered, items -> Delivered with deliverTo
+    // The uid always comes from the logged-in user and prices always come from the database, never the client.
+    // All writes go through UpdateAsync (ETag), so two requests can't change the same thing at once.
     public class OrderService
     {
-        /// <summary>How long the buyer has to pay before the order is cancelled and the items go back to the store.</summary>
         public static readonly TimeSpan PaymentTime = TimeSpan.FromMinutes(15);
 
         public const string ExpiredReason = "Payment time ran out";
 
-        // Tibia character names: 2 to 29 characters, letters, spaces, apostrophes and hyphens, starting with a letter.
+        // Tibia names: 2-29 chars, letters, spaces, ' and -, starting with a letter.
         private static readonly Regex CharacterNameRule = new(@"^[A-Za-z][A-Za-z '\-]{1,28}$");
 
         private readonly OrderRepository _orders;
@@ -68,13 +55,8 @@ namespace TibiaMarche_WebApp.Services.Data
             _logger = logger;
         }
 
-        // ===================== Checkout =====================
-
-        /// <summary>
-        /// Turns the buyer's chosen items into an order waiting for payment, and reserves the items.
-        /// Nothing is reserved when anything is wrong; the result says what (and the HTTP-like Kind).
-        /// </summary>
-        /// <param name="characters">Server name -> character name. Exactly one per server in the order.</param>
+        // characters = server -> character name, one per server in the order.
+        // If anything fails nothing stays reserved.
         public async Task<CheckoutResult> CheckoutAsync(string buyerUid, string buyerEmail, IEnumerable<int> itemKeys,
             IDictionary<string, string>? characters, Currency currency, CancellationToken ct = default)
         {
@@ -84,7 +66,7 @@ namespace TibiaMarche_WebApp.Services.Data
                 return CheckoutResult.Fail(CheckoutProblem.BadRequest, "Your cart is empty.");
             }
 
-            // 1. Every item must exist and be Available. The others are taken out of the buyer's cart.
+            // Every item has to still be Available, the rest get removed from the cart.
             Dictionary<int, ItemRecord> all = (await _items.GetAllAsync(ct)).ToDictionary(i => i.Id);
             var chosen = new List<ItemRecord>();
             var unavailable = new List<string>();
@@ -105,7 +87,6 @@ namespace TibiaMarche_WebApp.Services.Data
                 return CheckoutResult.Unavailable(unavailable);
             }
 
-            // 2. One valid character name per server in the order.
             var characterErrors = new Dictionary<string, string>();
             var orderCharacters = new Dictionary<string, string>();
             foreach (string server in chosen.Select(i => i.Server).Distinct(StringComparer.OrdinalIgnoreCase))
@@ -125,7 +106,7 @@ namespace TibiaMarche_WebApp.Services.Data
                 }
             }
 
-            // 3. Ask TibiaData whether each character exists and lives on that server.
+            // Check the character exists and is on the right world.
             foreach (KeyValuePair<string, string> pair in orderCharacters.ToList())
             {
                 string server = pair.Key;
@@ -142,7 +123,7 @@ namespace TibiaMarche_WebApp.Services.Data
                     }
                     else
                     {
-                        orderCharacters[server] = check.Name!;   // Tibia's own spelling of the name
+                        orderCharacters[server] = check.Name!;   // use Tibia's spelling
                     }
                 }
                 else
@@ -155,7 +136,6 @@ namespace TibiaMarche_WebApp.Services.Data
                 return CheckoutResult.Characters(characterErrors);
             }
 
-            // 4. Totals, worked out here from the database prices (never from the client).
             if (currency != Currency.CAD && (!_rates.IsReady || !currency.HasRate()))
             {
                 return CheckoutResult.Fail(CheckoutProblem.BadRequest, $"Prices in {currency} are not available right now. Choose CAD in your account or try again later.");
@@ -164,7 +144,7 @@ namespace TibiaMarche_WebApp.Services.Data
             double rate = _rates.GetRate(Currency.CAD, currency);
             double total = Math.Round(totalCad * rate, 2);
 
-            // 5. Save the order first (PendingPayment), so every reserved item always points at an existing order.
+            // Create the order first so a reserved item never points to an order that doesn't exist.
             long now = NowMs();
             var order = new OrderRecord
             {
@@ -187,7 +167,7 @@ namespace TibiaMarche_WebApp.Services.Data
                 return CheckoutResult.Fail(CheckoutProblem.Conflict, "Could not create the order. Please try again.");
             }
 
-            // 6. Reserve each item: Available -> In_Cart, only if it is still Available at the same price.
+            // Reserve the items, only if they're still Available at the same price.
             var reserved = new List<int>();
             foreach (ItemRecord item in chosen)
             {
@@ -213,7 +193,7 @@ namespace TibiaMarche_WebApp.Services.Data
 
                 if (!result.Ok)
                 {
-                    // Undo: release what was reserved, then remove the order (nobody else knows about it yet).
+                    // Roll back: release what we reserved and delete the order.
                     foreach (int id in reserved)
                     {
                         await ReleaseItemAsync(id, order.OrderId, ct);
@@ -235,11 +215,6 @@ namespace TibiaMarche_WebApp.Services.Data
             return CheckoutResult.Success(order);
         }
 
-        // ===================== Cancel =====================
-
-        /// <summary>
-        /// Cancels the buyer's own order while it is waiting for payment. Its items go back to Available.
-        /// </summary>
         public async Task<RepoResult> CancelAsync(int orderId, string buyerUid, string reason, CancellationToken ct = default)
         {
             OrderRecord? cancelled = null;
@@ -247,7 +222,7 @@ namespace TibiaMarche_WebApp.Services.Data
             {
                 if (order.BuyerId != buyerUid)
                 {
-                    return "That order was not found.";   // not theirs: same answer as a missing order
+                    return "That order was not found.";   // don't tell them it exists
                 }
                 if (order.Status != OrderStatus.PendingPayment)
                 {
@@ -260,7 +235,7 @@ namespace TibiaMarche_WebApp.Services.Data
                 return null;
             }, "Order cancelled.", ct);
 
-            // The order is Cancelled now, so a late payment can no longer turn it into Paid: release the items.
+            // Already Cancelled, so a late payment can't mark it Paid anymore.
             if (result.Ok && cancelled != null)
             {
                 foreach (string key in cancelled.Items.Keys)
@@ -277,17 +252,8 @@ namespace TibiaMarche_WebApp.Services.Data
             return result;
         }
 
-        // ===================== Payment confirmed (Stripe) =====================
-
-        /// <summary>
-        /// STRIPE: BRETT CALLS THIS WHEN STRIPE CONFIRMS A PAYMENT (ideally from the Stripe webhook), with the
-        /// PaymentIntent id.
-        ///
-        /// - Only for a PendingPayment order. Calling it twice with the same paymentId is harmless.
-        /// - In time and every item still reserved for this order: items -> Sold, order -> Paid, the items leave
-        ///   the buyer's cart and every admin gets a "New sale" email.
-        /// - Too late, or an item is no longer reserved: order -> PaymentProblem (the admin must refund), logged.
-        /// </summary>
+        // Called from the Stripe webhook with the PaymentIntent id. Safe to call twice with the same id.
+        // If it's too late or an item isn't reserved anymore, the order becomes PaymentProblem (refund).
         public async Task<RepoResult> MarkPaidAsync(int orderId, string paymentId, CancellationToken ct = default)
         {
             OrderRecord? order = await _orders.GetAsync(orderId, ct);
@@ -300,26 +266,24 @@ namespace TibiaMarche_WebApp.Services.Data
                 return new RepoResult(true, "This payment was already recorded.");
             }
 
-            // Money arrived for an order that was already cancelled (by the buyer or by the expiry job): refund.
+            // Paid after it was cancelled, needs a refund.
             if (order.Status == OrderStatus.Cancelled)
             {
                 return await PaymentProblemAsync(order, paymentId, "the payment arrived for a cancelled order", ct);
             }
-            // Paid with another payment, Delivered or already PaymentProblem: leave the order alone, but log it.
             if (order.Status != OrderStatus.PendingPayment)
             {
                 _logger.LogError("PAYMENT PROBLEM: payment {PaymentId} arrived for order {OrderId}, which is already {Status}. The admin must refund it.",
                     paymentId, orderId, order.Status);
                 return new RepoResult(false, $"This order is {order.Status.DisplayName().ToLowerInvariant()}, so it cannot be paid.");
             }
-            // Too late: the 15 minutes ran out (even if the expiry job has not cancelled it yet).
+            // Time ran out, even if the expiry job hasn't cancelled it yet.
             long now = NowMs();
             if (now > order.ExpiresAt)
             {
                 return await PaymentProblemAsync(order, paymentId, "the payment arrived after the payment time ran out", ct);
             }
 
-            // Every item must still be In_Cart for THIS order.
             foreach (string key in order.Items.Keys)
             {
                 ItemRecord? item = int.TryParse(key, out int itemId) ? await _items.GetAsync(itemId, ct) : null;
@@ -329,7 +293,7 @@ namespace TibiaMarche_WebApp.Services.Data
                 }
             }
 
-            // Lock the order as Paid first: from now on Cancel and the expiry job leave it alone.
+            // Mark it Paid first so cancel / expiry can't touch it anymore.
             RepoResult paid = await _orders.UpdateAsync(orderId, current =>
             {
                 if (current.Status != OrderStatus.PendingPayment)
@@ -344,14 +308,13 @@ namespace TibiaMarche_WebApp.Services.Data
 
             if (!paid.Ok)
             {
-                // It was cancelled (or expired) in the same instant: the money must go back.
+                // Got cancelled at the same moment, refund.
                 OrderRecord? latest = await _orders.GetAsync(orderId, ct);
                 return latest == null
                     ? new RepoResult(false, "That order was not found.")
                     : await PaymentProblemAsync(latest, paymentId, "the order was cancelled while the payment was being confirmed", ct);
             }
 
-            // Items In_Cart -> Sold (they stay linked to the order through orderId).
             foreach (string key in order.Items.Keys)
             {
                 if (!int.TryParse(key, out int itemId))
@@ -379,14 +342,14 @@ namespace TibiaMarche_WebApp.Services.Data
             return new RepoResult(true, "Payment received. Your items will be delivered soon.");
         }
 
-        /// <summary>Order -> PaymentProblem (money taken but the sale cannot happen) and release what it still holds.</summary>
+        // We have the money but can't complete the sale: flag for refund and release the items.
         private async Task<RepoResult> PaymentProblemAsync(OrderRecord order, string paymentId, string why, CancellationToken ct)
         {
             await _orders.UpdateAsync(order.OrderId, current =>
             {
                 if (current.Status != OrderStatus.PendingPayment && current.Status != OrderStatus.Cancelled)
                 {
-                    return "not waiting for payment";   // already Paid / Delivered / PaymentProblem: leave it
+                    return "not waiting for payment";
                 }
                 current.Status = OrderStatus.PaymentProblem;
                 current.PaidAt = NowMs();
@@ -406,9 +369,6 @@ namespace TibiaMarche_WebApp.Services.Data
             return new RepoResult(false, "The payment arrived but the order could not be completed. The admin will refund it.");
         }
 
-        // ===================== Delivery =====================
-
-        /// <summary>Admin: a Paid order was handed over in the game. Order -> Delivered, each item -> Delivered.</summary>
         public async Task<RepoResult> MarkDeliveredAsync(int orderId, string adminUid, CancellationToken ct = default)
         {
             OrderRecord? delivered = null;
@@ -456,13 +416,7 @@ namespace TibiaMarche_WebApp.Services.Data
             return result;
         }
 
-        // ===================== Expiry (OrderExpiryService, every minute) =====================
-
-        /// <summary>
-        /// Cancels every PendingPayment order whose time ran out. Also tidies up: an item still In_Cart for an order
-        /// that is cancelled or gone (for example the server stopped half-way through a cancel) goes back to Available.
-        /// Returns how many orders were cancelled.
-        /// </summary>
+        // Also frees items still In_Cart for an order that's cancelled or gone (e.g. the site stopped mid-cancel).
         public async Task<int> ExpireOldOrdersAsync(CancellationToken ct = default)
         {
             List<OrderRecord> orders = await _orders.GetAllAsync(ct);
@@ -478,7 +432,7 @@ namespace TibiaMarche_WebApp.Services.Data
                 }
             }
 
-            // Tidy-up of stuck reservations.
+            // Stuck reservations.
             Dictionary<int, OrderRecord> byId = orders.ToDictionary(o => o.OrderId);
             foreach (ItemRecord item in await _items.GetAllAsync(ct))
             {
@@ -496,25 +450,21 @@ namespace TibiaMarche_WebApp.Services.Data
             return expired;
         }
 
-        // ===================== Helpers =====================
-
-        /// <summary>In_Cart for this order -> Available, without reservedBy / orderId. Does nothing otherwise.</summary>
         private async Task ReleaseItemAsync(int itemId, int orderId, CancellationToken ct)
         {
             await _items.UpdateAsync(itemId, item =>
             {
                 if (item.Status != Status.In_Cart || item.OrderId != orderId)
                 {
-                    return "not reserved for this order";   // nothing to do
+                    return "not reserved for this order";
                 }
                 item.Status = Status.Available;
-                item.ReservedBy = null;   // null = not written, so the fields disappear from the item
+                item.ReservedBy = null;   // null isn't written, so the field is removed
                 item.OrderId = null;
                 return null;
             }, "Released.", ct);
         }
 
-        /// <summary>Deletes users/{uid}/cart/{itemId}. Never throws (the cart is only a convenience).</summary>
         private async Task RemoveFromCartAsync(string uid, int itemId, CancellationToken ct)
         {
             try
@@ -527,7 +477,7 @@ namespace TibiaMarche_WebApp.Services.Data
             }
         }
 
-        /// <summary>Emails every admin (users with role ADMIN) about a new sale. Best effort: failures are only logged.</summary>
+        // Best effort, a failed email shouldn't break the sale.
         private async Task EmailAdminsAsync(OrderRecord order, CancellationToken ct)
         {
             if (!_email.IsConfigured)
@@ -559,7 +509,6 @@ namespace TibiaMarche_WebApp.Services.Data
             }
         }
 
-        /// <summary>The email of every users/{uid} whose role is ADMIN.</summary>
         private async Task<List<string>> GetAdminEmailsAsync(CancellationToken ct)
         {
             JsonElement users = await _db.GetAsync<JsonElement>("users", ct);
@@ -597,7 +546,6 @@ namespace TibiaMarche_WebApp.Services.Data
             return body.ToString();
         }
 
-        /// <summary>The value for a server name in a server -> name map, ignoring upper/lower case ("" when missing).</summary>
         private static string FindByServer(IDictionary<string, string>? map, string server)
         {
             if (map == null)
@@ -614,7 +562,7 @@ namespace TibiaMarche_WebApp.Services.Data
             return string.Empty;
         }
 
-        /// <summary>Trims and turns double spaces into one ("  Sir   Bubble " -> "Sir Bubble").</summary>
+        // "  Sir   Bubble " -> "Sir Bubble"
         private static string CleanName(string? name)
         {
             return Regex.Replace(name ?? string.Empty, @"\s+", " ").Trim();
@@ -623,28 +571,21 @@ namespace TibiaMarche_WebApp.Services.Data
         private static long NowMs() => DateTimeOffset.UtcNow.ToUnixTimeMilliseconds();
     }
 
-    /// <summary>What went wrong at checkout, so the API can pick 400 or 409.</summary>
     public enum CheckoutProblem
     {
         None,
-        BadRequest,     // 400: wrong input (empty cart, character names, currency)
-        Conflict        // 409: the store changed (an item was taken, a price changed)
+        BadRequest,     // 400: bad input
+        Conflict        // 409: an item was taken or the price changed
     }
 
-    /// <summary>The answer of <see cref="OrderService.CheckoutAsync"/>.</summary>
     public class CheckoutResult
     {
         public bool Ok => Order != null;
         public OrderRecord? Order { get; private set; }
         public CheckoutProblem Problem { get; private set; }
 
-        /// <summary>A message for the whole page.</summary>
         public string? Error { get; private set; }
-
-        /// <summary>Names of items that are no longer available (they were removed from the cart).</summary>
         public List<string> UnavailableItems { get; private set; } = new();
-
-        /// <summary>Server name -> problem with the character name for that server.</summary>
         public Dictionary<string, string> CharacterErrors { get; private set; } = new();
 
         public static CheckoutResult Success(OrderRecord order) => new() { Order = order };

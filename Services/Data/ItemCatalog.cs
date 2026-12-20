@@ -3,17 +3,9 @@ using TibiaMarche_WebApp.Models;
 
 namespace TibiaMarche_WebApp.Services.Data
 {
-    /// <summary>
-    /// The catalog of every item the store knows about, read from wwwroot/data/items.json.
-    ///
-    /// Not to be confused with ItemRepository: that one holds the items actually for sale in Firebase
-    /// (with price, server, status...). The catalog only has the fixed game data of each item:
-    /// name, description, picture, level and vocations. For now it only lists weapons; other equipment
-    /// will be added to the same file later.
-    ///
-    /// Registered as a singleton in Program.cs, so the file is read once when the website starts and
-    /// the list stays in memory.
-    /// </summary>
+    // Game data for every item we know (wwwroot/data/items.json): name, description, picture, level, vocations.
+    // Not the same as ItemRepository, which is what's actually for sale in Firebase.
+    // Singleton, so the file is only read once at startup. Only weapons for now.
     public class ItemCatalog
     {
         private readonly List<Item> _items;
@@ -25,8 +17,7 @@ namespace TibiaMarche_WebApp.Services.Data
 
             _items = new List<Item>();
 
-            // items.json is an array of objects like:
-            //   { "name": "Abyss Hammer", "description": "...", "vocations": ["knight"], "level": 60, "img": "items/abyss_hammer.gif" }
+            // Each entry: { "name", "description", "vocations": ["knight"], "level", "img": "items/abyss_hammer.gif" }
             using JsonDocument document = JsonDocument.Parse(json);
             foreach (JsonElement entry in document.RootElement.EnumerateArray())
             {
@@ -47,16 +38,9 @@ namespace TibiaMarche_WebApp.Services.Data
             _items = _items.OrderBy(i => i.Name, StringComparer.OrdinalIgnoreCase).ToList();
         }
 
-        /// <summary>All catalog items, sorted by name.</summary>
         public IReadOnlyList<Item> GetAll() => _items;
 
-        /// <summary>
-        /// Catalog items that match the filters. Pass null to skip the vocation or search filter,
-        /// and 0 to skip the level filter.
-        /// </summary>
-        /// <param name="vocation">Only items this vocation can use (items for ANY always match).</param>
-        /// <param name="maxLevel">Only items that need this level or lower.</param>
-        /// <param name="search">Only items whose name contains this text (case ignored).</param>
+        // null vocation / search or maxLevel 0 means "don't filter on that".
         public List<Item> Filter(Vocation? vocation, int maxLevel, string? search)
         {
             IEnumerable<Item> result = _items;
@@ -76,11 +60,7 @@ namespace TibiaMarche_WebApp.Services.Data
             return result.ToList();
         }
 
-        /// <summary>
-        /// The catalog item with this name, or null when it is not in the catalog.
-        /// Names are compared ignoring case and extra spaces (same rule as RequestRepository.Normalise),
-        /// so "  abyss  hammer" finds "Abyss Hammer".
-        /// </summary>
+        // Ignores case and extra spaces, same as requests do ("  abyss  hammer" finds "Abyss Hammer").
         public Item? FindByName(string? name)
         {
             string wanted = RequestRepository.Normalise(name);

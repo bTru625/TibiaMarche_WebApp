@@ -6,15 +6,7 @@ using TibiaMarche_WebApp.Services.Data;
 
 namespace TibiaMarche_WebApp.Controllers
 {
-    /// <summary>
-    /// The buyer's cart (/Cart), shared with the Android app through users/{uid}/cart/{itemId} = true.
-    ///
-    /// Buyers only: [RequireRole] sends visitors to Login (and back here), [BlockAdmin] sends the admin to
-    /// the admin pages. The uid always comes from the signed-in user inside CartService, never from the
-    /// form or the URL; the forms only send the item id.
-    ///
-    /// The Checkout button opens /Checkout (CheckoutController).
-    /// </summary>
+    // Cart page, same cart as Android (users/{uid}/cart). Buyers only, the forms just send the item id.
     [RequireRole]
     [BlockAdmin]
     public class CartController : Controller
@@ -43,8 +35,7 @@ namespace TibiaMarche_WebApp.Controllers
                 return View(model);
             }
 
-            // Reading the cart also removes items that are gone or no longer Available
-            // (the layout shows a message for each one).
+            // This also removes sold/deleted items, the layout shows a message for each.
             CartContents cart = await _cart.GetCartAsync();
             Currency currency = await _prices.GetCurrencyAsync();
 
@@ -61,13 +52,12 @@ namespace TibiaMarche_WebApp.Controllers
                     InCart = true
                 })
                 .ToList();
-            // Add up in CAD (how prices are stored), then convert once.
+            // Sum in CAD and convert once.
             model.Total = _prices.Format(cart.Items.Sum(i => i.Price), currency);
             return View(model);
         }
 
-        // "Add to cart" on the store page. Saves users/{uid}/cart/{id} = true.
-        // The item's status is NOT changed (it stays Available), same as Android.
+        // Item stays Available, same as Android.
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Add(int id)
         {
@@ -86,7 +76,7 @@ namespace TibiaMarche_WebApp.Controllers
                 {
                     await _cart.AddAsync(id);
                     TempData["Message"] = $"{item.Name} added to your cart";
-                    // The store plays a random spell effect over this item's card (wwwroot/js/effects.js).
+                    // Tells the store page to play an effect on this card (effects.js).
                     TempData["CartEffect"] = "add";
                     TempData["CartEffectItem"] = id;
                 }
@@ -99,13 +89,12 @@ namespace TibiaMarche_WebApp.Controllers
             return RedirectToAction("Index", "Home");
         }
 
-        // The trash button on the cart page. Deletes users/{uid}/cart/{id}.
         [HttpPost, ValidateAntiForgeryToken]
         public async Task<IActionResult> Remove(int id)
         {
             try
             {
-                // The name is only for the message; the item may already be gone from Firebase.
+                // Only for the message, the item might already be deleted.
                 ItemRecord? item = await _items.GetAsync(id);
                 await _cart.RemoveAsync(id);
                 TempData["Message"] = $"{item?.Name ?? "The item"} removed from your cart";

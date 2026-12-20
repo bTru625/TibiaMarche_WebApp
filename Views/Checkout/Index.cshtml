@@ -1,9 +1,4 @@
 @model TibiaMarche_WebApp.Models.ViewModels.CheckoutViewModel
-@*
-    Checkout (/Checkout): the cart grouped by server, one character box per server, the total and "Place order".
-    The server checks everything again (CheckoutController / OrderService.CheckoutAsync): the character names
-    with TibiaData, that every item is still Available, and the prices. Errors appear next to their box.
-*@
 
 <h1>Checkout</h1>
 <hr />
@@ -31,7 +26,7 @@
                 }
             </ul>
 
-            @* One box per server. The name Characters[Antica] makes ASP.NET fill CheckoutInput.Characters["Antica"]. *@
+            @* Characters[Antica] binds to CheckoutInput.Characters["Antica"] *@
             <div class="tm-checkout-character">
                 <label for="@boxId" class="form-label">Character name on @group.Server</label>
                 <input type="text" id="@boxId" name="Characters[@group.Server]" value="@group.Character"

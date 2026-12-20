@@ -47,9 +47,7 @@ namespace TibiaMarche_WebApp.Models
             _status = status;
         }
 
-        // Constructor for a catalog entry (one line of wwwroot/data/items.json, read by ItemCatalog).
-        // Only the catalog fields are filled in. The store fields (id, price, server, goldPaid, status,
-        // deliverTo) stay empty / default until the admin puts the item up for sale: see SetStoreDetails.
+        // Catalog entry from items.json. Store fields stay empty until SetStoreDetails.
         public Item(string name,
                     string description,
                     string img,
@@ -60,39 +58,31 @@ namespace TibiaMarche_WebApp.Models
             _description = description;
             _img = img;
             _level = level;
-            Vocations = vocations;   // the property turns null into [ANY]
+            Vocations = vocations;   // null becomes [ANY]
         }
 
-        /// <summary>
-        /// Fills in the store fields when the admin saves a catalog item for sale.
-        /// The id is not set here: it is the key the item gets in Firebase (items/{id}).
-        /// </summary>
+        // The id isn't set here, it comes from the Firebase key.
         public void SetStoreDetails(double price, Server server, int goldPaid, Status status)
         {
             _price = price;
             _server = server;
             _goldPaid = goldPaid;
             _status = status;
-            _deliverTo = null;   // nobody has bought it yet
+            _deliverTo = null;
         }
 
-        /// <summary>
-        /// Turns the lowercase vocation words from items.json ("knight", "paladin", ...) into Vocation
-        /// values. Unknown words are skipped. If every vocation is listed (or none), the result is [ANY].
-        /// </summary>
+        // "knight", "paladin"... from items.json. Unknown words are skipped; all or none gives [ANY].
         public static List<Vocation> VocationsFromNames(IEnumerable<string> names)
         {
             var result = new List<Vocation>();
             foreach (string name in names)
             {
-                // ignoreCase: true, so "knight" matches Vocation.KNIGHT
                 if (Enum.TryParse(name, true, out Vocation vocation) && vocation != Vocation.ANY && !result.Contains(vocation))
                 {
                     result.Add(vocation);
                 }
             }
 
-            // Every real vocation in the enum (everything except ANY).
             int allVocations = Enum.GetValues<Vocation>().Length - 1;
             if (result.Count == 0 || result.Count == allVocations)
             {
@@ -101,7 +91,6 @@ namespace TibiaMarche_WebApp.Models
             return result;
         }
 
-        /// <summary>This item's picture address for an &lt;img src&gt; (see Services/Data/ItemImages.cs).</summary>
         public string ImageUrl => TibiaMarche_WebApp.Services.Data.ItemImages.Url(_img);
 
         public int Id

@@ -24,9 +24,7 @@ public class HomeController : Controller
         _logger = logger;
     }
 
-    // Home is the store (guests and buyers): every Available item from Firebase, one card each.
-    // Visitors see prices in CAD; a signed-in buyer sees them in their own currency.
-    // Admins are sent to All Items (/Admin). Privacy and Error stay open to everyone.
+    // The store. Visitors see CAD, buyers see their own currency, the admin gets sent to /Admin.
     [BlockAdmin]
     public async Task<IActionResult> Index()
     {
@@ -46,8 +44,7 @@ public class HomeController : Controller
         {
             model.Currency = await _prices.GetCurrencyAsync();
 
-            // Items already in the buyer's cart show "In cart" instead of "Add to cart".
-            // (Reading the cart also removes items that are no longer Available; see CartService.)
+            // To show "In cart" instead of "Add to cart".
             HashSet<int> inCart = (await _cart.GetCartAsync()).Items.Select(i => i.Id).ToHashSet();
 
             model.Items = (await _items.GetAllAsync())
@@ -62,7 +59,7 @@ public class HomeController : Controller
                     Price = _prices.Format(i.Price, model.Currency),
                     InCart = inCart.Contains(i.Id),
 
-                    // For the filter panel (store.js reads these from the card's data- attributes).
+                    // Used by the filters in store.js
                     VocationKeys = VocationKeys(i.EffectiveVocations()),
                     PvpType = ServerList.Find(i.Server)?.Type.ToString() ?? string.Empty,
                     ServerName = i.Server,
@@ -81,13 +78,10 @@ public class HomeController : Controller
         return View(model);
     }
 
-    // ---------- Store filters ----------
-
-    // The real vocations (everything except ANY), in the order the filter shows them.
     private static readonly Vocation[] RealVocations =
         Enum.GetValues<Vocation>().Where(v => v != Vocation.ANY).ToArray();
 
-    // The level ranges of the filter. Level 0 means "no level". Max is inclusive.
+    // 0 = no level, Max is inclusive.
     private static readonly StoreFilterOption[] LevelRanges =
     {
         new() { Value = "none",    Label = "No level", Min = 0,   Max = 0 },
@@ -98,10 +92,7 @@ public class HomeController : Controller
         new() { Value = "300-up",  Label = "300+",     Min = 300, Max = int.MaxValue }
     };
 
-    /// <summary>
-    /// "knight druid" for an item only some vocations can use, or "any" when ANY is in the list
-    /// or every vocation is listed (such an item matches every vocation box).
-    /// </summary>
+    // "knight druid", or "any" if every vocation can use it.
     private static string VocationKeys(IReadOnlyList<Vocation> vocations)
     {
         if (vocations.Contains(Vocation.ANY) || RealVocations.All(vocations.Contains))
@@ -111,15 +102,12 @@ public class HomeController : Controller
         return string.Join(" ", vocations.Select(v => v.ToString().ToLowerInvariant()));
     }
 
-    /// <summary>
-    /// Fills the four checkbox lists of the filter panel. Only values that at least one item in stock has
-    /// are listed, each with the number of items that match it.
-    /// </summary>
+    // Only lists values that some item in stock has, with the count.
     private static void BuildFilterOptions(StoreViewModel model)
     {
         List<StoreItemViewModel> items = model.Items;
 
-        // Vocation: an "any" item counts for every vocation.
+        // "any" items count for every vocation.
         foreach (Vocation vocation in RealVocations)
         {
             string key = vocation.ToString().ToLowerInvariant();
@@ -130,7 +118,6 @@ public class HomeController : Controller
             }
         }
 
-        // PvP type, in the order of the ServerType enum.
         foreach (ServerType type in Enum.GetValues<ServerType>())
         {
             int count = items.Count(i => i.PvpType == type.ToString());
@@ -140,7 +127,6 @@ public class HomeController : Controller
             }
         }
 
-        // Server: the names in stock, alphabetical.
         model.ServerOptions = items
             .Where(i => !string.IsNullOrEmpty(i.ServerName))
             .GroupBy(i => i.ServerName)
@@ -148,7 +134,6 @@ public class HomeController : Controller
             .Select(g => new StoreFilterOption { Value = g.Key, Label = g.Key, Count = g.Count() })
             .ToList();
 
-        // Level ranges.
         foreach (StoreFilterOption range in LevelRanges)
         {
             int count = items.Count(i => i.Level >= range.Min && i.Level <= range.Max);

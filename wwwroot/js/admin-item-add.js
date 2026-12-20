@@ -1,9 +1,4 @@
-// Add Item (/Admin/ItemAdd): the web version of the Android Add Item screen (AdminAddItemActivity).
-//  - Picking an item from the catalog fills in its picture, description, level and vocations.
-//  - Vocations: ticking Any unticks the others; ticking another one unticks Any.
-//  - Live picture preview under the Image URL box.
-//  - Price helper: break-even and profit price as you type (same formulas as GoldCalculator on both apps).
-//  - Save checks the fields first (same messages as Android). The server checks everything again.
+// Add Item page. Picking a catalog item fills the form; validation messages match Android.
 document.addEventListener('DOMContentLoaded', function () {
     const itemInput = document.getElementById('item-input');
     const levelInput = document.getElementById('level-input');
@@ -17,35 +12,29 @@ document.addEventListener('DOMContentLoaded', function () {
     const profitOut = document.getElementById('profit-price');
     const vocationBoxes = Array.from(document.querySelectorAll('[data-vocation]'));
 
-    // Every catalog item by name (written into the page by ItemAdd.cshtml).
     const catalog = JSON.parse(document.getElementById('catalog-data').textContent);
 
-    // ===== 1. Picking an item fills in the rest =====
-
-    // The catalog entry whose name matches the text (case ignored), or null.
     function findInCatalog(text) {
         const wanted = text.trim().toLowerCase();
         const name = Object.keys(catalog).find(function (n) { return n.toLowerCase() === wanted; });
         return name ? { name: name, data: catalog[name] } : null;
     }
 
-    let lastFilled = '';   // so typing after a match does not fill the form again and again
+    let lastFilled = '';   // don't refill on every keystroke after a match
 
-    // Fills image, description, level and vocations from the catalog item whose name is in the box.
     function fillFromCatalog() {
         const found = findInCatalog(itemInput.value);
         if (!found || found.name === lastFilled) {
             return;
         }
         lastFilled = found.name;
-        itemInput.value = found.name;   // the catalog's spelling
+        itemInput.value = found.name;
 
         imageInput.value = found.data.img;
         descriptionInput.value = found.data.description;
-        // Level 0 in the catalog means "no level needed"; the form only accepts 1 to 5000, so 0 becomes 1.
+        // catalog uses 0 for no level, the form needs at least 1
         levelInput.value = Math.max(found.data.level, 1);
 
-        // Vocations: untick every box, then tick the item's ones.
         vocationBoxes.forEach(function (box) { box.checked = false; });
         vocationBoxes.forEach(function (box) {
             if (found.data.vocations.indexOf(box.dataset.vocation) !== -1) {
@@ -55,13 +44,10 @@ document.addEventListener('DOMContentLoaded', function () {
         updatePreview();
     }
 
-    // ----- The suggestion list under the Item box (replaces a <datalist>, which is too tall) -----
-
     const suggestions = document.getElementById('item-suggestions');
-    const allNames = Object.keys(catalog);   // already sorted by name (ItemCatalog sorts them)
-    let activeIndex = -1;                    // the row picked with the arrow keys (-1 = none)
+    const allNames = Object.keys(catalog);   // already sorted
+    let activeIndex = -1;                    // arrow key selection
 
-    // Shows the names that contain the typed text (all of them when the box is empty).
     function showSuggestions() {
         const typed = itemInput.value.trim().toLowerCase();
         const matches = allNames.filter(function (name) { return name.toLowerCase().indexOf(typed) !== -1; });
@@ -71,7 +57,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const row = document.createElement('li');
             row.textContent = name;
             row.setAttribute('role', 'option');
-            // mousedown (not click) runs before the box loses focus, so the list is still there.
+            // mousedown fires before blur, click would be too late
             row.addEventListener('mousedown', function (event) {
                 event.preventDefault();
                 pick(name);
@@ -87,25 +73,23 @@ document.addEventListener('DOMContentLoaded', function () {
         itemInput.setAttribute('aria-expanded', String(open));
     }
 
-    // Puts the chosen name in the box, closes the list and fills in the rest of the form.
     function pick(name) {
         itemInput.value = name;
         setOpen(false);
         fillFromCatalog();
     }
 
-    // Highlights a row (arrow keys) and scrolls the list so it can be seen.
     function highlight(index) {
         const rows = suggestions.children;
         if (rows.length === 0) { return; }
-        activeIndex = (index + rows.length) % rows.length;   // wraps around at both ends
+        activeIndex = (index + rows.length) % rows.length;   // wrap around
         Array.from(rows).forEach(function (row, i) { row.classList.toggle('active', i === activeIndex); });
         rows[activeIndex].scrollIntoView({ block: 'nearest' });
     }
 
     itemInput.addEventListener('input', function () {
         showSuggestions();
-        fillFromCatalog();   // typing the full name also fills the form
+        fillFromCatalog();
     });
     itemInput.addEventListener('focus', showSuggestions);
     itemInput.addEventListener('blur', function () { setOpen(false); });
@@ -118,7 +102,7 @@ document.addEventListener('DOMContentLoaded', function () {
             event.preventDefault();
             highlight(activeIndex - 1);
         } else if (event.key === 'Enter') {
-            event.preventDefault();   // never submit the form from this box
+            event.preventDefault();   // don't submit on Enter
             if (!suggestions.hidden && activeIndex >= 0) {
                 pick(suggestions.children[activeIndex].textContent);
             }
@@ -127,7 +111,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // ===== 4. Vocations: Any or specific ones, never both =====
+    // Any or specific vocations, never both
 
     vocationBoxes.forEach(function (box) {
         box.addEventListener('change', function () {
@@ -144,14 +128,12 @@ document.addEventListener('DOMContentLoaded', function () {
         });
     });
 
-    // ===== 5. Picture preview =====
-
-    // Same rule as Android's ItemImages.isValid: "items/..." or an http(s) link.
+    // same as Android's ItemImages.isValid
     function isValidImage(img) {
         return img.startsWith('items/') || /^https?:\/\//i.test(img);
     }
 
-    // Same rule as Services/Data/ItemImages.cs: "items/x.gif" -> "/images/items/x.gif", links as they are.
+    // same as ItemImages.cs on the server
     function imageUrl(img) {
         return /^https?:\/\//i.test(img) ? img : '/images/' + img.replace(/^\/+/, '');
     }
@@ -159,14 +141,14 @@ document.addEventListener('DOMContentLoaded', function () {
     function updatePreview() {
         const img = imageInput.value.trim();
         if (!img || !isValidImage(img)) {
-            preview.hidden = true;   // nothing to show (Android hides it too)
+            preview.hidden = true;
             return;
         }
         preview.src = imageUrl(img);
         preview.hidden = false;
     }
 
-    // A link that does not load shows the placeholder picture instead of a broken image.
+    // broken link -> placeholder
     preview.addEventListener('error', function () {
         if (preview.getAttribute('src') !== preview.dataset.placeholder) {
             preview.src = preview.dataset.placeholder;
@@ -174,9 +156,7 @@ document.addEventListener('DOMContentLoaded', function () {
     });
     imageInput.addEventListener('input', updatePreview);
 
-    // ===== 8. Price helper =====
-
-    // CAD per 1,000,000 gold (settings/goldRate). Empty when the rate is not set.
+    // CAD per 1M gold, empty if not set
     const calculator = document.getElementById('calculator');
     const rate = parseFloat(calculator.dataset.rate);
     const goldUnit = parseFloat(calculator.dataset.goldUnit) || 1000000;
@@ -185,7 +165,7 @@ document.addEventListener('DOMContentLoaded', function () {
     function round2(value) { return Math.round(value * 100) / 100; }
     function money(value) { return '$ ' + value.toFixed(2) + ' [CAD]'; }
 
-    // GoldCalculator.breakEven(gold, rate): null when there is no rate or no valid gold.
+    // GoldCalculator.breakEven
     function breakEven() {
         const gold = Number(goldInput.value);
         if (!haveRate || goldInput.value.trim() === '' || !Number.isInteger(gold) || gold < 0) {
@@ -194,7 +174,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return round2(gold / goldUnit * rate);
     }
 
-    // GoldCalculator.withProfit(breakEven, percent): null when either part is missing.
+    // GoldCalculator.withProfit
     function profitPrice() {
         const even = breakEven();
         const percent = parseFloat(profitInput.value);
@@ -215,7 +195,6 @@ document.addEventListener('DOMContentLoaded', function () {
     profitInput.addEventListener('input', updateCalculator);
     updateCalculator();
 
-    // Use profit price: copy it into the price box.
     document.getElementById('use-profit-btn').addEventListener('click', function () {
         const withProfit = profitPrice();
         if (withProfit === null) {
@@ -227,7 +206,7 @@ document.addEventListener('DOMContentLoaded', function () {
         priceInput.value = withProfit.toFixed(2);
     });
 
-    // ===== Save: check in the same order as Android, then post =====
+    // Same checks and order as Android. The server validates again anyway.
 
     function fail(message, field) {
         window.tm.showNotice(message, 'danger');
@@ -259,7 +238,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // Cancel: back to All Items without saving.
     const cancel = document.getElementById('cancel-btn');
     cancel.addEventListener('click', function () {
         window.location.href = cancel.dataset.url;

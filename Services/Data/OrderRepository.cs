@@ -3,14 +3,8 @@ using TibiaMarche_WebApp.Services.Firebase;
 
 namespace TibiaMarche_WebApp.Services.Data
 {
-    /// <summary>
-    /// Reads and writes orders at orders/{orderId} in the Realtime Database. Only reading and saving lives here;
-    /// the rules (who may cancel, what happens to the items...) are in <see cref="OrderService"/>.
-    ///
-    /// Every change goes through <see cref="UpdateAsync"/>: read the order with its ETag, change it, and write it
-    /// back only if nobody changed it in between (same as ItemRepository.UpdateAsync). That is what stops, for
-    /// example, a payment and a cancel from both "winning" on the same order.
-    /// </summary>
+    // Just reads/writes orders/{id}. The rules are in OrderService.
+    // Updates use the ETag so a payment and a cancel can't both win on the same order (like ItemRepository).
     public class OrderRepository
     {
         private const string Root = "orders";
@@ -37,7 +31,7 @@ namespace TibiaMarche_WebApp.Services.Data
             return order;
         }
 
-        /// <summary>Every order. Firebase answers an object keyed by id, or an array when the ids are 1,2,3...; both are handled.</summary>
+        // Firebase can send this as an object or as an array (when the ids are 1,2,3...).
         public async Task<List<OrderRecord>> GetAllAsync(CancellationToken ct = default)
         {
             JsonElement root = await _db.GetAsync<JsonElement>(Root, ct);
@@ -62,10 +56,7 @@ namespace TibiaMarche_WebApp.Services.Data
             return orders;
         }
 
-        /// <summary>
-        /// Saves a NEW order: takes the next number from meta/nextOrderId, puts it in order.OrderId and writes
-        /// orders/{id} only if that node is still empty. Returns false when nothing could be saved.
-        /// </summary>
+        // Gets a new id from meta/nextOrderId and only writes if orders/{id} is still empty.
         public async Task<bool> CreateAsync(OrderRecord order, CancellationToken ct = default)
         {
             for (int attempt = 0; attempt < MaxAttempts; attempt++)
@@ -80,7 +71,7 @@ namespace TibiaMarche_WebApp.Services.Data
                 (JsonElement existing, string? etag) = await _db.GetWithETagAsync<JsonElement>(path, ct);
                 if (existing.ValueKind != JsonValueKind.Undefined || etag == null)
                 {
-                    continue;   // that number is already used: take the next one
+                    continue;   // already taken, try the next number
                 }
 
                 order.OrderId = id.Value;
@@ -92,10 +83,7 @@ namespace TibiaMarche_WebApp.Services.Data
             return false;
         }
 
-        /// <summary>
-        /// Changes one order. <paramref name="change"/> receives the order as it is right now and returns an error
-        /// message (nothing is written) or null after changing it. Retries when the order changed during the call.
-        /// </summary>
+        // change() edits the order and returns null, or returns an error message and nothing gets saved.
         public async Task<RepoResult> UpdateAsync(int orderId, Func<OrderRecord, string?> change, string okMessage, CancellationToken ct = default)
         {
             string path = $"{Root}/{orderId}";
@@ -120,12 +108,12 @@ namespace TibiaMarche_WebApp.Services.Data
                 {
                     return new RepoResult(true, okMessage);
                 }
-                // Someone changed it between the read and the write: loop and check again.
+                // Changed by someone else in the meantime, read it again.
             }
             return new RepoResult(false, "The order kept changing. Please try again.");
         }
 
-        /// <summary>Removes an order. Only used to undo a checkout that failed a moment after the order was created.</summary>
+        // Only used to roll back a checkout that failed right after creating the order.
         public Task DeleteAsync(int orderId, CancellationToken ct = default)
         {
             return _db.DeleteAsync($"{Root}/{orderId}", ct);
@@ -135,7 +123,7 @@ namespace TibiaMarche_WebApp.Services.Data
         {
             if (element.ValueKind != JsonValueKind.Object)
             {
-                return;   // the null holes of an array
+                return;   // empty slots in the array
             }
             OrderRecord? order = element.Deserialize<OrderRecord>(JsonOptions);
             if (order == null)

@@ -342,11 +342,9 @@ header .tm-admin-nav .nav-link.active {
   height: 9rem; display: flex; align-items: center; justify-content: center;
   background-color: var(--tm-surface-alt); border-bottom: 1px solid var(--tm-border);
 }
-/* Item pictures are 32px pixel art: shown 3 times bigger (96px) with crisp pixels. */
+/* 32px sprites scaled 3x */
 .tm-request-img { width: 96px; height: 96px; object-fit: contain; image-rendering: pixelated; }
-/* Before an item is chosen: the TibiMarché logo (wwwroot/images/logo_tibimarche.png, same as the Android app). */
 .tm-request-logo { max-width: 85%; max-height: 75%; }
-/* Admin > Item Requests: a small item picture (32px, its real size) to the left of the name. */
 .tm-request-row-item { display: inline-flex; align-items: center; gap: 0.6rem; }
 .tm-request-thumb { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; flex-shrink: 0; }
 .tm-alt-email-row { display: flex; align-items: center; gap: 0.5rem; padding-left: 1.5em; }
@@ -369,9 +367,7 @@ header .tm-admin-nav .nav-link.active {
 .tm-nav-form { display: inline; margin: 0; }
 .tm-nav-button { cursor: pointer; text-align: left; }
 
-/* ---------- Store (Home/Index) ---------- */
-/* Same card as the Android Market: dark card, name on top, picture in the middle, price, server chip.
-   The card stays dark in both light and dark mode, using the palette's Ink / Parchment / Gold. */
+/* Store. Cards match the Android Market and stay dark in both themes. */
 .tm-store-search { max-width: 20rem; }
 .tm-store-grid {
   display: grid;
@@ -379,8 +375,8 @@ header .tm-admin-nav .nav-link.active {
   gap: 1rem;
 }
 .tm-store-card {
-  background-color: #0E1830;          /* dark surface (Ink family) */
-  color: #F1E8D2;                     /* Parchment text */
+  background-color: #0E1830;
+  color: #F1E8D2;
   border-color: rgba(46, 134, 222, 0.35);
   padding: 0.75rem;
   display: flex; flex-direction: column; align-items: center; gap: 0.5rem;
@@ -400,20 +396,18 @@ header .tm-admin-nav .nav-link.active {
   border: 1px solid #D9A22F; color: #D9A22F;
 }
 .tm-store-btn { width: 100%; margin-top: auto; }
-/* Buttons on the dark card: gold button with navy text (the light-mode navy button would vanish). */
+/* navy button disappears on the dark card, use gold */
 .tm-store-card .btn-primary,
 .tm-store-card .btn-primary:hover { background-color: #D9A22F; border-color: #D9A22F; color: #0A1226; }
 .tm-store-card .btn-outline-secondary:disabled { color: #F1E8D2; border-color: rgba(241, 232, 210, 0.5); opacity: 0.8; }
 
-/* ---------- Store filters (Home/Index, wwwroot/js/store.js) ---------- */
-/* Desktop: filter panel on the left (16rem, stays in view while scrolling), cards on the right.
-   Phones (under 768px): one column; the panel is closed until the "Filters" button opens it. */
+/* Store filters. Sticky panel on desktop, collapsed behind a button on mobile. */
 .tm-store-layout { display: grid; grid-template-columns: 16rem minmax(0, 1fr); gap: 1.5rem; align-items: start; }
 .tm-filter-panel {
   position: sticky; top: 1rem;
-  max-height: calc(100vh - 2rem); overflow-y: auto;   /* a long panel scrolls on its own */
+  max-height: calc(100vh - 2rem); overflow-y: auto;
   padding: 1rem;
-  border-top: 3px solid var(--tm-gold);                /* gold accent */
+  border-top: 3px solid var(--tm-gold);
 }
 .tm-filter-toggle { display: none; }
 .tm-filter-group { border: 0; padding: 0; margin: 0 0 1rem; min-width: 0; }
@@ -421,13 +415,13 @@ header .tm-admin-nav .nav-link.active {
 .tm-filter-heading {
   display: block; float: none; width: 100%;
   font-family: var(--tm-font-display); font-size: 1rem; font-weight: 600;
-  color: var(--tm-text);                               /* navy in light mode */
+  color: var(--tm-text);
   margin-bottom: 0.35rem; padding-bottom: 0.2rem;
   border-bottom: 1px solid var(--tm-border);
 }
 .tm-filter-check { margin-bottom: 0.1rem; }
 .tm-filter-check .form-check-label { cursor: pointer; }
-/* Long lists (Server): a "Find a server" box, then a short list that scrolls (about 8 rows). */
+/* long lists scroll, ~8 rows */
 .tm-filter-find { margin-bottom: 0.4rem; }
 .tm-filter-scroll { max-height: 13.5rem; overflow-y: auto; padding-right: 0.25rem; }
 .tm-filter-none { margin: 0; }
@@ -444,7 +438,7 @@ header .tm-admin-nav .nav-link.active {
   .tm-filter-panel.tm-filter-open { display: block; }
 }
 
-/* ---------- Cart ---------- */
+/* Cart */
 .tm-cart-count {
   display: inline-block; min-width: 1.4em; padding: 0 0.35em; margin-left: 0.2rem;
   border-radius: 999px; text-align: center; font-size: 0.8em;
@@ -456,20 +450,17 @@ header .tm-admin-nav .nav-link.active {
 .tm-cart-info { display: flex; flex-direction: column; flex: 1 1 auto; }
 .tm-cart-total { display: flex; justify-content: space-between; max-width: 48rem; font-size: 1.4rem; }
 
-/* Small item picture next to a name (admin tables, request listings) */
 .tm-thumb { width: 32px; height: 32px; object-fit: contain; image-rendering: pixelated; margin-right: 0.5rem; vertical-align: middle; }
 
 /* Gold rate page (2026-12-02) */
 .tm-gold-card { max-width: 34rem; }
 .tm-gold-row { display: flex; flex-wrap: wrap; align-items: center; gap: 0.5rem; }
 
-/* Add Item (/Admin/ItemAdd): the picture preview under the Image URL box. */
 .tm-add-preview { width: 64px; height: 64px; object-fit: contain; image-rendering: pixelated; border: 1px solid var(--tm-border-strong); border-radius: 4px; background: var(--tm-bg); }
 
-/* Add Item and Request Item: the Item search list. A short box that scrolls (like the Server dropdown) instead of a <datalist>, */
-/* which the browser draws as tall as the window. Filled by admin-item-add.js and request-item.js. */
+/* Item suggestion list (Add Item, Request Item). Used instead of <datalist> which can't be sized. */
 .tm-suggest { position: relative; }
-/* A typing box drawn as a dropdown (Request Item): same arrow as the Server box, muted placeholder. */
+/* text input that looks like a select */
 .tm-suggest .form-select::placeholder { color: var(--tm-text-muted); }
 .tm-suggest-list {
   position: absolute; top: 100%; left: 0; right: 0; z-index: 1000;
@@ -482,20 +473,19 @@ header .tm-admin-nav .nav-link.active {
 .tm-suggest-list li { padding: 0.15rem 0.75rem; cursor: pointer; }
 .tm-suggest-list li:hover, .tm-suggest-list li.active { background-color: var(--tm-surface-alt); color: var(--tm-gold-text); }
 
-/* ---------- Checkout and orders (Checkout, Orders, Admin Deliveries) ---------- */
-/* Order status labels: same shape as the item status labels (.tm-status). */
+/* Checkout and orders */
 .tm-order-pendingpayment { border-color: var(--tm-gold); color: var(--tm-gold-text); }
 .tm-order-paid           { border-color: var(--tm-blue); color: var(--tm-blue); }
 .tm-order-delivered      { border-color: var(--tm-success); color: var(--tm-success); }
 .tm-order-cancelled      { color: var(--tm-text-muted); }
 .tm-order-paymentproblem { border-color: var(--tm-danger); color: var(--tm-danger); }
 .tm-order-card { max-width: 48rem; background-color: var(--tm-surface); }
-/* Red: needs a refund, or paid more than 1 hour ago and still not delivered. */
+/* needs refund, or paid over an hour ago */
 .tm-order-card-danger { border-color: var(--tm-danger); border-width: 2px; }
 .tm-checkout-character { max-width: 24rem; }
 .tm-order-characters { padding-left: 1.25rem; }
 .tm-payment-card { max-width: 48rem; }
-/* STRIPE: the payment area on /Orders/{id}; Brett puts the Stripe Payment Element here. */
+/* Stripe payment area */
 .tm-payment-area { border: 1px dashed var(--tm-gold); border-radius: var(--tm-radius-card); padding: 1rem; }
 
 /* W22: maintenance banner (wwwroot/js/maintenance-banner.js) and page */
@@ -509,10 +499,7 @@ header .tm-admin-nav .nav-link.active {
 .tm-maintenance-warning { background: #fff3cd; color: #664d03; border-color: #ffe69c; }
 .tm-maintenance-active  { background: #cfe2ff; color: #052c65; border-color: #9ec5fe; }
 
-/* ---------- Spell effects (wwwroot/js/effects.js) ---------- */
-/* A Tibia effect drawn over the page for a moment: add/remove from cart, fireworks after paying.
-   It floats above everything, can't be clicked, keeps its pixels sharp, and fades out at the end.
-   "fixed" places it on the window, so an effect near the edge never makes the page wider (no jumping scrollbar). */
+/* Spell effects (effects.js). fixed so effects near the edge don't widen the page. */
 .tm-effect {
   position: fixed; z-index: 2000;
   pointer-events: none;

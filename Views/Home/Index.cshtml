@@ -1,17 +1,8 @@
 ﻿@model TibiaMarche_WebApp.Models.ViewModels.StoreViewModel
 @using System.Globalization
-@*
-    Store (/): every Available item from Firebase, one card each (same layout as the Android Market:
-    name on top, picture in the middle, price, server chip at the bottom). Click listeners: wwwroot/js/store.js.
+@* Filter options come from HomeController, store.js does the filtering client side. *@
 
-    Add to cart: a visitor is sent to Login and comes back here; a buyer posts to CartController.Add,
-    which saves users/{uid}/cart/{itemId} = true (the same cart as the Android app).
-
-    Filters: the panel on the left (a "Filters" button on phones). The lists and counts are built by
-    HomeController; store.js hides, shows and sorts the cards in the browser (no page reload).
-*@
-
-@* Right after "Add to cart": a random spell effect over that item (wwwroot/js/effects.js). *@
+@* Effect over the item that was just added (effects.js) *@
 @if (TempData["CartEffect"] as string == "add")
 {
     <div id="page-effect" data-effect="add" data-item="@TempData["CartEffectItem"]" hidden></div>
@@ -38,14 +29,13 @@ else
         <p class="tm-muted">Prices are in CAD. <a href="/Account/Login?returnUrl=%2F">Log in</a> to see them in your currency and to add items to your cart.</p>
     }
 
-    @* Phones only (under 768px): opens and closes the filter panel. *@
+    @* mobile only *@
     <button type="button" class="btn btn-outline-secondary tm-filter-toggle mb-3" id="store-filter-toggle"
             aria-expanded="false" aria-controls="store-filters">
         Filters <span id="store-filter-active"></span>
     </button>
 
     <div class="tm-store-layout">
-        @* ---------- Filter panel ---------- *@
         <aside class="card tm-filter-panel" id="store-filters" aria-label="Filters">
             <div class="tm-filter-group">
                 <label class="tm-filter-heading" for="store-sort">Sort by</label>
@@ -57,13 +47,12 @@ else
                 </select>
             </div>
 
-            @* One fieldset per group. data-filter is the group's name in the address bar (?voc=...). *@
             @await Html.PartialAsync("_StoreFilterGroup", ("voc", "Vocation", Model.VocationOptions))
             @await Html.PartialAsync("_StoreFilterGroup", ("pvp", "PvP type", Model.PvpOptions))
             @await Html.PartialAsync("_StoreFilterGroup", ("srv", "Server", Model.ServerOptions))
             @await Html.PartialAsync("_StoreFilterGroup", ("lvl", "Level", Model.LevelOptions))
 
-            @* Price: number boxes, because the amounts are in the buyer's own currency. *@
+            @* Number boxes since prices are in the buyer's currency *@
             <fieldset class="tm-filter-group">
                 <legend class="tm-filter-heading">Price (@Model.Currency)</legend>
                 <div class="tm-filter-price">
@@ -78,7 +67,6 @@ else
             </fieldset>
         </aside>
 
-        @* ---------- Cards ---------- *@
         <div>
             <div class="tm-store-toolbar">
                 <span class="tm-muted" id="store-count" aria-live="polite">Showing @Model.Items.Count of @Model.Items.Count items</span>
@@ -88,7 +76,6 @@ else
             <div class="tm-store-grid" id="store-grid">
                 @foreach (var item in Model.Items)
                 {
-                    @* data-name is what the search box filters on (lower case); the other data- values are for the filters. *@
                     <div class="card tm-listing tm-store-card" data-item-id="@item.Id"
                          data-name="@item.Name.ToLowerInvariant()"
                          data-vocations="@item.VocationKeys"
@@ -105,7 +92,6 @@ else
 
                         @if (!Model.IsBuyer)
                         {
-                            @* Visitors: log in first, then come back to the store. *@
                             <a class="btn btn-primary btn-sm tm-store-btn" href="/Account/Login?returnUrl=%2F">Add to cart</a>
                         }
                         else if (item.InCart)
@@ -123,7 +109,6 @@ else
                 }
             </div>
 
-            @* Shown by store.js when the search and filters leave nothing. *@
             <p class="tm-muted" id="store-no-match" hidden>No items match your filters</p>
         </div>
     </div>

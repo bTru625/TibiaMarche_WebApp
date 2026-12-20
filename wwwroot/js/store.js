@@ -1,18 +1,8 @@
-// Store (/): the search box and the filter panel decide which item cards are shown, and in what order.
-// The cards are already on the page (built by the server, see Views/Home/Index.cshtml); this script only
-// hides, shows and reorders them. Nothing is reloaded.
-//
-// How the filters combine:
-//   - inside one group the checked boxes are OR  (Knight OR Druid)
-//   - between groups it is AND                   (Knight AND Open PvP AND 100–199)
-//   - a group with nothing checked doesn't filter
-//   - the search box and the Min/Max price work together with the boxes.
-//
-// The choices are kept in the address bar (?voc=knight,druid&pvp=OPEN_PVP&lvl=100-199&min=5&max=50&sort=price-asc)
-// so a refresh or the back button shows the same filtered list.
+// Store search, filters and sort. Only hides/reorders the cards the server already rendered.
+// OR inside a group, AND between groups. State goes in the query string so refresh/back keep it.
 document.addEventListener('DOMContentLoaded', function () {
     const grid = document.getElementById('store-grid');
-    if (!grid) { return; }   // no items (or no database): nothing to filter
+    if (!grid) { return; }
 
     const search = document.getElementById('store-search');
     const sort = document.getElementById('store-sort');
@@ -26,15 +16,12 @@ document.addEventListener('DOMContentLoaded', function () {
     const activeBadge = document.getElementById('store-filter-active');
 
     const cards = Array.from(grid.querySelectorAll('.tm-store-card'));
-    // Each checkbox group: <fieldset data-filter="voc|pvp|srv|lvl"> (Views/Home/_StoreFilterGroup.cshtml).
     const groups = Array.from(panel.querySelectorAll('fieldset[data-filter]'));
 
-    // ---------- Does one card pass one group? ----------
-    // "checked" is the list of checked boxes in that group (never empty here).
     function matchesGroup(card, key, checked) {
         switch (key) {
             case 'voc': {
-                // data-vocations is "knight druid", or "any" (usable by every vocation, so it always matches).
+                // "any" matches every vocation
                 const vocations = card.dataset.vocations.split(' ');
                 return vocations.includes('any') || checked.some(function (box) { return vocations.includes(box.value); });
             }
@@ -43,7 +30,6 @@ document.addEventListener('DOMContentLoaded', function () {
             case 'srv':
                 return checked.some(function (box) { return box.value === card.dataset.server; });
             case 'lvl': {
-                // Each level box carries its range in data-min / data-max (from HomeController).
                 const level = Number(card.dataset.level);
                 return checked.some(function (box) {
                     return level >= Number(box.dataset.min) && level <= Number(box.dataset.max);
@@ -54,19 +40,16 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     }
 
-    // A price box as a number, or null when it is empty or not a number.
     function readPrice(input) {
         const value = parseFloat(input.value);
         return isNaN(value) ? null : value;
     }
 
-    // ---------- The one function that applies everything ----------
     function apply() {
         const typed = search.value.trim().toLowerCase();
         const min = readPrice(priceMin);
         const max = readPrice(priceMax);
 
-        // The checked boxes of each group; groups with nothing checked are left out (they don't filter).
         const active = groups
             .map(function (group) {
                 return {
@@ -76,7 +59,6 @@ document.addEventListener('DOMContentLoaded', function () {
             })
             .filter(function (g) { return g.checked.length > 0; });
 
-        // 1. Hide or show each card.
         let shown = 0;
         cards.forEach(function (card) {
             const price = Number(card.dataset.price);
@@ -90,14 +72,13 @@ document.addEventListener('DOMContentLoaded', function () {
             if (matches) { shown++; }
         });
 
-        // 2. Reorder the cards (appending a card that is already in the grid moves it to the end).
+        // appendChild on an existing card just moves it
         sortedCards(sort.value).forEach(function (card) { grid.appendChild(card); });
 
-        // 3. "Showing X of Y items" and "No items match your filters".
         count.textContent = 'Showing ' + shown + ' of ' + cards.length + ' items';
         noMatch.hidden = shown > 0;
 
-        // 4. On phones the Filters button shows how many boxes/prices are in use, e.g. "Filters (3)".
+        // "Filters (3)" on the mobile button
         const inUse = active.reduce(function (sum, g) { return sum + g.checked.length; }, 0)
             + (min === null ? 0 : 1) + (max === null ? 0 : 1);
         activeBadge.textContent = inUse > 0 ? '(' + inUse + ')' : '';
@@ -105,7 +86,7 @@ document.addEventListener('DOMContentLoaded', function () {
         saveToAddress();
     }
 
-    // The cards in the chosen order. Ties (same price or level) are sorted by name.
+    // Ties go by name.
     function sortedCards(order) {
         function byName(a, b) { return a.dataset.name.localeCompare(b.dataset.name); }
         function byNumber(field, direction) {
@@ -124,8 +105,7 @@ document.addEventListener('DOMContentLoaded', function () {
         return cards.slice().sort(compare);
     }
 
-    // ---------- Address bar ----------
-    // Writes the current choices into the query string without adding a history entry.
+    // replaceState so we don't spam the history
     function saveToAddress() {
         const params = new URLSearchParams();
         if (search.value.trim()) { params.set('q', search.value.trim()); }
@@ -142,7 +122,6 @@ document.addEventListener('DOMContentLoaded', function () {
         history.replaceState(null, '', window.location.pathname + (query ? '?' + query : ''));
     }
 
-    // Reads the query string when the page opens and ticks the matching boxes.
     function loadFromAddress() {
         const params = new URLSearchParams(window.location.search);
         search.value = params.get('q') || '';
@@ -158,9 +137,7 @@ document.addEventListener('DOMContentLoaded', function () {
         sort.value = Array.from(sort.options).some(function (o) { return o.value === order; }) ? order : 'name';
     }
 
-    // ---------- "Find a server" box on long lists ----------
-    // Hides the names that don't contain the typed text. It only helps find a box: it doesn't filter
-    // the cards and isn't saved in the address. A ticked box always stays visible so it can be unticked.
+    // Find box on long lists. Only filters the checkbox list, not the cards. Ticked boxes stay visible.
     function findInList(group) {
         const find = group.querySelector('.tm-filter-find');
         if (!find) { return; }
@@ -179,7 +156,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const find = group.querySelector('.tm-filter-find');
         if (find) {
             find.addEventListener('input', function () { findInList(group); });
-            // Enter in the box ticks the only name left, e.g. type "nociva" + Enter.
+            // Enter ticks the box if only one is left
             find.addEventListener('keydown', function (event) {
                 if (event.key !== 'Enter') { return; }
                 event.preventDefault();
@@ -194,7 +171,6 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
 
-    // ---------- Clear filters ----------
     clear.addEventListener('click', function () {
         panel.querySelectorAll('input[type=checkbox]').forEach(function (box) { box.checked = false; });
         panel.querySelectorAll('.tm-filter-find').forEach(function (find) { find.value = ''; });
@@ -206,13 +182,11 @@ document.addEventListener('DOMContentLoaded', function () {
         apply();
     });
 
-    // ---------- Phones: the Filters button opens / closes the panel ----------
     toggle.addEventListener('click', function () {
         const open = panel.classList.toggle('tm-filter-open');
         toggle.setAttribute('aria-expanded', open ? 'true' : 'false');
     });
 
-    // Any change re-applies everything.
     search.addEventListener('input', apply);
     sort.addEventListener('change', apply);
     priceMin.addEventListener('input', apply);

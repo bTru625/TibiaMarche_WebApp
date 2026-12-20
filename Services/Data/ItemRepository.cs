@@ -113,32 +113,20 @@ namespace TibiaMarche_WebApp.Services.Data
             return new RepoResult(false, "The item kept changing while deleting. Please try again.");
         }
 
-        // ===================== Add Item (same as Android's ItemRepository.add) =====================
-
         private const string CounterPath = "meta/nextItemId";
 
-        /// <summary>
-        /// Adds a new item as items/{n} with status Available and returns it (null when nothing was saved).
-        ///
-        /// How the new id n is chosen (the same steps as the Android app, so both apps never pick the same id):
-        ///  1. Read every key in items/ and find the highest whole-number id (an older item may have been added
-        ///     without the counter).
-        ///  2. Set meta/nextItemId to max(counter, highest) + 1 with a conditional write (ETag). If someone else
-        ///     changed the counter at the same moment, read it again and retry.
-        ///  3. Write items/{n} only if that node is still empty (conditional write on the empty node's ETag).
-        ///
-        /// The fields written are EXACTLY the ones Android writes, so both apps read the same items.
-        /// </summary>
+        // Same as Android's ItemRepository.add, including how the id is picked, so the two apps
+        // never grab the same id. Returns null if nothing was saved.
         public async Task<(RepoResult Result, ItemRecord? Item)> AddAsync(NewItem newItem, CancellationToken ct = default)
         {
-            // Steps 1 and 2: take the next number from meta/nextItemId (see IdCounter).
+            // Next number from meta/nextItemId (see IdCounter).
             int? id = await IdCounter.TakeNextAsync(_db, Root, CounterPath, ct);
             if (id == null)
             {
                 return (new RepoResult(false, "The item number kept changing while saving. Please try again."), null);
             }
 
-            // Step 3: write the item, but only if items/{id} does not exist yet.
+            // Only write if items/{id} is still empty.
             string path = $"{Root}/{id}";
             (JsonElement existing, string? etag) = await _db.GetWithETagAsync<JsonElement>(path, ct);
             if (existing.ValueKind != JsonValueKind.Undefined || etag == null)
@@ -146,10 +134,10 @@ namespace TibiaMarche_WebApp.Services.Data
                 return (new RepoResult(false, "That item number was just taken. Please press Save again."), null);
             }
 
-            // Same names and values as Android's writeNew(): a Dictionary keeps the field names exactly as typed here.
+            // Same fields as Android's writeNew(). Dictionary so the names stay exactly like this.
             double price = Math.Round(newItem.Price, 2);
             List<string> vocationNames = newItem.Vocations.Select(v => v.ToString()).ToList();
-            // Old single field for readers that only know one vocation: the name when there is exactly one, else ANY.
+            // Legacy single-vocation field: the name if there's only one, otherwise ANY.
             string single = newItem.Vocations.Count == 1 ? newItem.Vocations[0].ToString() : Models.Vocation.ANY.ToString();
 
             var values = new Dictionary<string, object>
@@ -173,7 +161,6 @@ namespace TibiaMarche_WebApp.Services.Data
                 return (new RepoResult(false, "That item number was just taken. Please press Save again."), null);
             }
 
-            // The saved item as an ItemRecord, so the page can pass it on (for example to the request emails).
             var saved = new ItemRecord
             {
                 Id = id.Value,

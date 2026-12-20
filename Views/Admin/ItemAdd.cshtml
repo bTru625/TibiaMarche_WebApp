@@ -1,28 +1,20 @@
 @model TibiaMarche_WebApp.Models.ViewModels.ItemAddViewModel
 @using TibiaMarche_WebApp.Models
 @using TibiaMarche_WebApp.Services.Data
-@*
-    Add Item (/Admin/ItemAdd): the web version of the Android Add Item screen (AdminAddItemActivity).
-    Same look as Edit Item (ItemEdit.cshtml). Click listeners and the live helpers: wwwroot/js/admin-item-add.js.
-
-    Fields, in order: Item, Server, Level, Vocations, Image URL, Description, Gold paid, price helper, Set price.
-    Everything is checked again on the server (AdminController.ItemAdd), with the same messages as Android.
-*@
+@* Same layout as ItemEdit. Validation happens in AdminController.ItemAdd. *@
 @{
     var input = Model.Input;
 
-    // What the page needs to fill in the form when an item is picked from the catalog, as JSON:
-    //   { "Abyss Hammer": { "img": "items/abyss_hammer.gif", "url": "/images/items/abyss_hammer.gif",
-    //                       "description": "...", "level": 60, "vocations": ["KNIGHT"] }, ... }
+    // Used by admin-item-add.js to fill the form when an item is picked.
     var catalogData = Model.Catalog.ToDictionary(
         i => i.Name,
         i => new
         {
             img = i.Img,
-            url = i.ImageUrl,                                   // from the ItemImages helper
+            url = i.ImageUrl,
             description = i.Description,
             level = i.Level,
-            vocations = i.Vocations.Select(v => v.ToString())   // enum names, same as the checkbox values
+            vocations = i.Vocations.Select(v => v.ToString())   // matches the checkbox values
         });
 }
 
@@ -42,12 +34,7 @@
 
     <div class="tm-edit-layout">
         <div>
-            @*
-                1. Item: type to search the catalog. Only catalog names can be saved.
-                Not a <datalist>: the browser draws that list as tall as the window and its size cannot be
-                changed. Instead admin-item-add.js fills #item-suggestions (a short list that scrolls, like
-                the Server dropdown) with the catalog names that match what is typed.
-            *@
+            @* Custom list instead of a <datalist>, the browser makes those as tall as the window. *@
             <div class="mb-3">
                 <label for="item-input" class="form-label">Item</label>
                 <div class="tm-suggest">
@@ -59,7 +46,6 @@
                 <span asp-validation-for="Input.ItemName" class="text-danger"></span>
             </div>
 
-            @* 2. Server: the value is the plain name ("Antica"), the text shows the PvP type too. *@
             <div class="mb-3">
                 <label for="server-input" class="form-label">Server</label>
                 <select name="Input.Server" id="server-input" class="form-select">
@@ -72,14 +58,13 @@
                 <span asp-validation-for="Input.Server" class="text-danger"></span>
             </div>
 
-            @* 3. Level *@
             <div class="mb-3">
                 <label for="level-input" class="form-label">Level</label>
                 <input name="Input.Level" value="@input.Level" id="level-input" type="number" min="1" max="5000" step="1" class="form-control" />
                 <span asp-validation-for="Input.Level" class="text-danger"></span>
             </div>
 
-            @* 4. Vocations: Any unticks the others, any other unticks Any (admin-item-add.js). *@
+            @* Any and the others untick each other (admin-item-add.js) *@
             <div class="mb-3">
                 <div class="form-label">Vocations</div>
                 @foreach (Vocation vocation in Enum.GetValues<Vocation>())
@@ -94,7 +79,6 @@
                 <div><span asp-validation-for="Input.Vocations" class="text-danger"></span></div>
             </div>
 
-            @* 5. Image URL (optional) with a live preview. *@
             <div class="mb-3">
                 <label for="image-input" class="form-label">Image URL (optional)</label>
                 <input name="Input.Img" value="@input.Img" id="image-input" class="form-control" maxlength="500"
@@ -107,7 +91,6 @@
                 </div>
             </div>
 
-            @* 6. Description (optional) *@
             <div class="mb-3">
                 <label for="description-input" class="form-label">Description (optional)</label>
                 <textarea name="Input.Description" id="description-input" class="form-control" rows="3" maxlength="1000">@input.Description</textarea>
@@ -117,7 +100,6 @@
         <div>
             <div class="card">
                 <div class="card-body" id="calculator" data-rate="@(Model.GoldRate?.ToString(System.Globalization.CultureInfo.InvariantCulture) ?? "")" data-gold-unit="1000000">
-                    @* 7. Gold paid: can be typed here (on Edit Item it is read-only). *@
                     <div class="mb-3">
                         <label for="gold-input" class="form-label">Gold paid</label>
                         <input name="Input.GoldPaid" value="@input.GoldPaid" id="gold-input" type="number" min="0" max="2147483647" step="1" class="form-control" />
@@ -125,7 +107,7 @@
                     </div>
                     <hr />
 
-                    @* 8. Price helper (Brett's GoldCalculator formulas, same as Android). *@
+                    @* Brett's GoldCalculator formulas *@
                     <div class="tm-calc-row">
                         <span>Break even price</span>
                         <strong id="break-even">n/a</strong>
@@ -141,7 +123,6 @@
                     }
                     <hr />
 
-                    @* 9. Set price (CAD) *@
                     <div class="mb-3">
                         <label for="price-input" class="form-label">Set price (CAD)</label>
                         <div class="input-group">
@@ -158,7 +139,6 @@
     </div>
 </form>
 
-@* The catalog data for admin-item-add.js. type="application/json" means the browser does not run it. *@
 <script type="application/json" id="catalog-data">@Html.Raw(System.Text.Json.JsonSerializer.Serialize(catalogData))</script>
 
 @section Scripts {

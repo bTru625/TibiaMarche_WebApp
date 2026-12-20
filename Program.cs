@@ -39,9 +39,9 @@ builder.Services.AddScoped<ICurrentUser, CurrentUser>();
 builder.Services.AddSingleton<ItemRepository>();
 builder.Services.AddSingleton<RequestRepository>();
 builder.Services.AddSingleton<SettingsRepository>();
-// Item catalog (wwwroot/data/items.json): read once at startup, then kept in memory.
+// items.json is loaded once and kept in memory.
 builder.Services.AddSingleton<ItemCatalog>();
-// Store and cart: one of each per web request (they remember what they read during that request).
+// Scoped so they can cache what they read during the request.
 builder.Services.AddScoped<CartService>();
 builder.Services.AddScoped<BuyerPrices>();
 builder.Services.AddSingleton<IUserProfileService, UserProfileService>();
@@ -49,18 +49,16 @@ builder.Services.AddSingleton<IUserProfileService, UserProfileService>();
 builder.Services.Configure<EmailOptions>(builder.Configuration.GetSection(EmailOptions.SectionName));
 builder.Services.AddSingleton<IEmailService, SmtpEmailService>();
 builder.Services.AddSingleton<RequestNotifier>();
-// ===== Checkout and orders (orders/{id}, meta/nextOrderId) =====
-// TibiaData checks the character names at checkout (https://api.tibiadata.com/v4/character/{name}).
+// Checkout and orders. TibiaData is used to check character names.
 builder.Services.AddHttpClient(TibiaDataClient.HttpClientName, http =>
 {
     http.BaseAddress = new Uri("https://api.tibiadata.com/");
-    http.Timeout = TimeSpan.FromSeconds(10);   // a slow TibiaData must not hold up checkout for long
+    http.Timeout = TimeSpan.FromSeconds(10);
 });
 builder.Services.AddSingleton<TibiaDataClient>();
 builder.Services.AddSingleton<OrderRepository>();
-// OrderService: checkout, cancel, MarkPaidAsync (Brett's Stripe code calls it), delivery, expiry.
 builder.Services.AddSingleton<OrderService>();
-// Every minute: cancel the orders that were not paid in time (their items go back to the store).
+// Cancels unpaid orders every minute.
 builder.Services.AddHostedService<OrderExpiryService>();
 
 // ===== Maintenance mode (W22): daily 3:55 to 4:55 AM Montreal time, plus a manual emergency maintenance =====

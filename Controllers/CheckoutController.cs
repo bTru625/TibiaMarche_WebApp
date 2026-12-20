@@ -6,13 +6,8 @@ using TibiaMarche_WebApp.Services.Data;
 
 namespace TibiaMarche_WebApp.Controllers
 {
-    /// <summary>
-    /// Checkout (/Checkout): the cart grouped by server, one "Character name on {server}" box per server, the total,
-    /// and "Place order", which reserves the items and creates an order waiting for payment (OrderService.CheckoutAsync).
-    ///
-    /// Buyers only. SECURITY: the items come from the buyer's cart in Firebase (read here, on the server) and the uid
-    /// from the login; the form only sends the character names. Prices are worked out by OrderService.
-    /// </summary>
+    // Cart grouped by server with a character name box for each one. "Place order" reserves the items.
+    // Items come from the cart in Firebase, not the form; the form only sends the character names.
     [RequireRole]
     [BlockAdmin]
     public class CheckoutController : Controller
@@ -81,12 +76,11 @@ namespace TibiaMarche_WebApp.Controllers
 
             if (result.UnavailableItems.Count > 0)
             {
-                // Those items were taken out of the cart: show the page again with what is left.
+                // They were removed from the cart, reload with what's left.
                 TempData["Error"] = result.Error;
                 return RedirectToAction(nameof(Index));
             }
 
-            // Character (or currency) problems: same page, with each message next to its box.
             if (result.CharacterErrors.Count == 0)
             {
                 ModelState.AddModelError(string.Empty, result.Error ?? "Could not place the order.");
@@ -100,7 +94,7 @@ namespace TibiaMarche_WebApp.Controllers
             return new CheckoutViewModel
             {
                 MinutesToPay = (int)OrderService.PaymentTime.TotalMinutes,
-                // Add up in CAD (how prices are stored), then convert once; OrderService does the same.
+                // Sum in CAD and convert once, same as OrderService.
                 Total = _prices.Format(cart.Items.Sum(i => i.Price), currency),
                 Groups = cart.Items
                     .GroupBy(i => i.Server, StringComparer.OrdinalIgnoreCase)

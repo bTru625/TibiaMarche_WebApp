@@ -1,9 +1,5 @@
 @model TibiaMarche_WebApp.Models.ViewModels.OrderDetailsViewModel
 @using TibiaMarche_WebApp.Models
-@*
-    One order (/Orders/{id}), only for the buyer who placed it (OrdersController checks that).
-    While it waits for payment: a countdown to expiresAt (wwwroot/js/order.js), "Cancel order" and the payment area.
-*@
 @{
     var order = Model.Order;
 }
@@ -25,8 +21,7 @@
 {
     <div class="tm-alert tm-alert-success" role="status">Thank you! Your items will be delivered in the game within 1 hour.</div>
 
-    @* Purchase just completed: payment.js brings the buyer back here with ?confirming=N until the order is Paid.
-       Fireworks play once (wwwroot/js/effects.js), which then removes ?confirming so a refresh doesn't replay them. *@
+    @* payment.js comes back with ?confirming. effects.js removes it after the fireworks so a refresh doesn't replay them. *@
     @if (Context.Request.Query.ContainsKey("confirming"))
     {
         <div id="page-effect" data-effect="paid" hidden></div>
@@ -60,17 +55,11 @@ else if (order.Status == OrderStatus.PaymentProblem)
 {
     <div class="card mt-4 tm-payment-card">
         <div class="card-body">
-            @* The countdown: order.js counts down to data-expires (Unix milliseconds) and reloads the page at 0. *@
+            @* order.js reloads the page when it hits 0 *@
             <p class="mb-3">
                 Time left to pay: <strong id="pay-countdown" data-expires="@order.ExpiresAt.ToUnixTimeMilliseconds()">--:--</strong>
             </p>
 
-            @* ===================================================================================================
-               PAYMENT AREA
-               STRIPE: Brett replaces this area with the Stripe Payment Element; on success the server calls
-               OrderService.MarkPaidAsync(orderId, paymentIntentId).
-               Pay order.Total in order.Currency (see docs/STRIPE_HANDOFF.md).
-               =================================================================================================== *@
             <div id="payment-area" class="tm-payment-area">
                 @* W19: the server makes the PaymentIntent from this order's total; payment.js mounts the Payment Element. *@
                 <form id="payment-form" data-order-id="@order.Id">
@@ -80,7 +69,6 @@ else if (order.Status == OrderStatus.PaymentProblem)
                 </form>
                 <p id="payment-waiting" class="d-none mb-0">Confirming your payment&hellip; this page updates by itself.</p>
             </div>
-            @* ===================================== END OF PAYMENT AREA ===================================== *@
 
             <form method="post" asp-controller="Orders" asp-action="Cancel" asp-route-id="@order.Id" id="cancel-order-form" class="mt-3">
                 <button type="submit" class="btn btn-outline-danger" id="cancel-order-btn">Cancel order</button>

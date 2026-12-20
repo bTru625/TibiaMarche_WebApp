@@ -4,12 +4,8 @@ using TibiaMarche_WebApp.Services.ExchangeRates;
 
 namespace TibiaMarche_WebApp.Services.Data
 {
-    /// <summary>
-    /// Shows item prices (stored in CAD) in the buyer's own currency (users/{uid}/currency), converted with
-    /// Brett's ExchangeRateService. Visitors always see CAD. Same format as the Account page: "12.34 USD".
-    ///
-    /// Registered as SCOPED (one per web request), so the buyer's currency is read once per request.
-    /// </summary>
+    // Prices are stored in CAD; this shows them in the buyer's currency (users/{uid}/currency) as "12.34 USD".
+    // Scoped, so the currency is only read once per request.
     public class BuyerPrices
     {
         private readonly ICurrentUser _user;
@@ -17,7 +13,7 @@ namespace TibiaMarche_WebApp.Services.Data
         private readonly ExchangeRateService _rates;
         private readonly ILogger<BuyerPrices> _logger;
 
-        private Currency? _currency;   // read once per request
+        private Currency? _currency;
 
         public BuyerPrices(ICurrentUser user, IUserProfileService profiles, ExchangeRateService rates, ILogger<BuyerPrices> logger)
         {
@@ -27,10 +23,7 @@ namespace TibiaMarche_WebApp.Services.Data
             _logger = logger;
         }
 
-        /// <summary>
-        /// The currency to show prices in: the buyer's saved currency, or CAD for visitors, for the admin,
-        /// when it can't be read, or while the exchange rates are not loaded yet (same rule as the Account page).
-        /// </summary>
+        // Falls back to CAD for visitors, the admin, read errors, or when the rates aren't loaded yet (same as Account page).
         public async Task<Currency> GetCurrencyAsync()
         {
             if (_currency != null)
@@ -59,20 +52,16 @@ namespace TibiaMarche_WebApp.Services.Data
             return currency;
         }
 
-        /// <summary>"12.34 USD": a CAD amount converted to <paramref name="currency"/>.</summary>
         public string Format(double amountCad, Currency currency)
         {
             double amount = _rates.Convert(amountCad, Currency.CAD, currency);
             return $"{amount:0.00} {currency}";
         }
 
-        /// <summary>
-        /// The same converted amount as <see cref="Format"/>, as a number rounded to 2 decimals
-        /// (the store filters compare it with the Min/Max price boxes).
-        /// </summary>
+        // Same amount as Format but as a number, for the store's min/max price filter.
+        // Goes through the same "0.00" text so it always matches the price shown on the card.
         public double Amount(double amountCad, Currency currency)
         {
-            // Rounded with the same "0.00" format as Format, so the number always equals the price text.
             double amount = _rates.Convert(amountCad, Currency.CAD, currency);
             string text = amount.ToString("0.00", System.Globalization.CultureInfo.InvariantCulture);
             return double.Parse(text, System.Globalization.CultureInfo.InvariantCulture);

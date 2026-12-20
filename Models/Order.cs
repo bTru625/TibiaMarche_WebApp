@@ -2,13 +2,9 @@ using TibiaMarche_WebApp.Services.Data;
 
 namespace TibiaMarche_WebApp.Models
 {
-    /// <summary>
-    /// Where an order is in its life:
-    ///   PendingPayment -> Paid -> Delivered
-    ///   PendingPayment -> Cancelled        (the buyer cancelled, or the 15 minutes to pay ran out)
-    ///   PendingPayment -> PaymentProblem   (money arrived too late or an item was lost: the admin must refund)
-    /// Stored by name in orders/{id}/status (the Android app reads the same names).
-    /// </summary>
+    // PendingPayment -> Paid -> Delivered, or PendingPayment -> Cancelled (buyer cancelled / time ran out),
+    // or PendingPayment -> PaymentProblem (payment came too late or an item was lost, needs a refund).
+    // Saved by name in orders/{id}/status, Android reads the same names.
     public enum OrderStatus
     {
         PendingPayment,
@@ -34,7 +30,7 @@ namespace TibiaMarche_WebApp.Models
         }
     }
 
-    /// <summary>One item inside an order (a copy of the item as it was at checkout).</summary>
+    // Copy of the item as it was at checkout.
     public class OrderItem
     {
         public int ItemId { get; set; }
@@ -42,16 +38,12 @@ namespace TibiaMarche_WebApp.Models
         public string Img { get; set; } = string.Empty;
         public string Server { get; set; } = string.Empty;
         public double Price { get; set; }          // CAD
-        public string? DeliverTo { get; set; }     // the character it was delivered to
+        public string? DeliverTo { get; set; }
 
         public string ImageUrl => ItemImages.Url(Img);
     }
 
-    /// <summary>
-    /// An order, ready for the pages. The data in Firebase (orders/{id}) is <see cref="OrderRecord"/>; this class
-    /// has the same fields but with real dates instead of Unix milliseconds, so the views stay simple.
-    /// Build one with <see cref="FromRecord"/>.
-    /// </summary>
+    // Same as OrderRecord but with real dates instead of Unix ms, easier to use in the views.
     public class Order
     {
         public int Id { get; set; }
@@ -68,24 +60,17 @@ namespace TibiaMarche_WebApp.Models
         public string? CancelReason { get; set; }
         public string? PaymentId { get; set; }
 
-        /// <summary>The buyer's currency code ("USD"), fixed at checkout.</summary>
+        // Currency and rate are locked in at checkout (1 CAD = ExchangeRate of Currency).
         public string Currency { get; set; } = "CAD";
-        /// <summary>1 CAD = ExchangeRate units of Currency, fixed at checkout.</summary>
         public double ExchangeRate { get; set; } = 1.0;
         public double TotalCad { get; set; }
-        /// <summary>What the buyer pays, in <see cref="Currency"/>.</summary>
         public double Total { get; set; }
 
-        /// <summary>Server name -> the buyer's character on that server.</summary>
-        public Dictionary<string, string> Characters { get; set; } = new();
+        public Dictionary<string, string> Characters { get; set; } = new();   // server -> character
         public List<OrderItem> Items { get; set; } = new();
 
-        public bool IsAllDelivered() => Status == OrderStatus.Delivered;
-
-        /// <summary>"12.34 USD": the total as the buyer pays it.</summary>
         public string TotalText => $"{Total:0.00} {Currency}";
 
-        /// <summary>The character for an item's server ("" when there is none).</summary>
         public string CharacterFor(string server)
         {
             foreach (KeyValuePair<string, string> pair in Characters)

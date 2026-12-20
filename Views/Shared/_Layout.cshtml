@@ -48,8 +48,7 @@
                                 <a class="nav-link @AdminActive("Requests")" aria-current="@AdminCurrent("Requests")" asp-area="" asp-controller="Admin" asp-action="Requests">Requests</a>
                             </li>
                             <li class="nav-item">
-                                @* Paid orders waiting for in-game delivery (promise: within 1 hour), with "Mark delivered"
-                                   (AdminController.Deliveries). The badge is how many Paid orders are waiting. *@
+                                @* badge = paid orders waiting *@
                                 @{
                                     int toDeliver = 0;
                                     if (Orders.IsConfigured)
@@ -60,7 +59,7 @@
                                         }
                                         catch (Exception)
                                         {
-                                            // No badge when the database can't be read; the page itself shows the error.
+                                            // Just skip the badge, the page shows the error.
                                         }
                                     }
                                 }
@@ -140,17 +139,13 @@
                             @if (CurrentUser.IsAuthenticated)
                             {
                                 <li class="nav-item">
-                                    @* The buyer's cart (CartController), shared with the Android app. The number is how
-                                       many items are in it. Reading the cart here also removes items that are no longer
-                                       Available; _Flash shows a message for each (CartService.GetCartAsync).
-                                       This is the buyer navbar, so the admin never gets a cart. *@
+                                    @* Reading the cart also drops unavailable items, _Flash shows why *@
                                     @{ int cartCount = (await Cart.GetCartAsync()).Items.Count; }
                                     <a class="nav-link" asp-area="" asp-controller="Cart" asp-action="Index">
                                         Cart @if (cartCount > 0) { <span class="tm-cart-count" aria-label="@cartCount items">@cartCount</span> }
                                     </a>
                                 </li>
                                 <li class="nav-item">
-                                    @* The buyer's orders (OrdersController): status, totals, pay or cancel while waiting. *@
                                     <a class="nav-link" asp-area="" asp-controller="Orders" asp-action="Index">My orders</a>
                                 </li>
                                 <li class="nav-item">
@@ -190,7 +185,6 @@
          data-admin="@(isAdmin ? "true" : "false")" data-page="@(ViewData["MaintenancePage"] is true ? "maintenance" : "")"></div>
     <div class="container">
         <main role="main" class="pb-3">
-            @* Success / error messages (TempData) and cart clean-up messages, shown once. *@
             <partial name="_Flash" />
             @RenderBody()
         </main>

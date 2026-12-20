@@ -19,7 +19,7 @@ namespace TibiaMarche_WebApp.Controllers
     {
         private readonly RequestRepository _requests;
         private readonly ItemRepository _items;
-        private readonly ItemCatalog _catalog;   // the only items buyers may request (wwwroot/data/items.json)
+        private readonly ItemCatalog _catalog;   // buyers can only request catalog items
         private readonly ICurrentUser _user;
         private readonly ILogger<RequestController> _logger;
 
@@ -54,7 +54,7 @@ namespace TibiaMarche_WebApp.Controllers
             }
 
             input.ItemName = input.ItemName?.Trim();
-            // Buyers may only request items that are in the catalog. Save the catalog's spelling of the name.
+            // Save the catalog's spelling of the name.
             string? listedName = _catalog.FindByName(input.ItemName)?.Name;
             if (!string.IsNullOrEmpty(input.ItemName) && listedName == null)
             {
@@ -71,7 +71,7 @@ namespace TibiaMarche_WebApp.Controllers
 
             try
             {
-                // Buyers no longer choose a level: the request is for the item at any level.
+                // Requests are for any level now.
                 int level = RequestMatching.AnyLevel;
 
                 // W31: if a matching item is already in the store (not Sold or Delivered) there is nothing to wait for.
@@ -88,7 +88,7 @@ namespace TibiaMarche_WebApp.Controllers
                     return View(inStoreModel);
                 }
 
-                // One OPEN request per buyer + item + server.
+                // One open request per buyer + item + server.
                 string key = RequestRepository.BuildKey(listedName, input.ServerName, level);
                 if (await _requests.HasOpenRequestAsync(_user.Uid, key))
                 {
@@ -206,8 +206,7 @@ namespace TibiaMarche_WebApp.Controllers
             };
         }
 
-        // Still returns a Task so every "await BuildModelAsync(...)" above keeps working unchanged,
-        // even though reading the catalog is instant (it is already in memory).
+        // Kept async so the callers didn't have to change.
         private Task<RequestFormViewModel> BuildModelAsync(RequestFormInput input)
         {
             var model = new RequestFormViewModel
@@ -217,9 +216,7 @@ namespace TibiaMarche_WebApp.Controllers
                 AccountEmail = _user.Email
             };
 
-            // Suggestions for the item box: every catalog item (already sorted by name), with its picture.
-            // The catalog has a picture for every item, so Firebase no longer needs to be read here.
-            // Img is the ready-to-use address ("/images/items/xxx.gif"), see Services/Data/ItemImages.cs.
+            // Item box suggestions. The catalog is already sorted by name.
             model.KnownItems = _catalog.GetAll()
                 .Select(item => new KnownItemViewModel { Name = item.Name, Img = item.ImageUrl })
                 .ToList();

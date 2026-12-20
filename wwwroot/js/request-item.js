@@ -18,7 +18,6 @@ document.addEventListener('DOMContentLoaded', function () {
     useAccount.addEventListener('click', syncEmailChoice);
     useAlt.addEventListener('click', syncEmailChoice);
 
-    // Every catalog item: [{ name, img }, ...], already sorted by name (Views/Request/Index.cshtml).
     const knownItems = JSON.parse(document.getElementById('known-items-data').textContent);
 
     // Item box: show the picture and name of the chosen item when it is one we know.
@@ -30,8 +29,7 @@ document.addEventListener('DOMContentLoaded', function () {
         const img = known ? (known.img || '') : '';
 
         previewImage.replaceChildren();
-        // The server already built the address (see Services/Data/ItemImages.cs): either a local picture
-        // ("/images/items/xxx.gif") or a full http(s) URL. Anything else shows the TibiMarché logo.
+        // anything that isn't a picture path or link shows the logo
         if (img.startsWith('/images/') || /^https?:\/\//i.test(img)) {
             const picture = document.createElement('img');
             picture.src = img;
@@ -49,11 +47,10 @@ document.addEventListener('DOMContentLoaded', function () {
     itemInput.addEventListener('change', updatePreview);
     updatePreview();
 
-    // ----- The suggestion list under the Item box (same as Admin > New Item) -----
-    // Opens with every name when the box is clicked; typing keeps the names that contain the text.
+    // Suggestion list, same as on Admin > New Item.
 
     const suggestions = document.getElementById('item-suggestions');
-    let activeIndex = -1;   // the row picked with the arrow keys (-1 = none)
+    let activeIndex = -1;   // arrow key selection
 
     function showSuggestions() {
         const typed = itemInput.value.trim().toLowerCase();
@@ -64,7 +61,7 @@ document.addEventListener('DOMContentLoaded', function () {
             const row = document.createElement('li');
             row.textContent = item.name;
             row.setAttribute('role', 'option');
-            // mousedown (not click) runs before the box loses focus, so the list is still there.
+            // mousedown fires before blur, click would be too late
             row.addEventListener('mousedown', function (event) {
                 event.preventDefault();
                 pick(item.name);
@@ -80,31 +77,27 @@ document.addEventListener('DOMContentLoaded', function () {
         itemInput.setAttribute('aria-expanded', String(open));
     }
 
-    // Puts the chosen name in the box, closes the list and updates the preview card.
     function pick(name) {
         itemInput.value = name;
         setOpen(false);
         updatePreview();
     }
 
-    // Highlights a row (arrow keys) and scrolls the list so it can be seen.
     function highlight(index) {
         const rows = suggestions.children;
         if (rows.length === 0) { return; }
-        activeIndex = (index + rows.length) % rows.length;   // wraps around at both ends
+        activeIndex = (index + rows.length) % rows.length;   // wrap around
         Array.from(rows).forEach(function (row, i) { row.classList.toggle('active', i === activeIndex); });
         rows[activeIndex].scrollIntoView({ block: 'nearest' });
     }
 
     itemInput.addEventListener('input', function () {
         showSuggestions();
-        updatePreview();   // typing the full name also shows the picture
+        updatePreview();
     });
     itemInput.addEventListener('focus', showSuggestions);
-    // A click anywhere on the box (text or arrow) opens the list, or closes it when it is open,
-    // like the Server dropdown. Typing opens it again.
-    // wasOpen is read on mousedown, before the focus event opens the list, so the first click on a
-    // box without focus opens the list instead of opening and closing it at once.
+    // Clicking the box toggles the list. wasOpen is checked on mousedown because focus opens
+    // the list before click fires, otherwise the first click would open and close it right away.
     let wasOpen = false;
     itemInput.addEventListener('mousedown', function () { wasOpen = !suggestions.hidden; });
     itemInput.addEventListener('click', function () {
@@ -115,7 +108,7 @@ document.addEventListener('DOMContentLoaded', function () {
         }
     });
     itemInput.addEventListener('blur', function () { setOpen(false); });
-    // Dragging the list's scrollbar must not take the focus away (that would close the list).
+    // keep focus when dragging the scrollbar, blur would close the list
     suggestions.addEventListener('mousedown', function (event) { event.preventDefault(); });
     itemInput.addEventListener('keydown', function (event) {
         if (event.key === 'ArrowDown') {
@@ -126,7 +119,7 @@ document.addEventListener('DOMContentLoaded', function () {
             event.preventDefault();
             highlight(activeIndex - 1);
         } else if (event.key === 'Enter') {
-            event.preventDefault();   // never submit the form from this box
+            event.preventDefault();   // don't submit on Enter
             if (!suggestions.hidden && activeIndex >= 0) {
                 pick(suggestions.children[activeIndex].textContent);
             }

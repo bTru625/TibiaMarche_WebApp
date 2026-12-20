@@ -1,13 +1,6 @@
 @model TibiaMarche_WebApp.Models.ViewModels.DeliveriesViewModel
 @using TibiaMarche_WebApp.Models
-@*
-    Admin Deliveries (/Admin/Deliveries), from AdminController.Deliveries.
-      1. Needs refund: PaymentProblem orders (money taken, sale failed), in red.
-      2. Waiting for delivery: Paid orders, OLDEST first, with how long ago they were paid. Red after 1 hour,
-         because the store promises delivery within 1 hour. "Mark delivered" -> AdminController.DeliverOrder.
-      3. Recently delivered: the last 20.
-    Click listeners: wwwroot/js/admin-deliveries.js.
-*@
+@* Waiting orders turn red after 1 hour since that's what we promise. *@
 @functions {
     // "5 min ago", "2 h 10 min ago", "3 days ago"
     static string Ago(DateTimeOffset? when)

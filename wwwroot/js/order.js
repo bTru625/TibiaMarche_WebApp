@@ -1,8 +1,8 @@
-// Order page (/Orders/{id}): the countdown to the end of the payment time, and a confirm before Cancel order.
+// Order page: payment countdown and cancel confirm.
 document.addEventListener('DOMContentLoaded', function () {
     const countdown = document.getElementById('pay-countdown');
     if (countdown) {
-        const expiresAt = Number(countdown.dataset.expires);   // Unix milliseconds, from the server
+        const expiresAt = Number(countdown.dataset.expires);   // unix ms
 
         function tick() {
             const left = Math.max(0, expiresAt - Date.now());
@@ -13,7 +13,7 @@ document.addEventListener('DOMContentLoaded', function () {
             if (left === 0) {
                 clearInterval(timer);
                 countdown.textContent = 'time is up';
-                // The server cancels the order within a minute (OrderExpiryService); reload then to show it.
+                // OrderExpiryService runs every minute, reload after that to show it cancelled
                 setTimeout(function () { window.location.reload(); }, 60000);
             }
         }
@@ -22,7 +22,6 @@ document.addEventListener('DOMContentLoaded', function () {
         tick();
     }
 
-    // Cancel order: ask first, because the items go back to the store for anyone to buy.
     const cancelForm = document.getElementById('cancel-order-form');
     if (cancelForm) {
         cancelForm.addEventListener('submit', function (event) {
