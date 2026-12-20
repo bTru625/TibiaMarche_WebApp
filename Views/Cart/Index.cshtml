@@ -36,7 +36,8 @@ else
                     <span class="tm-muted">@item.Server</span>
                 </div>
                 <span class="tm-price">@item.Price</span>
-                <form method="post" asp-controller="Cart" asp-action="Remove">
+                @* data-effect-on-submit: a spell effect plays over the trash button before the form is sent (effects.js). *@
+                <form method="post" asp-controller="Cart" asp-action="Remove" data-effect-on-submit>
                     <input type="hidden" name="id" value="@item.Id" />
                     <button type="submit" class="btn btn-outline-secondary btn-sm" title="Remove from cart" aria-label="Remove @item.Name from your cart">
                         @* Trash can icon *@
@@ -57,3 +58,6 @@ else
     <a class="btn btn-primary mt-3" id="checkout-btn" asp-controller="Checkout" asp-action="Index">Checkout</a>
 }
 
+@section Scripts {
+    <script src="~/js/effects.js" asp-append-version="true"></script>
+}

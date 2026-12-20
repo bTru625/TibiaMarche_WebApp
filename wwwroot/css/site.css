@@ -342,7 +342,10 @@ header .tm-admin-nav .nav-link.active {
   height: 9rem; display: flex; align-items: center; justify-content: center;
   background-color: var(--tm-surface-alt); border-bottom: 1px solid var(--tm-border);
 }
-.tm-request-img { max-width: 100%; max-height: 100%; image-rendering: pixelated; }
+/* Item pictures are 32px pixel art: shown 3 times bigger (96px) with crisp pixels. */
+.tm-request-img { width: 96px; height: 96px; object-fit: contain; image-rendering: pixelated; }
+/* Before an item is chosen: the TibiMarché logo (wwwroot/images/logo_tibimarche.png, same as the Android app). */
+.tm-request-logo { max-width: 85%; max-height: 75%; }
 .tm-alt-email-row { display: flex; align-items: center; gap: 0.5rem; padding-left: 1.5em; }
 .tm-alt-email-row .form-check-input { margin-left: -1.5em; }
 .tm-alt-email-row .form-control { max-width: 22rem; }
@@ -502,3 +505,15 @@ header .tm-admin-nav .nav-link.active {
 .tm-maintenance-banner[hidden] { display: none; }
 .tm-maintenance-warning { background: #fff3cd; color: #664d03; border-color: #ffe69c; }
 .tm-maintenance-active  { background: #cfe2ff; color: #052c65; border-color: #9ec5fe; }
+
+/* ---------- Spell effects (wwwroot/js/effects.js) ---------- */
+/* A Tibia effect drawn over the page for a moment: add/remove from cart, fireworks after paying.
+   It floats above everything, can't be clicked, keeps its pixels sharp, and fades out at the end.
+   "fixed" places it on the window, so an effect near the edge never makes the page wider (no jumping scrollbar). */
+.tm-effect {
+  position: fixed; z-index: 2000;
+  pointer-events: none;
+  image-rendering: pixelated;
+  transition: opacity 0.3s ease;
+}
+.tm-effect-out { opacity: 0; }

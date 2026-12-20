@@ -11,6 +11,12 @@
     HomeController; store.js hides, shows and sorts the cards in the browser (no page reload).
 *@
 
+@* Right after "Add to cart": a random spell effect over that item (wwwroot/js/effects.js). *@
+@if (TempData["CartEffect"] as string == "add")
+{
+    <div id="page-effect" data-effect="add" data-item="@TempData["CartEffectItem"]" hidden></div>
+}
+
 <div class="tm-page-header mb-3">
     <h1>Store</h1>
     <input type="search" class="form-control tm-store-search" id="store-search"
@@ -83,7 +89,7 @@ else
                 @foreach (var item in Model.Items)
                 {
                     @* data-name is what the search box filters on (lower case); the other data- values are for the filters. *@
-                    <div class="card tm-listing tm-store-card"
+                    <div class="card tm-listing tm-store-card" data-item-id="@item.Id"
                          data-name="@item.Name.ToLowerInvariant()"
                          data-vocations="@item.VocationKeys"
                          data-pvp="@item.PvpType"
@@ -125,4 +131,5 @@ else
 
 @section Scripts {
     <script src="~/js/store.js" asp-append-version="true"></script>
+    <script src="~/js/effects.js" asp-append-version="true"></script>
 }

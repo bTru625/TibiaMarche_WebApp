@@ -24,6 +24,13 @@
 @if (order.Status == OrderStatus.Paid)
 {
     <div class="tm-alert tm-alert-success" role="status">Thank you! Your items will be delivered in the game within 1 hour.</div>
+
+    @* Purchase just completed: payment.js brings the buyer back here with ?confirming=N until the order is Paid.
+       Fireworks play once (wwwroot/js/effects.js), which then removes ?confirming so a refresh doesn't replay them. *@
+    @if (Context.Request.Query.ContainsKey("confirming"))
+    {
+        <div id="page-effect" data-effect="paid" hidden></div>
+    }
 }
 else if (order.Status == OrderStatus.PaymentProblem)
 {
@@ -91,4 +98,5 @@ else if (order.Status == OrderStatus.PaymentProblem)
         <script src="~/js/payment.js" asp-append-version="true"></script>
     }
     <script src="~/js/order.js" asp-append-version="true"></script>
+    <script src="~/js/effects.js" asp-append-version="true"></script>
 }

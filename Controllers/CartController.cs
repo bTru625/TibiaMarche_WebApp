@@ -86,6 +86,9 @@ namespace TibiaMarche_WebApp.Controllers
                 {
                     await _cart.AddAsync(id);
                     TempData["Message"] = $"{item.Name} added to your cart";
+                    // The store plays a random spell effect over this item's card (wwwroot/js/effects.js).
+                    TempData["CartEffect"] = "add";
+                    TempData["CartEffectItem"] = id;
                 }
             }
             catch (Exception ex) when (ex is HttpRequestException or InvalidOperationException or System.Text.Json.JsonException)

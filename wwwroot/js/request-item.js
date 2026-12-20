@@ -31,7 +31,7 @@ document.addEventListener('DOMContentLoaded', function () {
 
         previewImage.replaceChildren();
         // The server already built the address (see Services/Data/ItemImages.cs): either a local picture
-        // ("/images/items/xxx.gif") or a full http(s) URL. Anything else shows the placeholder.
+        // ("/images/items/xxx.gif") or a full http(s) URL. Anything else shows the TibiMarché logo.
         if (img.startsWith('/images/') || /^https?:\/\//i.test(img)) {
             const picture = document.createElement('img');
             picture.src = img;
@@ -39,10 +39,11 @@ document.addEventListener('DOMContentLoaded', function () {
             picture.className = 'tm-request-img';
             previewImage.appendChild(picture);
         } else {
-            const placeholder = document.createElement('span');
-            placeholder.className = 'tm-muted';
-            placeholder.textContent = '[Image]';
-            previewImage.appendChild(placeholder);
+            const logo = document.createElement('img');
+            logo.src = '/images/logo_tibimarche.png';
+            logo.alt = 'TibiMarché';
+            logo.className = 'tm-request-logo';
+            previewImage.appendChild(logo);
         }
     }
     itemInput.addEventListener('change', updatePreview);
@@ -100,17 +101,16 @@ document.addEventListener('DOMContentLoaded', function () {
         updatePreview();   // typing the full name also shows the picture
     });
     itemInput.addEventListener('focus', showSuggestions);
-    // A click on the arrow at the right of the box opens or closes the list, like the Server dropdown.
-    // A click on the text only opens it (so clicking to move the cursor doesn't close it).
-    // wasOpen is read on mousedown, before the focus event opens the list, so a first click on the
-    // arrow of a box without focus opens the list instead of opening and closing it at once.
+    // A click anywhere on the box (text or arrow) opens the list, or closes it when it is open,
+    // like the Server dropdown. Typing opens it again.
+    // wasOpen is read on mousedown, before the focus event opens the list, so the first click on a
+    // box without focus opens the list instead of opening and closing it at once.
     let wasOpen = false;
     itemInput.addEventListener('mousedown', function () { wasOpen = !suggestions.hidden; });
-    itemInput.addEventListener('click', function (event) {
-        const onArrow = event.offsetX >= itemInput.clientWidth - 40;   // the arrow area is about 40px wide
+    itemInput.addEventListener('click', function () {
         if (!wasOpen) {
             showSuggestions();
-        } else if (onArrow) {
+        } else {
             setOpen(false);
         }
     });
