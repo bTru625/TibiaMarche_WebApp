@@ -1,0 +1,138 @@
+// ============================================================================
+// THIS FILE IS A COPY of the Firebase Realtime Database rules, kept in the repo
+// for reference and code review (copied from the Firebase console on 2026-12-19).
+//
+// Editing this file does NOT update the real rules. The live rules are changed
+// only in the Firebase console (Realtime Database > Rules > Publish).
+// If you change the rules there, update this copy too, and the other way around.
+// ============================================================================
+{
+  "rules": {
+
+    // ADMIN CHECK used throughout: root.child('users').child(auth.uid).child('role').val() === 'ADMIN'
+    // (the role is stored on each user's own record when they register; nobody can make themselves ADMIN,
+    // see the users rule below). Anything not allowed by a rule below is denied by default.
+    // Note: the web app signs in with a service account, which ignores these rules. They protect the
+    // Android app and anyone calling the database directly.
+
+    // ===== users/{uid}: each person's profile (email, role, preferred currency) =====
+    "users": {
+      "$uid": {
+        // Read: only your own profile.
+        ".read": "auth != null && auth.uid === $uid",
+        // Write: only at registration (record does not exist yet), only for yourself, and only as a BUYER.
+        // This is what stops anyone from creating or changing themselves into an ADMIN.
+        ".write": "auth != null && auth.uid === $uid && !data.exists() && newData.child('role').val() === 'BUYER'",
+
+        // currency: a buyer may change just this field later (Account screen). Only the 5 supported codes.
+        "currency": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && (newData.val() === 'CAD' || newData.val() === 'USD' || newData.val() === 'MXN' || newData.val() === 'BRL' || newData.val() === 'EUR')"
+        },
+        
+
+        // email: kept in step with the sign-in email (Android and web update it after a change-email).
+        "email": {
+          ".write": "auth != null && auth.uid === $uid",
+          ".validate": "newData.isString() && newData.val().length < 255"
+        },
+
+        // cart: the buyer's saved cart, so it is still there after logging out and back in.
+        "cart": {
+          ".read": "auth != null && auth.uid === $uid",
+          ".write": "auth != null && auth.uid === $uid"
+        }
+      }
+    },
+
+    // ===== exchangeRates: CAD conversion rates, refreshed daily by the web server =====
+    "exchangeRates": {
+      ".read": "auth != null",   // any signed-in user can read them to show prices
+      ".write": false            // no app can write; only the web server's service account does
+    },
+
+    // ===== items/{id}: the store's items =====
+    "items": {
+      ".read": "auth != null",   // any signed-in user can browse items
+      // Only admins add, edit, hold or delete items.
+      // TODO (A15 cart step): buyers also need to change an item's status (Available <-> In_Cart) when
+      // they add or remove it from a cart. That rule is not added yet.
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'"
+    },
+
+    // ===== orders/{id}: created and changed only by the web server (checkout, payment, delivery) =====
+    "orders": {
+      // Lets the app look orders up by buyer ("My orders") and by status (Admin Deliveries).
+      ".indexOn": ["buyerId", "status"],
+
+      // Read the list: admins read everything. A buyer may only run a query filtered to their own buyerId.
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'ADMIN' || (query.orderByChild === 'buyerId' && query.equalTo === auth.uid))",
+
+      "$orderId": {
+        // Read one order (the order screen): its buyer or an admin.
+        ".read": "auth != null && (data.child('buyerId').val() === auth.uid || root.child('users').child(auth.uid).child('role').val() === 'ADMIN')",
+        // No app writes orders: the web server's service account does.
+        ".write": false
+      }
+    },
+
+    // ===== meta: bookkeeping used by the apps =====
+    "meta": {
+      // Admin only. nextItemId is the counter the Android Add Item screen uses to give new items whole-number ids.
+      ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'",
+      ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'",
+      "nextItemId": {
+        ".validate": "newData.isNumber()"
+      }
+    },
+
+    // ===== settings =====
+    "settings": {
+      // goldRate: CAD per 1,000,000 gold, used by the admin price calculators. Admin only.
+      "goldRate": {
+        ".read": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'",
+        ".write": "auth != null && root.child('users').child(auth.uid).child('role').val() === 'ADMIN'",
+        ".validate": "newData.isNumber() && newData.val() > 0 && newData.val() <= 1000000"
+      }
+    },
+
+    // ===== requestedItems/{key}: what buyers are waiting for (W31) =====
+    // One record per item name + server + level. The key looks like magic_plate_armor__antica__100.
+    "requestedItems": {
+      ".read": "auth != null",   // signed-in users can read them (buyers see what they asked for)
+      "$key": {
+        // A buyer may create one only if it does not exist yet; after that only an admin can change or delete it.
+        // (The rules cannot check that the key matches the name, server and level; the app code does.)
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'ADMIN' || !data.exists())",
+        ".validate": "newData.hasChildren(['itemName', 'serverName', 'level'])"
+      }
+    },
+
+    // ===== requests/{id}: one buyer's request, pointing to a requestedItems key (W31) =====
+    "requests": {
+      // Lets the app look requests up by buyerId (needed for the "my requests" query).
+      ".indexOn": ["buyerId"],
+
+      // Read the list: admins read everything. A buyer may only run a query filtered to their own buyerId,
+      // so they can never read other buyers' requests (or their emails).
+      ".read": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'ADMIN' || (query.orderByChild === 'buyerId' && query.equalTo === auth.uid))",
+
+      "$id": {
+        // Write is allowed in three cases:
+        //   1. an admin does anything;
+        //   2. a buyer creates a NEW request for themselves, status OPEN;
+        //   3. a buyer cancels their OWN OPEN request: status changes to CLOSED and nothing else changes.
+        ".write": "auth != null && (root.child('users').child(auth.uid).child('role').val() === 'ADMIN' || (!data.exists() && newData.child('buyerId').val() === auth.uid && newData.child('status').val() === 'OPEN') || (data.exists() && data.child('buyerId').val() === auth.uid && data.child('status').val() === 'OPEN' && newData.child('status').val() === 'CLOSED' && newData.child('buyerId').val() === data.child('buyerId').val() && newData.child('requestedItemKey').val() === data.child('requestedItemKey').val() && newData.child('notifyEmail').val() === data.child('notifyEmail').val() && newData.child('createdAt').val() === data.child('createdAt').val()))",
+
+        // A request must always have these fields.
+        ".validate": "newData.hasChildren(['requestedItemKey', 'buyerId', 'notifyEmail', 'createdAt', 'status'])",
+
+        // Status is only OPEN or CLOSED. Whether a request is "fulfilled" is worked out from the items in the
+        // store, never stored.
+        "status": {
+          ".validate": "newData.val() === 'OPEN' || newData.val() === 'CLOSED'"
+        }
+      }
+    }
+  }
+}
