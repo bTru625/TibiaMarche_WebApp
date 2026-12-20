@@ -1,26 +1,6 @@
 // Account page (/Account): click listeners for the currency list, Set password, Change email and Log out.
 document.addEventListener('DOMContentLoaded', function () {
 
-    // DEV only (the box exists only in Development): ask the server who it thinks we are.
-    const devButton = document.getElementById('dev-account-type-btn');
-    if (devButton) {
-        devButton.addEventListener('click', async function () {
-            const label = document.getElementById('dev-account-type-label');
-            label.textContent = 'Checking...';
-            try {
-                const response = await fetch('/api/dev/whoami', { headers: { Accept: 'application/json' } });
-                if (response.ok) {
-                    const who = await response.json();
-                    label.textContent = who.role + ' - ' + who.email + ' (uid ' + who.uid + ', via ' + who.via + ')';
-                } else {
-                    label.textContent = 'Not signed in (HTTP ' + response.status + ')';
-                }
-            } catch (e) {
-                label.textContent = 'Could not reach the server.';
-            }
-        });
-    }
-
     // Currency: saves as soon as another one is chosen.
     const currency = document.getElementById('currency-select');
     if (currency) {
