@@ -6,19 +6,6 @@
     Admins: no currency section (they work in CAD only).
 *@
 
-@inject IWebHostEnvironment Env
-@if (Env.IsDevelopment())
-{
-    @* TODO(DEV ONLY - DELETE BEFORE RELEASE, task W26): W15 check. Asks /api/dev/whoami who the server sees. *@
-    <div class="card border-warning mb-3" id="dev-box">
-        <div class="card-body py-2">
-            <strong>DEV:</strong>
-            <button type="button" class="btn btn-sm btn-outline-secondary ms-2" id="dev-account-type-btn">Account type</button>
-            <span class="ms-2" id="dev-account-type-label" role="status"></span>
-        </div>
-    </div>
-}
-
 <h1>Account</h1>
 <hr />
 
