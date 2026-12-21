@@ -128,7 +128,9 @@ namespace TibiaMarche_WebApp.Services.Data
                 }
                 else
                 {
-                    _logger.LogWarning("Checkout: TibiaData unreachable, accepting character {Name} on {Server} without checking.", pair.Value, server);
+                    // Can't verify the world, so don't let it through (we'd deliver to the wrong character).
+                    _logger.LogWarning("Checkout: TibiaData unreachable, could not check character {Name} on {Server}.", pair.Value, server);
+                    characterErrors[server] = $"We couldn't check {pair.Value} with Tibia right now. Please try again in a few minutes.";
                 }
             }
             if (characterErrors.Count > 0)

@@ -7,14 +7,13 @@ namespace TibiaMarche_WebApp.Services.TibiaData
     {
         Found,
         NotFound,
-        Unreachable   // TibiaData down or answered something odd, checkout lets it through
+        Unreachable   // TibiaData down or answered something odd, checkout asks to try again
     }
 
     public record CharacterCheck(CharacterLookup Result, string? Name = null, string? World = null);
 
     // Looks up a character on TibiaData (api.tibiadata.com/v4/character/{name}) so checkout can check the name and world.
-    // Not found = 404, or a 200 with an empty name. Anything else that goes wrong counts as Unreachable,
-    // we don't want a TibiaData outage to block sales.
+    // Not found = 404, or a 200 with an empty name. Anything else that goes wrong counts as Unreachable.
     public class TibiaDataClient
     {
         public const string HttpClientName = "TibiaData";

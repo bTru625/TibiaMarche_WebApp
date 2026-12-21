@@ -7,7 +7,7 @@
        (e.g. document.documentElement.dataset.theme = 'dark').
    All colors below are tokens — style with var(--tm-*) only.
    ============================================================ */
-@import url('https://fonts.googleapis.com/css2?family=Pixelify+Sans:wght@400..700&family=VT323&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Cinzel:wght@400..800&display=swap');
 
 /* ---------- Tokens: LIGHT (default) ---------- */
 :root {
@@ -29,8 +29,8 @@
   --tm-btn-primary-fg: #D9A22F;
   --tm-radius-btn: 4px;
   --tm-radius-card: 6px;
-  --tm-font-display: 'Pixelify Sans', 'Segoe UI', sans-serif;
-  --tm-font-body: 'VT323', 'Courier New', monospace;
+  --tm-font-display: 'Cinzel', Georgia, serif;           /* medieval titles */
+  --tm-font-body: Verdana, Arial, sans-serif;            /* same text font as tibia.com */
 }
 
 /* ---------- Tokens: DARK ---------- */
@@ -82,8 +82,8 @@ body {
   background-color: var(--tm-bg);
   color: var(--tm-text);
   font-family: var(--tm-font-body);
-  font-size: 1.25rem;  /* VT323 runs small; compensate */
-  line-height: 1.35;
+  font-size: 0.95rem;
+  line-height: 1.5;
 }
 
 h1, h2, h3, h4, h5, h6, .btn, .navbar-brand, .nav-link, .badge, legend {
@@ -208,7 +208,7 @@ header .navbar .nav-link.active {
   border-radius: var(--tm-radius-btn);
   color: var(--tm-text);
   font-family: var(--tm-font-body);
-  font-size: 1.15rem;
+  font-size: 0.95rem;
 }
 .form-control::placeholder { color: var(--tm-text-muted); }
 .form-control:hover, .form-select:hover { border-color: var(--tm-gold); }
@@ -391,7 +391,7 @@ header .tm-admin-nav .nav-link.active {
 .tm-store-picture img { max-width: 64px; max-height: 64px; width: 64px; image-rendering: pixelated; }
 .tm-store-price { color: #D9A22F; font-size: 1.2rem; }
 .tm-store-chip {
-  font-family: var(--tm-font-display); font-size: 0.75em;
+  font-family: var(--tm-font-body); font-size: 0.75em;
   padding: 2px 8px; border-radius: 999px;
   border: 1px solid #D9A22F; color: #D9A22F;
 }
@@ -468,7 +468,7 @@ header .tm-admin-nav .nav-link.active {
   margin: 2px 0 0; padding: 0.25rem 0; list-style: none;
   background-color: var(--tm-bg); border: 1px solid var(--tm-gold); border-radius: var(--tm-radius-btn);
   box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
-  font-family: var(--tm-font-body); font-size: 1.15rem; color: var(--tm-text);
+  font-family: var(--tm-font-body); font-size: 0.95rem; color: var(--tm-text);
 }
 .tm-suggest-list li { padding: 0.15rem 0.75rem; cursor: pointer; }
 .tm-suggest-list li:hover, .tm-suggest-list li.active { background-color: var(--tm-surface-alt); color: var(--tm-gold-text); }
